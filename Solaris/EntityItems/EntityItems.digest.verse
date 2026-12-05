@@ -1121,6 +1121,18 @@ Weapons<public> := module:
     BoltActionSniperRifle_BR_CH2S1_Uncommon<public> := class<concrete>(entity):
 
 
+    BonerattlerSMG_BR_CH7S4_Uncommon<public> := class<concrete>(entity):
+
+
+    BonerattlerSMG_BR_CH7S4_Rare<public> := class<concrete>(entity):
+
+
+    BonerattlerSMG_BR_CH7S4_Epic<public> := class<concrete>(entity):
+
+
+    BonerattlerSMG_BR_CH7S4_Legendary<public> := class<concrete>(entity):
+
+
     ModularBoomBolt_BR_CH5S3_Rare<public> := class<concrete>(entity):
 
 
@@ -1969,6 +1981,21 @@ Weapons<public> := module:
     OscarsModularFrenzyAutoShotgun_BR_CH5S1_Mythic<public> := class<concrete>(entity):
 
 
+    FrenzyAutoShotgun_BR_CH7MS1_Common<public> := class<concrete>(entity):
+
+
+    FrenzyAutoShotgun_BR_CH7MS1_Uncommon<public> := class<concrete>(entity):
+
+
+    FrenzyAutoShotgun_BR_CH7MS1_Rare<public> := class<concrete>(entity):
+
+
+    FrenzyAutoShotgun_BR_CH7MS1_Epic<public> := class<concrete>(entity):
+
+
+    FrenzyAutoShotgun_BR_CH7MS1_Legendary<public> := class<concrete>(entity):
+
+
     FrenzyAutoShotgun_Ballistic_V1_Common<public> := class<concrete>(entity):
 
 
@@ -2648,6 +2675,9 @@ Weapons<public> := module:
     LawfulExplosiveMammothPistol_BR_CH7S2_Exotic<public> := class<concrete>(entity):
 
 
+    MarkerBonerattlerSMG_BR_CH7S4_Exotic<public> := class<concrete>(entity):
+
+
     MarksmanSixShooter_BR_CH2S6_Exotic<public> := class<concrete>(entity):
 
 
@@ -2847,6 +2877,9 @@ Weapons<public> := module:
 
 
     OrangePaintLauncher_BR_CH2S2_Rare<public> := class<concrete>(entity):
+
+
+    OscarsFrenzyAutoShotgun_BR_CH7MS1_Mythic<public> := class<concrete>(entity):
 
 
     OutlawShotgun_BR_CH6S2_Common<public> := class<concrete>(entity):

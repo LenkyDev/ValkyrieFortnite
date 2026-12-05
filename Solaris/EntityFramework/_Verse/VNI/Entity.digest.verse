@@ -1,8 +1,8 @@
 # Verse path: /Verse.org/SceneGraph
 using {/Verse.org/Colors}
 using {/Verse.org/Simulation}
-using {/Verse.org/SpatialMath}
 using {/Verse.org/Assets}
+using {/Verse.org/SpatialMath}
 using {/Verse.org/Simulation/Tags}
 using {/Verse.org/Native}
 # Base class for authoring logic and data in the SceneGraph. Using components you
@@ -132,7 +132,7 @@ scene_event<native><public> := interface:
 #   that you do not add code directly to the entity class, and instead keep logic in components. Keeping logic and data in
 #   components allows you to restructure your prefabs throughout production of your experience, without needing to massively
 #   refactor your class structure.
-entity<native><public> := class<concrete><unique><transacts><castable>(has_tags):
+entity<native><public> := class<concrete><unique><transacts><castable>(has_tags, @available {MinUploadedAtFNVersion := 4400} origin):
     # Returns the parent entity of this entity.
     #   * The parent entity controls the lifetime of its child entities and components. When an entity
     #     is removed from the scene, all its child entities and components will be removed as well.
@@ -163,6 +163,7 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags)
     GetComponents<native><final><public>()<reads>:[]component
 
     # Adds the provided components to the entity.
+    #   * A component should only be added to the entity it was constructed with. Adding it to a different entity is not supported and should not be relied upon.
     #   * If a component is not allowed to be added to this entity it is skipped.
     #   Note: When called during the AddedToScene or BeginSimulation phase, it will make sure the added component has achieved the corresponding phase.
     #   * Components are added following these rules:
@@ -170,6 +171,10 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags)
     #       2. All components have `OnAddedToScene` called (if this entity is in the scene).
     #       3. All components have `OnBeginSimulation` called (if this entity is simulating).
     AddComponents<native><final><public>(Components:[]component):void
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Returns the global transform of this entity so that it can be used directly as the origin of another entity. See `transform_component`.
+    GetTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
     # Send a scene event to this entity and then up the hierarchy. First, SendDown/OnReceive will be invoked on each component on this entity. Next, SendUp will be invoked on this entity's parent. Consuming the event at any point will halt propagation. Returns true if any participant consumed the event.
     SendUp<native><native_callable><final><public>(SceneEvent:scene_event):logic
@@ -201,6 +206,14 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags)
     # Succeeds if at least of the types in `tag_types` is found in this container, fails otherwise. Note that this means that if `tag_types` is empty this call fails.
     ContainsAnyTag<override><native><final>(tag_types:[]castable_subtype(tag))<decides><reads>:void
 
+@available {MinUploadedAtFNVersion := 4400}
+# Succeeds if the entity is currently in the scene.
+#   * Succeeds once the entity is added under the simulation entity or under another entity already in the scene.
+#   * Fails once the entity, or an entity above it, is removed from the scene with `RemoveFromParent`.
+#   * Callable from <predicts> code: code that keeps a reference to an entity can check it before it reads the entity.
+(InEntity:entity).IsInScene<native><public>()<decides><reads>:void
+
+@predicts_compatible
 # Reference type to editor defined prefab. Only generated digest code should reference this type.
 entity_prefab<native><public> := class<computes><epic_internal>:
 
@@ -210,6 +223,11 @@ entity_prefab<native><public> := class<computes><epic_internal>:
 entity_handle<public> := class<computes><epic_internal>:
     # Returns the entity this handle refers to. Fails if the entity is not accessible.
     GetEntity<public>()<decides><reads>:entity = external {}
+
+@available {MinUploadedAtFNVersion := 4400}
+@experimental
+# Returns a handle that refers to the `Target` entity.
+MakeEntityHandle<constructor><public>(Target:entity)<computes>:entity_handle = external {}
 
 # Finds all descendant entities including `InEntity` that has any tags of type `tag_type`.
 # When querying from the simulation entity, the simulation entity itself is not included in the results.
@@ -367,7 +385,7 @@ transform_component<native><public> := class<final><final_super>(component):
     # alternate origin than the default parent entity
     var Origin<public>:?origin = external {}
 
-# Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform
+# Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform. From <predicts> code on a client, a transform that follows an origin other than an entity, itself or through an ancestor, refuses the read: a resimulation never rewinds what such an origin follows.
 (InEntity:entity).GetGlobalTransform<native><public>()<transacts>:(/Verse.org/SpatialMath:)transform
 
 # Returns the local transform of this entity, in the case the entity does not have a transform_component it will return identity
@@ -376,7 +394,7 @@ transform_component<native><public> := class<final><final_super>(component):
 # Returns the origin of the entity in any, in the case the entity does not have a transform_component the method will fail
 (InEntity:entity).GetOrigin<native><public>()<transacts><decides>:origin
 
-# Sets the global transform of this entity, in the case the entity does not have a transform_component it will create one and set its global transform
+# Sets the global transform of this entity, in the case the entity does not have a transform_component it will create one and set its global transform, except from <predicts> code on a client, which can't add one: give the entity its transform_component outside <predicts>. From <predicts> code on a client it moves the local copy, which the replicated transform later confirms or corrects, unless something outside Scene Graph drives that transform, such as a character's movement, or it follows an origin, itself or through an ancestor, where the write is refused.
 (InEntity:entity).SetGlobalTransform<native><public>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
 
 # Sets the local transform of this entity, in the case the entity does not have a transform_component it will create one and set its local transform

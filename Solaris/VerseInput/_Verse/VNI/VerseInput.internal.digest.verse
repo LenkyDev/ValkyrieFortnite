@@ -5,6 +5,7 @@ using {/Verse.org/Native}
 Input<public> := module:
     using {/Verse.org/SpatialMath}
     using {/Verse.org/Assets}
+    using {/Verse.org/SceneGraph}
     using {/Verse.org/Simulation}
     using {/Verse.org/Native}
     @available {MinUploadedAtFNVersion := 4110}
@@ -22,7 +23,7 @@ Input<public> := module:
         Gamepad
         Touch
 
-    # Flags for input devices currently available to the player. Updates at runtime as devices connect or disconnect. `Touch` is a platform capability and does not change during a session. Note that `Keyboard` and `Mouse` always carry the same value because the engine groups them as a single capability today.
+    # Flags for input devices currently available to the player. Updates at runtime as devices connect or disconnect. `Touch` is a platform capability and does not change during a session. On desktop, `Keyboard` and `Mouse` report the platform's capability and are always true.
     available_input_devices<native><public> := struct:
         Gamepad<native><public>:logic = external {}
 
@@ -92,19 +93,111 @@ Input<public> := module:
         EndDetectEvent<native><public>:listenable(tuple(player, float)) = external {}
 
     @available {MinUploadedAtFNVersion := 4200}
-    @deprecated {Message := "Use the input_events returned by GetInputEvents."}
+    @deprecated {Message := "Use the input_events returned by GetInputEvents, which now carries \<predicts\>."}
     predicts_input_events<epic_internal>(t:type) := class:
         (/Verse.org/Input/predicts_input_events:)Input_predicts_input_events_Variance<private>():tuple(t, t, t, t) = external {}
 
-        TriggerActivationEvent<epic_internal>:listenable(tuple(?player, t)) = external {}
+        TriggerActivationEvent<predicts><epic_internal>:listenable(tuple(?player, t)) = external {}
 
-        CancelActivationEvent<epic_internal>:listenable(tuple(?player, t, float)) = external {}
+        CancelActivationEvent<predicts><epic_internal>:listenable(tuple(?player, t, float)) = external {}
 
-        BeginDetectEvent<epic_internal>:listenable(tuple(?player, t)) = external {}
+        BeginDetectEvent<predicts><epic_internal>:listenable(tuple(?player, t)) = external {}
 
-        DetectionOngoingEvent<epic_internal>:listenable(tuple(?player, t, float)) = external {}
+        DetectionOngoingEvent<predicts><epic_internal>:listenable(tuple(?player, t, float)) = external {}
 
-        EndDetectEvent<epic_internal>:listenable(tuple(?player, float)) = external {}
+        EndDetectEvent<predicts><epic_internal>:listenable(tuple(?player, float)) = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # The phase of an input_action's evaluation lifecycle. Each input action progresses through these phases from BeginDetect to EndDetect. The names match the events on input_events:
+    # 
+    #                         /-----------<-------\ 
+    #  BeginDetect -> DetectionOngoing -> TriggerActivation -> EndDetect 
+    #            /\                         /\                                            / 
+    #              \---------------------> CancelActivation ----------------------/
+    input_evaluation_phase<native><public> := enum:
+        # Detection has started - e.g. a required key was just pressed. Always fires once at the start of every lifecycle, regardless of whether the action ultimately triggers or is canceled.
+        BeginDetect
+        # Detection is in progress - fires every tick between BeginDetect and either TriggerActivation or CancelActivation. Useful for input that requires a hold duration or continuous sampling.
+        DetectionOngoing
+        # The input met all required conditions and successfully fired. This is the phase to bind to for most activation logic, such as Jump on press.
+        TriggerActivation
+        # The input was canceled before it could complete evaluation - e.g. a key was released before a Press and Hold time threshold was met.
+        CancelActivation
+        # Detection has finished. Always fires as the terminal phase of a lifecycle, paired with the original BeginDetect.
+        EndDetect
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # A scene event sent through the Scene Graph when an input_action changes state.
+    #  * Value has the same type as the input_action that produced the event (logic, float or vector3). Handle the event by matching against logic_input_event, float_input_event or vector_input_event; a generic input_event(t) cannot be matched directly.
+    #  * Override a component's OnReceive function to handle these events. Returning true consumes the event, which stops it propagating to lower-priority subscribers.
+    input_event<native><public>(t:type) := class<epic_internal>(scene_event):
+        (/Verse.org/Input/input_event:)Input_input_event_Variance<private>():tuple(t, t) = external {}
+
+        # The player who caused this input event.
+        Player<native><public>:player
+
+        # The action whose state changed.
+        Action<native><public>:input_action(t)
+
+        # The value generated by the physical input during this evaluation phase. Meaningful for BeginDetect, DetectionOngoing, TriggerActivation and CancelActivation; zero for EndDetect.
+        Value<native><public>:t
+
+        # The evaluation phase that fired to produce this event.
+        Phase<native><public>:input_evaluation_phase
+
+        # Seconds since detection began. Meaningful for DetectionOngoing, CancelActivation and EndDetect; zero for BeginDetect and TriggerActivation.
+        ElapsedSeconds<native><public>:float
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # An input_event produced by a logic-valued input_action, such as a button press.
+    logic_input_event<native><public> := class<epic_internal>(input_event(logic)):
+
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # An input_event produced by a float-valued input_action, such as an analog trigger.
+    float_input_event<native><public> := class<epic_internal>(input_event(float)):
+
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # An input_event produced by a vector3-valued input_action, such as a movement axis.
+    vector_input_event<native><public> := class<epic_internal>(input_event((/Verse.org/SpatialMath:)vector3)):
+
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    # Module import path: /Verse.org/Input/InputPriorities
+    # Predefined priority bands for routing input events to Scene Graph subscribers. A higher priority receives events first and may consume them, stopping delivery to lower-priority subscribers. The bands are widely spaced because rationals are dense, so developers can slot custom priorities between the predefined values.
+    InputPriorities<public> := module:
+        # Highest priority, for example confirmation dialogs.
+        Modal<public>:rational = external {}
+
+        # Full-screen states such as pause, inventory, or shop.
+        Menu<public>:rational = external {}
+
+        # Overlays that coexist with the world, such as radial menus and quick-slots.
+        HUD<public>:rational = external {}
+
+        # Primary gameplay interaction. Lowest predefined priority.
+        Game<public>:rational = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    input_subscription_entry<native><epic_internal> := class<epic_internal>(cancelable):
+        Cancel<override>()<transacts>:void = external {}
+
+        Priority<native><epic_internal>:rational
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @experimental
+    input_mapping_entry<native><epic_internal> := class<epic_internal>(cancelable):
+        Cancel<override>()<transacts>:void = external {}
+
+        Mapping<native><epic_internal>:input_mapping
 
     @available {MinUploadedAtFNVersion := 4000}
     # The per-player input manager. Get one for a player with 'GetPlayerInput', then use it to:   * Turn input mappings on or off for that player with 'AddInputMapping' / 'RemoveInputMapping'.   * Get the 'input_events' object for an 'input_action' with 'GetInputEvents', and subscribe to its events to react to that input. An input_action only generates events for a player while at least one input_mapping that references it is active on that player.
@@ -115,13 +208,13 @@ Input<public> := module:
         # Removes the given input_mapping from the player, which will disable the input_actions within it from being processed and prevent them from executing events.
         RemoveInputMapping<native><public>(InputMapping:input_mapping):void
 
-        # Returns the input_events object for the given input_action, allowing you to bind to events for this action.
+        # Returns the input_events for this action. Subscribe during server setup; a handler marked <predicts> can also run on clients.
         GetInputEvents<native><public>(ActionToBind:input_action(t) where t:type):input_events(t)
 
         # The player's current preferred input method, updated when the player switches between keyboard/mouse, gamepad, or touch.
         var<internal> PreferredInputMethod<native><public>:input_method = external {}
 
-        # The set of input device capabilities currently available to the player, updated at runtime as devices connect or disconnect.
+        # The set of input devices currently available to the player, updated at runtime as devices connect or disconnect.
         var<internal> AvailableInputDevices<native><public>:available_input_devices = external {}
 
         @experimental
@@ -140,7 +233,7 @@ Input<public> := module:
         ScreenOrientationChangeEvent<native><epic_internal>:listenable(screen_orientation) = external {}
 
         @available {MinUploadedAtFNVersion := 4200}
-        @deprecated {Message := "Use GetInputEvents."}
+        @deprecated {Message := "Use GetInputEvents {0oe2}{0o80}{0o94} the returned input_events now carries \<predicts\>."}
         GetPredictsInputEvents<epic_internal>(ActionToBind:input_action(t) where t:type):predicts_input_events(t) = external {}
 
         @available {MinUploadedAtFNVersion := 4300}
@@ -153,16 +246,47 @@ Input<public> := module:
 
         MakeVector3InputEvents<native_callable><epic_internal>():input_events((/Verse.org/SpatialMath:)vector3) = external {}
 
+        @available {MinUploadedAtFNVersion := 4400}
+        @experimental
+        MakeLogicInputEvent<native_callable><epic_internal>(Player:player, Action:input_action(logic), Value:logic, Phase:input_evaluation_phase, ElapsedSeconds:float):logic_input_event = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        @experimental
+        MakeFloatInputEvent<native_callable><epic_internal>(Player:player, Action:input_action(float), Value:float, Phase:input_evaluation_phase, ElapsedSeconds:float):float_input_event = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        @experimental
+        MakeVectorInputEvent<native_callable><epic_internal>(Player:player, Action:input_action((/Verse.org/SpatialMath:)vector3), Value:(/Verse.org/SpatialMath:)vector3, Phase:input_evaluation_phase, ElapsedSeconds:float):vector_input_event = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        @experimental
+        # Subscribes E to receive input_event scene events for this player's input actions. Delivery is in descending Priority order; entries with equal Priority receive events in subscription order. A component that returns true from its OnReceive consumes the event and stops delivery to lower-priority subscribers. See InputPriorities for the predefined priority bands.
+        # The subscription lasts until it is cancelled. While E is not in the scene it receives no events; once it is back in the scene it receives them again, without subscribing again.
+        Subscribe<public>(E:entity, Priority:rational)<transacts>:cancelable = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        @experimental
+        # Enables InputMapping and the input_actions within it for evaluation. Each call is one hold on the mapping; it stays enabled until every hold is released. Canceling the returned cancelable releases this call's hold only. RemoveInputMapping does not release these holds.
+        AddMapping<public>(InputMapping:input_mapping)<transacts>:cancelable = external {}
+
+        @experimental
+        @available {MinUploadedAtFNVersion := 4400}
+        var Subscriptions<native><epic_internal>:[]input_subscription_entry = external {}
+
+        @experimental
+        @available {MinUploadedAtFNVersion := 4400}
+        var MappingEntries<native><epic_internal>:[]input_mapping_entry = external {}
+
         @available {MinUploadedAtFNVersion := 4200}
-        @deprecated {Message := "Use GetInputEvents."}
+        @deprecated {Message := "Use GetInputEvents {0oe2}{0o80}{0o94} the returned input_events now carries \<predicts\>."}
         MakeLogicPredictsInputEvents<epic_internal>():predicts_input_events(logic) = external {}
 
         @available {MinUploadedAtFNVersion := 4200}
-        @deprecated {Message := "Use GetInputEvents."}
+        @deprecated {Message := "Use GetInputEvents {0oe2}{0o80}{0o94} the returned input_events now carries \<predicts\>."}
         MakeFloatPredictsInputEvents<epic_internal>():predicts_input_events(float) = external {}
 
         @available {MinUploadedAtFNVersion := 4200}
-        @deprecated {Message := "Use GetInputEvents."}
+        @deprecated {Message := "Use GetInputEvents {0oe2}{0o80}{0o94} the returned input_events now carries \<predicts\>."}
         MakeVector3PredictsInputEvents<epic_internal>():predicts_input_events((/Verse.org/SpatialMath:)vector3) = external {}
 
     @available {MinUploadedAtFNVersion := 4100}
@@ -183,13 +307,13 @@ Input<public> := module:
     (Player:player).DeprojectViewportToWorld<native><public>(ViewportPosition:(/Verse.org/SpatialMath:)vector3)<reads>:deproject_results
 
     @available {MinUploadedAtFNVersion := 4200}
-    # Diagnostic helper that logs the timestamp and current net mode to LogVerseInput.
-    VerseInput_TestPredictsPing<native><epic_internal>()<transacts>:void
+    # Diagnostic helper for verifying <predicts> code execution. Logs the timestamp and the current net mode to LogVerseInput. Call from a <predicts> Verse function to confirm the same Verse code runs on both server and client — the log line will appear once with NetMode=DedicatedServer/ListenServer and once with NetMode=Client (or just NetMode=Standalone in PIE single-process). Marked <predicts> so it can be invoked from a <predicts> calling context.
+    VerseInput_TestPredictsPing<native><epic_internal>()<transacts><predicts>:void
 
     @available {MinUploadedAtFNVersion := 4000}
     # Module import path: /Verse.org/Input/UI
     # The module contains a set of Input Actions that are available in UI mode, given that they're bound to an interactive UI element.
-    UI<public> := module:
+    (/Verse.org/Input:)UI<public> := module:
         using {/Verse.org/SpatialMath}
         using {/Verse.org/Native}
         using {/Verse.org/Assets}

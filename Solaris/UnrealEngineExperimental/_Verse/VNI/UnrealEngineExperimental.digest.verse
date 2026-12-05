@@ -103,6 +103,7 @@ Curves<public> := module:
     log_channel<native><public> := class<abstract>:
 
 
+    @predicts_compatible
     # log class to send messages to the default log
     log<native><public> := class:
         # Channel class name will be added as a prefix used when printing the message e.g. '[log_channel]: #Message

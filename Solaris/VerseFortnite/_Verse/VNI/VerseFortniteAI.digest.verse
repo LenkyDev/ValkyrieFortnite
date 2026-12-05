@@ -213,6 +213,8 @@ AI<public> := module:
         # Navigate toward the specified navigation target.
         NavigateTo<native><public>(Target:navigation_target, ?MovementType:movement_type = external {}, ?ReachRadius:float = external {}, ?AllowPartialPath:logic = external {})<suspends>:result(navigation_action_success_type, navigation_action_error_type)
 
+        var<private> DefaultMovementType<native><protected>:movement_type = external {}
+
         # Multiplier on the movement speed (value is clamped between 0.5 and 2).
         var MovementSpeedMultiplier<public>:float = external {}
 
@@ -451,4 +453,5 @@ Animation<public> := module:
 
 # Module import path: /Fortnite.com/Assets
 (/Fortnite.com:)Assets<public> := module:
+    @predicts_compatible
     npc_character_definition<native><public> := class<computes><final><epic_internal>:

@@ -331,6 +331,7 @@ fort_weapon_component<native><public> := class<abstract><final_super><internal>(
     HolsterChangedEvent<native><final><public>:listenable(tuple()) = external {}
 
     @replicated("RepNotify")
+    @transient
     var WeaponComponentData<native><epic_internal>:fort_weapon_component_data = external {}
 
     OnRep_WeaponComponentData<native><epic_internal>():void

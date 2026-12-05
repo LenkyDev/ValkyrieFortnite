@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/Lime",
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"ProductChunkId": 13,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -45,6 +45,21 @@
 		}
 	],
 	"Plugins": [
+		{
+			"Name": "Academy_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "FrogT_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "HermesT_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
 		{
 			"Name": "LimeEntityItems",
 			"Enabled": true,
@@ -523,6 +538,11 @@
 		},
 		{
 			"Name": "Primitives_Composition",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Sika_Bound",
 			"Enabled": true,
 			"Optional": true
 		},

@@ -9,7 +9,7 @@
 	"BuiltInAutoRegister": true,
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"IsGameFeatureSet": true,
 	"InstallItem": {
 		"InstallPhase": "Modular",

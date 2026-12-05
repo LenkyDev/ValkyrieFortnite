@@ -89,6 +89,10 @@ fort_inventory_trap_component<native><public> := class<final>(fort_br_inventory_
 fort_inventory_collectibles_component<native><epic_internal> := class<final>(fort_inventory_component):
 
 
+# `fort_radcow_inventory_weapon_hotbar_component` is the RadCow weapons/gadgets hotbar. Extractables (sprites and relics) are carried in it without consuming inventory capacity, so weapon slots and sprites do not compete for the same space.
+fort_radcow_inventory_weapon_hotbar_component<native><epic_internal> := class<final>(fort_br_inventory_weapon_hotbar_component):
+
+
 # `fort_inventory_resources_component` is the inventory for Fortnite resources.
 fort_inventory_resources_component<native><public> := class<final>(fort_inventory_component):
 
@@ -164,6 +168,7 @@ fort_item_definition_entity<native><epic_internal> := class<concrete>(fort_item_
     DescriptionComponent<native><epic_internal>:?description_component = external {}
 
 @hide_in_editor
+@predicts_compatible
 proxy_table<native><epic_internal> := class<unique><final><epic_internal>(asset):
 
 
@@ -171,6 +176,7 @@ proxy_table<native><epic_internal> := class<unique><final><epic_internal>(asset)
 # Owner poses let an item affect their owner's default animation stance. 
 #  For example, to make a character hold an item like a torch, or a 2-handed weapon.
 fort_character_pose_modifier<native><public> := class<abstract><epic_internal>:
+    @validator_ignore_access_specifiers
     ProxyTable<native><epic_internal>:proxy_table
 
 fort_character_pose_modifier_fire_torch<public> := class<final><concrete>(fort_character_pose_modifier):

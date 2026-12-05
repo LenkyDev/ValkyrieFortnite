@@ -9,7 +9,7 @@ using {/Verse.org/SceneGraph}
 # Common fields on every sense detection event.
 sense_detection_event<public> := class(scene_event):
     # The entity this perception attributes to.
-    DetectedEntity<public>:entity
+    DetectedEntity<public>:entity_handle
 
     # Whether this event begins, ends, or is a single instant detection.
     DetectionState<public>:sense_detection_state
@@ -40,23 +40,6 @@ hearing_data<public> := class<castable>:
 
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
-# Perception event for Hearing.
-hearing_detection_event<public> := class(sense_detection_event):
-    # The `hearing_emitter_component` that produced this detection.
-    Emitter<public>:hearing_emitter_component
-
-    # The `hearing_detector_component` that observed this detection.
-    Detector<public>:hearing_detector_component
-
-    # Active or Inactive for passive audible sources.
-    # Instant for one-shot pulses fired via Emit.
-    DetectionState<override>:sense_detection_state
-
-    # Snapshot of the hearing_data at event time.
-    HearingData<public>:hearing_data
-
-@available {MinUploadedAtFNVersion := 4310}
-@experimental
 # Predicate invoked per `hearing_detection_event`.
 # The event is delivered to the subscriber only when the filter succeeds.
 hearing_filter<public> := type {_(:hearing_detection_event)<decides><reads>:void}
@@ -78,8 +61,6 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
     # Passive emission Tags applied to this emitter's sound.
     var PassiveEmissionSoundTags<public>:[]tag = external {}
 
-    ParticipatesInBroadphase<protected>()<transacts>:logic = external {}
-
     OnBeginSimulation<override>():void = external {}
 
     OnEndSimulation<override>():void = external {}
@@ -87,7 +68,7 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
     # Returns the entity this emitter attributes perceptions to.
     # Override for dynamic attribution.
     # Defaults to the emitter's own entity.
-    GetRepresentedEntity<public>()<transacts>:entity = external {}
+    GetRepresentedEntity<public>()<transacts>:entity_handle = external {}
 
     # Returns this emitter's passive hearing_data.
     GetPassiveHearingData<public>()<transacts>:hearing_data = external {}
@@ -103,8 +84,6 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
 # surfaced. Attached to the actor's interop entity, so `GetRepresentedEntity` already resolves to the
 # right subject and `Position` already tracks the actor.
 actor_hearing_emitter_component<native><epic_internal> := class<final_super>(hearing_emitter_component):
-    ParticipatesInBroadphase<override>()<transacts>:logic = external {}
-
     GetPassiveHearingData<override>()<transacts>:hearing_data = external {}
 
 @available {MinUploadedAtFNVersion := 4310}
@@ -133,9 +112,30 @@ hearing_detector_component<native><public> := class<final_super>(component, spat
     # the caller stored on it and the position of the entity it stands on.
     OnNoiseHeard<native_callable><epic_internal>(Emitter:hearing_emitter_component)<transacts>:void = external {}
 
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Handle to a `hearing_detector_component`. Use to read the current `hearing_data` for an emitter during an active detection.
+hearing_detector_handle<public> := class<computes><final><epic_internal>(component_handle(hearing_detector_component)):
     # Returns the current hearing_data for the given emitter as heard by this detector.
     # Fails if the detector is not currently detecting the given emitter.
-    GetCurrentHearingData<public>(Emitter:hearing_emitter_component)<transacts><decides>:hearing_data = external {}
+    GetCurrentHearingData<public>(Emitter:component_handle(hearing_emitter_component))<transacts><decides>:hearing_data = external {}
+
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Perception event for Hearing.
+hearing_detection_event<public> := class(sense_detection_event):
+    # The `hearing_emitter_component` that produced this detection.
+    Emitter<public>:component_handle(hearing_emitter_component)
+
+    # The `hearing_detector_component` that observed this detection.
+    Detector<public>:hearing_detector_handle
+
+    # Active or Inactive for passive audible sources.
+    # Instant for one-shot pulses fired via Emit.
+    DetectionState<override>:sense_detection_state
+
+    # Snapshot of the hearing_data at event time.
+    HearingData<public>:hearing_data
 
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
@@ -149,25 +149,6 @@ sight_data<public> := class<castable>:
 
     # Global position of the detector when the event was delivered.
     DetectorPosition<public>:(/Verse.org/SpatialMath:)vector3 = external {}
-
-@available {MinUploadedAtFNVersion := 4310}
-@experimental
-# Perception event for Sight.
-sight_detection_event<public> := class(sense_detection_event):
-    # The `sight_emitter_component` that produced this detection.
-    Emitter<public>:sight_emitter_component
-
-    # The `sight_detector_component` that observed this detection.
-    Detector<public>:sight_detector_component
-
-    # The entity this perception attributes to.
-    DetectedEntity<override>:entity
-
-    # The detection state at event time.
-    DetectionState<override>:sense_detection_state
-
-    # Snapshot of the sight_data at event time.
-    SightData<public>:sight_data
 
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
@@ -193,7 +174,7 @@ sight_emitter_component<native><public> := class<final_super>(component):
     # Returns the entity this emitter attributes perceptions to.
     # Override for dynamic attribution, e.g. a held weapon attributing to its wielder.
     # Defaults to the entity this emitter is attached to.
-    GetRepresentedEntity<public>()<transacts>:entity = external {}
+    GetRepresentedEntity<public>()<transacts>:entity_handle = external {}
 
     # Returns this emitter's current sight_data, evaluated from the given detector position.
     GetSightData<public>(DetectorPosition:(/Verse.org/SpatialMath:)vector3)<transacts>:sight_data = external {}
@@ -213,7 +194,7 @@ actor_sight_emitter_component<native><epic_internal> := class<final_super>(sight
 # HalfAngle, Range, and NearClipRadius together define the sight cone, aligned along the entity's Forward axis.
 sight_detector_component<native><public> := class<final_super>(component):
     @editable
-    # Cone half-angle in radians. Clamped between `0.0` and `pi/2`.
+    # Cone half-angle in radians. Clamped between `0.0` and `pi`.
     var HalfAngle<native><public>:float
 
     @editable
@@ -243,9 +224,32 @@ sight_detector_component<native><public> := class<final_super>(component):
     # Cancel the returned cancelable to unsubscribe.
     Subscribe<public>(Receiver:entity, Filter:sight_filter)<transacts>:cancelable = external {}
 
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Handle to a `sight_detector_component`. Use to read the current sight_data for an emitter during an active detection.
+sight_detector_handle<public> := class<computes><final><epic_internal>(component_handle(sight_detector_component)):
     # Returns the current sight_data for the given emitter as seen by this detector.
     # Fails if the detector is not currently detecting the given emitter.
-    GetCurrentSightData<public>(Emitter:sight_emitter_component)<transacts><decides>:sight_data = external {}
+    GetCurrentSightData<public>(Emitter:component_handle(sight_emitter_component))<transacts><decides>:sight_data = external {}
+
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Perception event for Sight.
+sight_detection_event<public> := class(sense_detection_event):
+    # The `sight_emitter_component` that produced this detection.
+    Emitter<public>:component_handle(sight_emitter_component)
+
+    # The `sight_detector_component` that observed this detection.
+    Detector<public>:sight_detector_handle
+
+    # The entity this perception attributes to.
+    DetectedEntity<override>:entity_handle
+
+    # The detection state at event time.
+    DetectionState<override>:sense_detection_state
+
+    # Snapshot of the sight_data at event time.
+    SightData<public>:sight_data
 
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
@@ -297,22 +301,6 @@ touch_data<public> := class<castable>:
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-# Touch perception event. DetectionState is Active on the first mesh_part contact with an emitter, Inactive when the last separates. TouchData is a snapshot fixed at the transition; for values tracking the ongoing contact call Detector.GetCurrentTouchData during Active. Cast an incoming scene_event via touch_detection_event[E] for typed access.
-touch_detection_event<public> := class(sense_detection_event):
-    # The emitter that was touched.
-    Emitter<public>:touch_emitter_component
-
-    # The detector that felt the touch.
-    Detector<public>:touch_detector_component
-
-    # Active or Inactive; touch is continuous and never emits Instant.
-    DetectionState<override>:sense_detection_state
-
-    # Snapshot of the contact for this transition.
-    TouchData<public>:touch_data
-
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Predicate invoked per touch_detection_event; deciding delivers the event to the subscriber.
 touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 
@@ -321,7 +309,7 @@ touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 # Marks an entity as something that can be touched. Placement matters: collisions look upward through the scene graph from the colliding entity to find the nearest ancestor bearing a touch_emitter_component; a collision with no touch_emitter anywhere in the ancestry fires no event.
 touch_emitter_component<public> := class<final_super>(component):
     # The entity this emitter attributes perceptions to. Defaults to the emitter's own entity; override for dynamic attribution.
-    GetRepresentedEntity<public>()<transacts>:entity = external {}
+    GetRepresentedEntity<public>()<transacts>:entity_handle = external {}
 
     OnRemovingFromScene<override>():void = external {}
 
@@ -375,5 +363,25 @@ touch_detector_component<public> := class<final_super>(component):
     # Remove mesh components from the detector's collision-event sources. If the detector currently has active subscribers, the collision listeners are re-wired to drop the removed meshes.
     RemoveMeshComponents<public>(TargetMeshes:[]mesh_component)<transacts>:void = external {}
 
-    # Return the latest touch_data cached for Emitter. Succeeds while this detector has an open contact with it, fails otherwise. Refreshed on every continuing-collide signal.
-    GetCurrentTouchData<public>(Emitter:touch_emitter_component)<transacts><decides>:touch_data = external {}
+@available {MinUploadedAtFNVersion := 4300}
+@experimental
+# Handle to a `touch_detector_component`.
+touch_detector_handle<public> := class<computes><final><epic_internal>(component_handle(touch_detector_component)):
+    # Return the latest touch_data cached for Emitter. Succeeds while the detector has an open contact with it, fails otherwise. Refreshed on every continuing-collide signal.
+    GetCurrentTouchData<public>(Emitter:component_handle(touch_emitter_component))<transacts><decides>:touch_data = external {}
+
+@available {MinUploadedAtFNVersion := 4300}
+@experimental
+# Touch perception event. DetectionState is Active on the first mesh_part contact with an emitter, Inactive when the last separates. TouchData is a snapshot fixed at the transition; for values tracking the ongoing contact call Detector.GetCurrentTouchData during Active. Cast an incoming scene_event via touch_detection_event[E] for typed access.
+touch_detection_event<public> := class(sense_detection_event):
+    # The emitter that was touched.
+    Emitter<public>:component_handle(touch_emitter_component)
+
+    # The detector that felt the touch.
+    Detector<public>:touch_detector_handle
+
+    # Active or Inactive; touch is continuous and never emits Instant.
+    DetectionState<override>:sense_detection_state
+
+    # Snapshot of the contact for this transition.
+    TouchData<public>:touch_data

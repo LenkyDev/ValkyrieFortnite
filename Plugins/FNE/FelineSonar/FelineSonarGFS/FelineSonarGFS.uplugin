@@ -1,0 +1,111 @@
+{
+	"FileVersion": 3,
+	"CanContainContent": true,
+	"NoCode": true,
+	"NoGameFeatureContent": true,
+	"ExplicitlyLoaded": true,
+	"EnabledByDefault": false,
+	"BuiltInInitialFeatureState": "Installed",
+	"BuiltInAutoRegister": true,
+	"BuiltInAutoLoad": false,
+	"BuiltInAutoActivate": false,
+	"EditorCustomVirtualPath": "FNE/FelineSonar",
+	"FortReleaseVersion": "44.00",
+	"IsGameFeatureSet": true,
+	"InstallItem": {
+		"InstallPhase": "Modular",
+		"Name": "FelineSonarGFS",
+		"DependsOn": "Creative",
+		"BootStage": "Product"
+	},
+	"ProductChunkId": 13,
+	"CookAsDLC": "Creative",
+	"RequiredEntitlements": {
+		"Create": {
+			"VKCreateUGCEpicDeveloper": "13bed52c90d4405abb84bb59f1e9c3ad",
+			"VKIPAgreement": "32927964d7964134b0f80d20ab02d082",
+			"VKCreateUGCFelineSonar": "f9d0fbeaa1624db1be19e49e6d9136e2"
+		},
+		"Edit": {
+			"VKCreateUGCEpicDeveloper": "13bed52c90d4405abb84bb59f1e9c3ad",
+			"VKCreateUGCFelineSonar": "f9d0fbeaa1624db1be19e49e6d9136e2"
+		}
+	},
+	"Plugins": [
+		{
+			"Name": "FelineSonarGFSMetaData",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "FelineSonarIslandUIOverrides",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "FelineSonarCosmetics",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "FelineSonar_CharacterSpawner",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "FNE_FelineSonar_ItemA",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "FelineSonar_Comp",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "FelineSonarEntityItems",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "NarrowFleaChrome",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "NarrowFleaEnv",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "NarrowFleaObsidian",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		},
+		{
+			"Name": "NarrowFleaWind",
+			"Enabled": true,
+			"Optional": true,
+			"Activate": true
+		}
+	],
+	"Version": 0,
+	"VersionName": "",
+	"FriendlyName": "",
+	"Description": "",
+	"Category": "",
+	"CreatedBy": "",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false
+}

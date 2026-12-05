@@ -14,6 +14,11 @@
 			"Name": "VerseDevicesEditor",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "CreativeDeviceTools",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
 		}
 	],
 	"Plugins": [
@@ -62,6 +67,13 @@
 		{
 			"Name": "GameplayEventRouter",
 			"Enabled": true
+		},
+		{
+			"Name": "ToolsetRegistry",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
 		},
 		{
 			"Name": "Solaris",

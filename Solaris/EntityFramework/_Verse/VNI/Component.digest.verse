@@ -264,10 +264,12 @@ directional_light_component<native><public> := class<final>(light_component):
 KeyframedMovement<public> := module:
     using {/Verse.org/Simulation}
     using {/Verse.org/SpatialMath}
+    using {/Verse.org/Native}
     # Base class for an animation easing function.
     easing_function<native><public> := class<abstract><computes><epic_internal>:
         Evaluate<native><public>(Input:float):float
 
+    @ignore_constructor_access_specifier
     # Cubic bezier easing function. See CubicBezierEasingFunctions for some basic easing values.
     cubic_bezier_easing_function<native><public> := class<concrete><computes><epic_internal>(easing_function):
         X0<native><public>:float = external {}
@@ -476,6 +478,36 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 # Refers to the mesh_component and optional mesh_part at one end of a sweep_hit, overlap_hit or collision_hit, without granting access to them.
 mesh_part_handle<public> := class<computes><final><epic_internal>(component_handle(mesh_component)):
 
+
+@available {MinUploadedAtFNVersion := 4400}
+# A component that lets its entity be occupied by one other entity, and possessed by that occupant's agent.
+occupancy_component<native><public> := class<final_super>(possessable_component, enableable):
+    # Enable this, allowing it to be occupied.
+    Enable<native><override>():void
+
+    # Disable this. A disabled occupancy_component cannot be occupied; an existing occupant is left alone.
+    Disable<native><override>():void
+
+    # Succeeds if this is enabled, fails if it's disabled.
+    IsEnabled<native><override>()<transacts><decides>:void
+
+    # The entity currently occupying this component.
+    var<private> Occupant<native><final><public>:?entity = external {}
+
+    # Clear the occupant. No-op when unoccupied.
+    Vacate<final><public>()<transacts>:void = external {}
+
+    # Occupies this with NewOccupant. Fails if this this component is disabled, already occupied.
+    Occupy<final><public>(NewOccupant:entity)<transacts><decides>:void = external {}
+
+    # Reports whether this component can be occupied, i.e. not disabled or already occupied.
+    CanOccupy<public>(NewOccupant:entity)<decides><reads>:void = external {}
+
+    # Fires when an occupant takes this. Payload is (this component, the occupant entity).
+    OccupiedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}
+
+    # Fires when an occupant leaves. Payload is (this component, the former occupant entity).
+    VacatedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}
 
 # Used to spawn a `particle_system` at the location of this entity. The `particle_system` will simulate while the `particle_system_component` is in the scene.
 # 

@@ -24,11 +24,6 @@
 			"Name": "LoreSourceControlSlate",
 			"Type": "EditorNoCommandlet",
 			"LoadingPhase": "PostEngineInit"
-		},
-		{
-			"Name": "LoreSourceControlNotification",
-			"Type": "Editor",
-			"LoadingPhase": "PostEngineInit"
 		}
 	],
 	"Plugins": [

@@ -1,0 +1,31 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Valkyrie Asset Live Compile",
+	"Description": "Send and Hot-reload compiled assets to live-edit clients without a content cook.",
+	"Category": "Valkyrie",
+	"CreatedBy": "Epic Games, Inc.",
+	"CanContainContent": false,
+	"EnabledByDefault": false,
+	"SupportedTargetPlatforms": [ "Win64", "Linux", "LinuxArm64" ],
+	"Modules": [
+		{
+			"Name": "ValkyrieAssetLiveCompile",
+			"Type": "RuntimeNoCommandlet",
+			"LoadingPhase": "PostEngineInit",
+			"TargetAllowList": [ "Editor", "Client", "Server" ],
+			"TargetConfigurationDenyList": [ "Shipping" ]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "LiveEditObject",
+			"Enabled": true
+		},
+		{
+			"Name": "Niagara",
+			"Enabled": true
+		}
+	]
+}

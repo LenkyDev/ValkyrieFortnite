@@ -1,0 +1,50 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Cadence SceneGraph",
+	"Description": "Tracks SceneGraph entities a player possesses in the Cadence state cache, so their replicated transforms are compared against the client's prediction for the same frame and corrected by a resimulation; feeds Cadence-replicated input to Verse input on the server and to possessed_input_component everywhere.",
+	"Category": "Physics",
+	"CreatedBy": "Epic Games, Inc.",
+	"CanContainContent": false,
+	"CanContainVerse": true,
+	"VersePath": "/UnrealEngine.com/Cadence",
+	"VerseScope": "InternalAPI",
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": true,
+	"Installed": false,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "CadenceSceneGraph",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "Cadence",
+			"Enabled": true
+		},
+		{
+			"Name": "EntityFramework",
+			"Enabled": true
+		},
+		{
+			"Name": "Solaris",
+			"Enabled": true
+		},
+		{
+			"Name": "Verse",
+			"Enabled": true
+		},
+		{
+			"Name": "VerseInput",
+			"Enabled": true
+		},
+		{
+			"Name": "VerseSpatialMath",
+			"Enabled": true
+		}
+	]
+}

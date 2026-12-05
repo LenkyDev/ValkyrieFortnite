@@ -1,25 +1,10 @@
-# Verse path: /Verse.org/VehicleFramework
-using {/Verse.org/Native}
-using {/Verse.org/Temporary/EpicGamesRestricted/Network}
-using {/Verse.org/Simulation}
+# Verse path: /UnrealEngine.com/Vehicles
 using {/Verse.org/SceneGraph}
+using {/Verse.org/Native}
 @available {MinUploadedAtFNVersion := 4400}
-# A generic seat (derives possessable_component)
-seat_component<native><epic_internal> := class<final_super>(possessable_component, enableable):
-    Enable<native><override>():void
+# Empty intermediate base for ground vehicles that 'drive' on wheels (e.g. car, motorcycle).
+driving_vehicle_component<native><epic_internal> := class(vehicle_component):
 
-    Disable<native><override>():void
-
-    IsEnabled<native><override>()<transacts><decides>:void
-
-    # Fires when this seat is enabled or disabled.
-    SeatEnabledChangedEvent<native><final><public>:listenable(seat_component) = external {}
-
-    @editable {}
-    @category("Seat")
-    @replicated("RepNotify")
-    # Whether this seat can be occupied. A disabled seat is skipped by the entry seat search.
-    var Enabled<native><epic_internal>:logic = external {}
 
 @available {MinUploadedAtFNVersion := 4400}
 # the component that makes an entity a vehicle

@@ -3,6 +3,7 @@
 FNECon<public> := module:
     using {/Verse.org/Simulation}
     using {/Verse.org/Assets}
+    @predicts_compatible
     # Data type used for conversations.
     conversation_database<native><epic_internal> := class<computes><concrete><epic_internal>(asset):
 

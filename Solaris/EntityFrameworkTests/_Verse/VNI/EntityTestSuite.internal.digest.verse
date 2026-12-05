@@ -42,6 +42,9 @@ EntityTestSuite<public> := module:
 
         PreloadChild2<native_callable><epic_internal>()<suspends>:logic = external {}
 
+    test_entity_suite_component<native><epic_internal> := class<final_super>(component):
+
+
     @hide_in_editor
     test_contentscope_events_component<native><epic_internal> := class<final_super>(component):
         KeyframeReachedEvent<native><public>:listenable(tuple()) = external {}
@@ -248,6 +251,11 @@ EntityTestSuite<public> := module:
         @editable
         TestInt<native><public>:int = external {}
 
+    @hide_in_editor
+    unset_property_component<native><epic_internal> := class<final_super>(component):
+        @editable
+        RequiredInt<native><public>:int
+
     property_component<native><epic_internal> := class<final_super>(component):
         @editable
         Integer<native><public>:int = external {}
@@ -281,6 +289,32 @@ EntityTestSuite<public> := module:
     transient_test_type<native><epic_internal> := class:
         var TestValue<public>:int = external {}
 
+    @experimental
+    @hide_in_editor
+    test_player_primitive_data_mesh_component<native><epic_internal> := class<final><epic_internal>(mesh_component):
+        Mesh<override>:mesh = external {}
+
+    @experimental
+    @hide_in_editor
+    @predicts_compatible
+    test_player_primitive_data_payload<native><epic_internal> := class<final><concrete><epic_internal>(player_primitive_data_payload):
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Red<native><epic_internal>:float = external {}
+
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Green<native><epic_internal>:float = external {}
+
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Blue<native><epic_internal>:float = external {}
+
+    @experimental
+    @hide_in_editor
+    test_player_primitive_data_component<native><epic_internal> := class<final_super><epic_internal>(component):
+        OnComputed<native><epic_internal>():void
+
+        SubscribeToComputeEvent<native_callable><epic_internal>():void = external {}
+
+        Invalidate<native_callable><epic_internal>((local:)Red:float, (local:)Green:float, (local:)Blue:float):void = external {}
+
+        OnComputePlayerPrimitiveData<epic_internal>(Context:player_primitive_data_context):void = external {}
+
     test_rootobject_component<native><epic_internal> := class<final_super>(component):
         @editable {}
         @display_name("StableRootObject")
@@ -310,6 +344,14 @@ EntityTestSuite<public> := module:
     @hide_in_editor
     test_grouped_material<native><epic_internal> := class(material):
         MaterialPath<override>:string = external {}
+
+    @hide_in_editor
+    test_preserve_color_alpha_material<native><epic_internal> := class(material):
+        MaterialPath<override>:string = external {}
+
+        OnRep_GeneratedColor__PreserveColorAlpha<epic_internal>()<transacts>:void = external {}
+
+        OnRep_StorageColor__PreserveColorAlpha<epic_internal>()<transacts>:void = external {}
 
     @hide_in_editor
     test_grouped_material_component<native><epic_internal> := class<final_super>(component):
@@ -366,6 +408,9 @@ EntityTestSuite<public> := module:
             Test_MoverSeesOwnSameFrameAddedExit
             Test_StationaryListenerSeesPlacedMoverExit
             Test_LateListenerSeesPlacedMoverExit
+            Test_FindOverlapHits_DynamicMeshPart_Single
+            Test_FindOverlapHits_DynamicMeshParts_Multiple
+            Test_FindOverlapHits_DynamicMeshPart_AfterRemoval
 
         @available {MinUploadedAtFNVersion := 4300}
         @experimental
@@ -573,6 +618,36 @@ EntityTestSuite<public> := module:
             Test_FindOverlapHits_MeshParts<epic_internal>()<suspends>:test_physics_result = external {}
 
             @experimental
+            SpawnDynamicSpheresUnderVolume<epic_internal>(SphereLefts:[]float, VolumeLeft:float, VolumeLeftScale:float):?tuple([]test_physics_sphere_mesh_component, test_physics_cube_mesh_component, test_physics_cube_mesh_component) = external {}
+
+            @experimental
+            CountFallenSpheres<epic_internal>(Spheres:[]test_physics_sphere_mesh_component):int = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            CountOverlapHits<epic_internal>(Volume:test_physics_cube_mesh_component):int = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            CountOverlapHitsNamingPart<epic_internal>(Volume:test_physics_cube_mesh_component, Part:mesh_part):int = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            CountOverlapHitsWithNoPart<epic_internal>(Volume:test_physics_cube_mesh_component):int = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            Test_FindOverlapHits_DynamicMeshPart_Single<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            Test_FindOverlapHits_DynamicMeshParts_Multiple<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
+
+            @available {MinUploadedAtFNVersion := 4300}
+            @experimental
+            Test_FindOverlapHits_DynamicMeshPart_AfterRemoval<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
+
+            @experimental
             Test_FindSweepHits_MeshParts<epic_internal>()<suspends>:test_physics_result = external {}
 
             @available {MinUploadedAtFNVersion := 4300}
@@ -611,6 +686,10 @@ EntityTestSuite<public> := module:
 
             @available {MinUploadedAtFNVersion := 4300}
             Test_Handles_EntityHandle<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
+
+            @available {MinUploadedAtFNVersion := 4400}
+            @experimental
+            Test_Handles_MakeEntityHandle<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
 
             @available {MinUploadedAtFNVersion := 4300}
             Test_Handles_ComponentHandle<native_callable><epic_internal>()<suspends>:test_physics_result = external {}
@@ -653,9 +732,9 @@ EntityTestSuite<public> := module:
 
         @hide_in_editor
         test_physics_predicts_component<native><epic_internal> := class<final_super><epic_internal>(component):
-            InvokedPredictsFunc<native><epic_internal>()<predicts>:void
+            InvokedPredictsFunc<native><epic_internal>():void
 
-            PredictsEvent<native><predicts><epic_internal>:listenable(tuple()) = external {}
+            PredictsEvent<native><epic_internal>:listenable(tuple()) = external {}
 
             Test_PredictsSetup<native_callable><epic_internal>():void = external {}
 

@@ -2,7 +2,6 @@
 using {/Verse.org/Assets}
 using {/Verse.org/Simulation}
 using {/UnrealEngine.com/Temporary/UI}
-using {/UnrealEngine.com/Temporary/SpatialMath}
 dynamic_ui_z_order<native><epic_internal> := enum:
     (/Fortnite.com/UI/dynamic_ui_z_order:)Back
     Middle
@@ -22,7 +21,7 @@ dynamic_ui_anchor<native><epic_internal> := enum:
 
 dynamic_ui_constraint_base<native><epic_internal> := class<epic_internal>:
     # Offset applied to the widget after the constraint is resolved.
-    Offset<native><epic_internal>:vector2 = external {}
+    Offset<native><epic_internal>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
 dynamic_ui_constraint_alignment<native><epic_internal> := class<epic_internal>(dynamic_ui_constraint_base):
     # Horizontal alignment of the widget on screen.

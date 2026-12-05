@@ -24,6 +24,10 @@
 	],
 	"Plugins": [
 		{
+			"Name": "SemanticSearch",
+			"Enabled": true
+		},
+		{
 			"Name": "EntityActor",
 			"Enabled": true
 		},

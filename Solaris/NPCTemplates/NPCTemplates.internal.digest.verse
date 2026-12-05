@@ -1,4 +1,5 @@
 # Verse path: /Fortnite.com/Characters
+using {/UnrealEngine.com}
 using {/Verse.org/Diagnostics}
 using {/UnrealEngine.com/HealthPipeline}
 using {/Fortnite.com/Animation/PlayAnimation}
@@ -25,15 +26,6 @@ boar_mesh_component<public> := class<final><epic_internal>(mesh_component, has_s
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-fort_boar_component<epic_internal> := class<final><epic_internal>(fort_npc_component):
-    SpawnerData<override>:string = external {}
-
-    CosmeticAnimClass<override>:string = external {}
-
-    HasCosmetic<override>:logic = external {}
-
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
 boar_cosmetic<public> := class<concrete>(wildlife_cosmetic_template):
     MeshComponent<override>:mesh_component = external {}
 
@@ -53,7 +45,9 @@ boar_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RidingComponent<override>:?fort_riding_component = external {}
+    RideableComponent<override>:?fort_rideable_component = external {}
+
+    TameableComponent<override>:?fort_tameable_component = external {}
 
     HealthComponent<override>:health_component = external {}
 
@@ -72,15 +66,6 @@ chicken_mesh_component<public> := class<final><epic_internal>(mesh_component, ha
     SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_Chicken_Changed<epic_internal>():void = external {}
-
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
-fort_chicken_component<epic_internal> := class<final><epic_internal>(fort_npc_component):
-    SpawnerData<override>:string = external {}
-
-    CosmeticAnimClass<override>:string = external {}
-
-    HasCosmetic<override>:logic = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
@@ -103,9 +88,40 @@ chicken_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
+    TameableComponent<override>:?fort_tameable_component = external {}
+
     HealthComponent<override>:health_component = external {}
 
     Cosmetic<override>:entity = external {}
+
+@available {MinUploadedAtFNVersion := 4400}
+@export_metadata {Category := "NavigationRequirements"; Key := "Phoebe"; Value := ""}
+@experimental
+# The entity prefab for a creator customizable guard
+guard_template<public> := class<concrete>(humanoid_template):
+    NPCComponent<override>:fort_npc_component = external {}
+
+    ActionsComponent<override>:npc_actions_component = external {}
+
+    AwarenessComponent<override>:npc_awareness_component = external {}
+
+    HealthComponent<override>:health_component = external {}
+
+    LocomotionComponent<override>:fort_locomotion_component = external {}
+
+    BoostedJumpComponent<override>:fort_boosted_jump_component = external {}
+
+    CrouchComponent<override>:fort_crouch_component = external {}
+
+    DownButNotOutComponent<override>:fort_down_but_not_out_component = external {}
+
+    JumpComponent<override>:fort_jump_component = external {}
+
+    SkydiveComponent<override>:fort_skydive_component = external {}
+
+    SwimComponent<override>:fort_swim_component = external {}
+
+    CosmeticLoadoutComponent<override>:(/UnrealEngine.com:)Characters.Cosmetics.cosmetic_loadout_component = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
@@ -130,15 +146,6 @@ raptor_mesh_component<public> := class<final><epic_internal>(mesh_component, has
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-fort_raptor_component<epic_internal> := class<final><epic_internal>(fort_npc_component):
-    SpawnerData<override>:string = external {}
-
-    CosmeticAnimClass<override>:string = external {}
-
-    HasCosmetic<override>:logic = external {}
-
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
 raptor_cosmetic<public> := class<concrete>(wildlife_cosmetic_template):
     MeshComponent<override>:mesh_component = external {}
 
@@ -158,7 +165,9 @@ raptor_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RidingComponent<override>:?fort_riding_component = external {}
+    RideableComponent<override>:?fort_rideable_component = external {}
+
+    TameableComponent<override>:?fort_tameable_component = external {}
 
     HealthComponent<override>:health_component = external {}
 
@@ -177,15 +186,6 @@ wolf_mesh_component<public> := class<final><epic_internal>(mesh_component, has_s
     SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_Wolf_Changed<epic_internal>():void = external {}
-
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
-fort_wolf_component<epic_internal> := class<final><epic_internal>(fort_npc_component):
-    SpawnerData<override>:string = external {}
-
-    CosmeticAnimClass<override>:string = external {}
-
-    HasCosmetic<override>:logic = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
@@ -208,7 +208,9 @@ wolf_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RidingComponent<override>:?fort_riding_component = external {}
+    RideableComponent<override>:?fort_rideable_component = external {}
+
+    TameableComponent<override>:?fort_tameable_component = external {}
 
     HealthComponent<override>:health_component = external {}
 

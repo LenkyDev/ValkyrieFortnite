@@ -18,8 +18,9 @@ Building<public> := module:
 
 # Module import path: /Fortnite.com/Characters
 Characters<public> := module:
-    using {/Verse.org/SpatialMath}
     using {/Verse.org/SceneGraph}
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     using {/Fortnite.com/Game}
@@ -36,6 +37,10 @@ Characters<public> := module:
 
         # Returns the location where this `fort_character` is looking or aiming from.
         GetViewLocation<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+
+        @available {MinUploadedAtFNVersion := 4400}
+        # Returns the transform this `fort_character` is looking or aiming from, with identity scale.
+        GetGlobalViewTransform<public>()<transacts>:(/Verse.org/SpatialMath:)transform
 
         # Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`.
         JumpedEvent<public>():listenable(fort_character)
@@ -133,6 +138,10 @@ Characters<public> := module:
 
         # Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
         TeleportTo<public>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void
+
+        @available {MinUploadedAtFNVersion := 4400}
+        # Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
+        TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void
 
         # Returns the entity associated with this `fort_character`. Use this when interacting with APIs that require an `entity` reference.
         GetEntity<public>()<transacts><decides>:entity
@@ -252,11 +261,16 @@ Characters<public> := module:
 
         GetAgent<override>()<transacts><decides>:agent = external {}
 
+        GetGlobalTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
+
         GetTransform<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)transform = external {}
 
         GetViewRotation<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation = external {}
 
         GetViewLocation<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        GetGlobalViewTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
         PutInStasis<override>(Args:stasis_args)<transacts>:void = external {}
 
@@ -271,6 +285,9 @@ Characters<public> := module:
         IsVulnerable<override>()<transacts><decides>:void = external {}
 
         TeleportTo<override>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void = external {}
+
+        @available {MinUploadedAtFNVersion := 4400}
+        TeleportTo<override>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void = external {}
 
         GetEntity<override>()<transacts><decides>:entity = external {}
 
@@ -327,6 +344,8 @@ Characters<public> := module:
 
 # Module import path: /Fortnite.com/FortPlayerUtilities
 FortPlayerUtilities<public> := module:
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     # The possible dynamic resolution rendering modes
@@ -370,10 +389,21 @@ FortPlayerUtilities<public> := module:
     # Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`.
     (InAgent:agent).Respawn<native><public>(RespawnPosition:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, RespawnRotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts>:void
 
+    @available {MinUploadedAtFNVersion := 4400}
+    # Respawns the character for `InAgent` at the translation of `RespawnTransform` and applies the yaw of its rotation.
+    (InAgent:agent).Respawn<native><public>(RespawnTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
+
     (InAgent:agent).RestartPlayer<native><epic_internal>(RespawnPosition:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, RespawnRotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation, SpawnOnGround:logic)<transacts>:void
+
+    @available {MinUploadedAtFNVersion := 4400}
+    (InAgent:agent).RestartPlayer<native><epic_internal>(RespawnTransform:(/Verse.org/SpatialMath:)transform, SpawnOnGround:logic)<transacts>:void
 
     # Returns the location where the agent was eliminated
     (InAgent:agent).GetEliminationLocation<native><epic_internal>()<transacts><decides>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Returns the position where the agent was eliminated
+    (InAgent:agent).GetEliminationPosition<native><epic_internal>()<transacts><decides>:(/Verse.org/SpatialMath:)vector3
 
 # Module import path: /Fortnite.com/Game
 Game<public> := module:
@@ -654,7 +684,7 @@ Game<public> := module:
         # The destination would cause the object to be at least partially outside the island's boundaries.
         DestinationOutOfBounds
 
-    HandleTeleportToResult<epic_internal>(Result:teleport_to_result, TargetTragsform:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<transacts><decides>:void = external {}
+    HandleTeleportToResult<epic_internal>(Result:teleport_to_result, TargetTransform:(/Verse.org/SpatialMath:)transform)<transacts><decides>:void = external {}
 
 # Module import path: /Fortnite.com/Playspaces
 Playspaces<public> := module:
@@ -695,9 +725,9 @@ Playspaces<public> := module:
 # Module import path: /Fortnite.com/FortSafeZone
 FortSafeZone<public> := module:
     using {/Verse.org/Native}
-    using {/UnrealEngine.com/Temporary/SpatialMath}
+    using {/Verse.org/SpatialMath}
     fort_storm_safe_zone<native><epic_internal> := struct<epic_internal>:
-        Center<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+        Center<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
 
         Radius<native><public>:float = external {}
 
@@ -711,7 +741,7 @@ FortSafeZone<public> := module:
 
 
     fort_safe_zone_wrapper<native><epic_internal> := class<epic_internal>(fort_safe_zone_wrapper_base):
-        IsInSafeZone<native><epic_internal>(TestLocation:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)<transacts><decides>:void
+        IsInSafeZone<native><epic_internal>(TestLocation:(/Verse.org/SpatialMath:)vector3)<transacts><decides>:void
 
         GetSafeZone<native><epic_internal>()<transacts><decides>:fort_storm_safe_zone
 
@@ -906,9 +936,9 @@ Teams<public> := module:
 
 # Module import path: /Fortnite.com/Vehicles
 Vehicles<public> := module:
+    using {/Verse.org/SceneGraph}
     using {/Verse.org/Native}
     using {/Verse.org/SpatialMath}
-    using {/Verse.org/SceneGraph}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     using {/Fortnite.com/Game}
@@ -948,6 +978,10 @@ Vehicles<public> := module:
 
         # Teleports the `fort_vehicle` to the specified `Position` and `Rotation`.
         TeleportTo<public>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void
+
+        @available {MinUploadedAtFNVersion := 4400}
+        # Teleports the `fort_vehicle` to the specified `Position` and `Rotation`.
+        TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void
 
         @experimental
         GetEntity<epic_internal>()<transacts><decides>:entity
@@ -1046,6 +1080,10 @@ Vehicles<public> := module:
         # Teleports the vehicle to the specified `Position` and `Rotation`.
         TeleportTo<override>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void = external {}
 
+        @available {MinUploadedAtFNVersion := 4400}
+        # Teleports the vehicle to the specified `Position` and `Rotation`.
+        TeleportTo<override>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void = external {}
+
         Damage<override>(Amount:float):void = external {}
 
         Damage<override>(Args:damage_args):void = external {}
@@ -1067,6 +1105,8 @@ Vehicles<public> := module:
         GetMaxHealth<override>()<transacts>:float = external {}
 
         SetMaxHealth<override>(MaxHealth:float)<transacts>:void = external {}
+
+        GetGlobalTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
         GetTransform<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)transform = external {}
 

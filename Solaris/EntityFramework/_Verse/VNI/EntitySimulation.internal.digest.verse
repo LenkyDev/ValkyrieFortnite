@@ -19,12 +19,14 @@ Simulation<public> := module:
         # Succeeds when this `player` may be used as a module-scoped `var` `weak_map` key. This coincides with the corresponding player having joined the game and not yet left. Using a `player` as a module-scope `var` `weak_map` key when this method fails results in a runtime error.
         IsActive<native><public>()<decides><reads>:void
 
-    # This class is used for the per-player primitive data feature on mesh_components. Users can derive from it and add fields  and access this user data in callbacks subscribed to ComputePlayerPrimitiveDataEvent.
+    @predicts_compatible
+    # This class is used for the per-player primitive data feature on mesh_components. Users can derive from it  and access this user data in callbacks subscribed to ComputePlayerPrimitiveDataEvent.
     player_primitive_data_payload<native><epic_internal> := class:
         PredictsTransport<epic_internal>():void = external {}
 
         SubscribeToEvent<epic_internal>(Event:subscribable_event_intrnl(tuple()))<transacts>:cancelable = external {}
 
+    @predicts_compatible
     player_primitive_data_context<native><epic_internal> := class:
         Player<native><epic_internal>:player
 

@@ -1,5 +1,5 @@
 {
-	"FileVersion": 1,
+	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "0.1",
 	"FriendlyName": "EvoFramework",
@@ -23,6 +23,20 @@
 		{
 			"Name": "LinkCodes",
 			"Enabled": true
+		},
+		{
+			"Name": "ValkyrieEngine",
+			"Enabled": true
+		}
+	],
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"LocalizationTargets": [
+		{
+			"Name": "EvoFramework",
+			"LoadingPolicy": "Always",
+			"ConfigGenerationPolicy": "Auto"
 		}
 	]
 }

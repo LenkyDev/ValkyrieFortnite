@@ -1,65 +1,103 @@
 # Verse path: /Verse.org/SceneGraph
-using {/Verse.org/SceneGraph}
-using {/Verse.org/Simulation}
 using {/Verse.org/Native}
-@available {MinUploadedAtFNVersion := 3800}
+@available {MinUploadedAtFNVersion := 4400}
 # Module import path: /Verse.org/SceneGraph/UI
 (/Verse.org/SceneGraph:)UI<public> := module:
+    using {/Verse.org/Native}
+    using {/Verse.org/SceneGraph/UICore}
     using {/UnrealEngine.com/Temporary/UI}
     using {/Verse.org/SpatialMath}
     using {/Verse.org/Colors}
     using {/Verse.org/Assets}
     using {/Verse.org/Temporary/EpicGamesRestricted/Network}
     using {/Verse.org/Simulation}
-    using {/Verse.org/Native}
-    @available {MinUploadedAtFNVersion := 4210}
-    # Layout hints for a child placed inside an absolute_container. Positions the child relative to the container's rendered size, independent of its flow siblings.
-    absolute_container_element_component<native><epic_internal> := class(container_element_component):
-        # How this item is aligned along the horizontal axis within its containing block, after offsets are applied. Center and End require a finite container width; otherwise the item falls back to Start.
-        var HorizontalAlignment<public>:ui_alignment = external {}
-
-        # How this item is aligned along the vertical axis within its containing block, after offsets are applied. Center and End require a finite container height; otherwise the item falls back to Start.
-        var VerticalAlignment<public>:ui_alignment = external {}
-
-        # Inset from each edge of this item's containing block, in centimeters, applied before alignment.
-        var Offsets<public>:ui_margin = external {}
-
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     ui_alignment<native><epic_internal> := enum:
         Start
         Center
         End
         Fill
 
-    @available {MinUploadedAtFNVersion := 4210}
     @replicatable
+    @experimental
     ui_margin<native><epic_internal> := struct<concrete><computes>:
         @editable
+        @tool_tip("Space above this element, in centimeters.")
         Top<native>:float = external {}
 
         @editable
-        Right<native>:float = external {}
+        @tool_tip("Space after this element, in centimeters. Right in left-to-right layouts.")
+        Trailing<native>:float = external {}
 
         @editable
+        @tool_tip("Space below this element, in centimeters.")
         Bottom<native>:float = external {}
 
         @editable
-        Left<native>:float = external {}
+        @tool_tip("Space before this element, in centimeters. Left in left-to-right layouts.")
+        Leading<native>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     (Margin:ui_margin).GetMemberValue<epic_internal>(MemberName:[]char)<transacts>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     (Margin:ui_margin).WithMemberValue<epic_internal>(MemberName:[]char, Value:float)<transacts>:ui_margin = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
     @hide_in_editor
+    @experimental
     container_element_component<native><epic_internal> := class<final_super>(component):
 
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
+    # Direction children flow along the main axis of a flex_container.
+    flex_direction<native><epic_internal> := enum:
+        Row
+        RowReverse
+        Column
+        ColumnReverse
+
+    @experimental
+    # Whether and how a flex_container wraps its children onto multiple lines.
+    flex_wrap<native><epic_internal> := enum:
+        NoWrap
+        Wrap
+        WrapReverse
+
+    @experimental
+    # Alignment / distribution of content along an axis within a flex_container.
+    flex_content_alignment<native><epic_internal> := enum:
+        Start
+        Center
+        End
+        Fill
+        SpaceBetween
+        SpaceAround
+        SpaceEvenly
+
+    @experimental
+    # Container widget that arranges its children in a one-dimensional flowing layout with optional wrapping.
+    flex_container<native><epic_internal> := class(overlay_container):
+        # Direction children flow along the main axis. Reversed directions need a bounded main axis.
+        var FlexDirection<public>:flex_direction = external {}
+
+        # How children wrap onto multiple lines.
+        var WrapDirection<public>:flex_wrap = external {}
+
+        # Alignment of items along the main axis within each line.
+        var LineAlignment<public>:flex_content_alignment = external {}
+
+        # Alignment of lines along the cross axis.
+        var ContentAlignment<public>:flex_content_alignment = external {}
+
+        # Horizontal spacing between items, in centimeters.
+        var HorizontalGap<public>:float = external {}
+
+        # Vertical spacing between items, in centimeters.
+        var VerticalGap<public>:float = external {}
+
+    @experimental
     # Layout hints for a child placed inside a flex_container.
-    flex_container_element_component<native><epic_internal> := class(container_element_component):
+    flex_element_component<native><epic_internal> := class(container_element_component):
         # Margin applied around this element within its line, in centimeters.
         var Margin<public>:ui_margin = external {}
 
@@ -75,77 +113,9 @@ using {/Verse.org/Native}
         # Shrink proportion along the main axis. Set to false to disable shrinking. Negative values clamp to 0.
         var ShrinkProportion<public>:?float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
-    # Direction children flow along the main axis of a flex_container.
-    flex_direction<native><epic_internal> := enum:
-        Row
-        RowReverse
-        Column
-        ColumnReverse
-
-    @available {MinUploadedAtFNVersion := 4210}
-    # Whether and how a flex_container wraps its children onto multiple lines.
-    flex_wrap<native><epic_internal> := enum:
-        NoWrap
-        Wrap
-        WrapReverse
-
-    @available {MinUploadedAtFNVersion := 4210}
-    # Alignment / distribution of content along an axis within a flex_container.
-    flex_content_alignment<native><epic_internal> := enum:
-        Start
-        Center
-        End
-        Fill
-        SpaceBetween
-        SpaceAround
-        SpaceEvenly
-
-    @available {MinUploadedAtFNVersion := 4210}
-    # Container widget that arranges its children in a one-dimensional flowing layout with optional wrapping.
-    flex_container<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
-        # Direction children flow along the main axis. Reversed directions (RowReverse, ColumnReverse) require a finite main-axis MaxSize; Inf silently disables reversal.
-        var FlexDirection<public>:flex_direction = external {}
-
-        # How children wrap onto multiple lines.
-        var WrapDirection<public>:flex_wrap = external {}
-
-        # Alignment of items along the main axis within each line.
-        var LineAlignment<public>:flex_content_alignment = external {}
-
-        # Alignment of lines along the cross axis.
-        var ContentAlignment<public>:flex_content_alignment = external {}
-
-        # Spacing between columns, in centimeters.
-        var ColumnGap<public>:float = external {}
-
-        # Spacing between rows, in centimeters.
-        var RowGap<public>:float = external {}
-
-    @available {MinUploadedAtFNVersion := 4210}
-    # Layout hints for a child placed inside a grid_container.
-    grid_container_element_component<native><epic_internal> := class(container_element_component):
-        # Row index of this item's anchor cell. Zero-based from the start; negative values count from the end (-1 = last row). Out-of-range values are clamped to the nearest valid row.
-        var Row<public>:int = external {}
-
-        # Column index of this item's anchor cell. Zero-based from the start; negative values count from the end (-1 = last column). Out-of-range values are clamped to the nearest valid column.
-        var Column<public>:int = external {}
-
-        # Number of rows this item spans across, starting at Row.
-        var RowSpan<public>:int = external {}
-
-        # Number of columns this item spans across, starting at Column.
-        var ColumnSpan<public>:int = external {}
-
-        var HorizontalAlignment<public>:ui_alignment = external {}
-
-        var VerticalAlignment<public>:ui_alignment = external {}
-
-        var Margin<public>:ui_margin = external {}
-
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     # Container widget that arranges its children in a 2D row/column layout.
-    grid_container<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
+    grid_container<native><epic_internal> := class(overlay_container):
         # Add a row track definition to the grid. No-op if the same definition is already present.
         AddRowDefinition<native><public>(Definition:grid_track_definition)<transacts>:void
 
@@ -165,17 +135,38 @@ using {/Verse.org/Native}
         GetColumnDefinitions<native><public>()<reads>:[]grid_track_definition
 
         # Spacing between rows, in centimeters.
-        var RowGap<public>:float = external {}
+        var VerticalGap<public>:float = external {}
 
         # Spacing between columns, in centimeters.
-        var ColumnGap<public>:float = external {}
+        var HorizontalGap<public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
+    # Layout hints for a child placed inside a grid_container.
+    grid_element_component<native><epic_internal> := class(container_element_component):
+        # Row index of this item's anchor cell. Zero-based from the start; negative values count from the end (-1 = last row). Out-of-range values are clamped to the nearest valid row.
+        var Row<public>:int = external {}
+
+        # Column index of this item's anchor cell. Zero-based from the start; negative values count from the end (-1 = last column). Out-of-range values are clamped to the nearest valid column.
+        var Column<public>:int = external {}
+
+        # Number of rows this item spans across, starting at Row.
+        var RowSpan<public>:int = external {}
+
+        # Number of columns this item spans across, starting at Column.
+        var ColumnSpan<public>:int = external {}
+
+        var HorizontalAlignment<public>:ui_alignment = external {}
+
+        var VerticalAlignment<public>:ui_alignment = external {}
+
+        var Margin<public>:ui_margin = external {}
+
+    @experimental
     # Abstract base class for a single row or column track inside a grid_container.
     grid_track_definition<native><epic_internal> := class<abstract><unique><internal>:
 
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     # A row or column track that has a fixed size, in centimeters.
     fixed_grid_track<native><epic_internal> := class<final>(grid_track_definition):
         @editable
@@ -183,7 +174,7 @@ using {/Verse.org/Native}
         @tool_tip("Fixed size of this track, in centimeters.")
         var Size<native><public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     # Sizes to its content along its axis, clamped to [MinSize, MaxSize]. Use proportional_grid_track to fill leftover container space.
     auto_grid_track<native><epic_internal> := class<final>(grid_track_definition):
         @editable
@@ -196,7 +187,7 @@ using {/Verse.org/Native}
         @tool_tip("Maximum resolved size, in centimeters. Inf = unbounded. Floored by MinSize.")
         var MaxSize<native><public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4210}
+    @experimental
     # Takes a weighted share of the container's leftover space. Clamped to [MinSize, MaxSize].
     proportional_grid_track<native><epic_internal> := class<final>(grid_track_definition):
         # Weight when dividing leftover space. Weight 2 gets twice the share of weight 1. Clamped to >= 0.
@@ -212,14 +203,29 @@ using {/Verse.org/Native}
         @tool_tip("Maximum resolved size, in centimeters. Inf = unbounded. Floored by MinSize.")
         var MaxSize<native><public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
     @experimental
     # UI element that renders an image
     image_widget<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
         # The material used to render the image.
         var Material<public>:material_like = external {}
 
-    @available {MinUploadedAtFNVersion := 4300}
+    @experimental
+    overlay_container<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
+
+
+    @experimental
+    # Layout hints for a child placed inside an overlay_container. Positions the child relative to the container's rendered size, independent of its flow siblings.
+    overlay_element_component<native><epic_internal> := class(container_element_component):
+        # How this item is aligned along the horizontal axis within its containing block, after the margin is applied. Center and End require a finite container width; otherwise the item falls back to Start.
+        var HorizontalAlignment<public>:ui_alignment = external {}
+
+        # How this item is aligned along the vertical axis within its containing block, after the margin is applied. Center and End require a finite container height; otherwise the item falls back to Start.
+        var VerticalAlignment<public>:ui_alignment = external {}
+
+        # Inset from each edge of this item's containing block, in centimeters, applied before alignment.
+        var Margin<public>:ui_margin = external {}
+
+    @experimental
     # Sets the size of the widget it is attached to, in centimeters: a preferred size, a smallest and a largest. Never exceeds the size the parent allows.
     size_constraint_component<native><epic_internal> := class<final_super>(component):
         # Smallest width in centimeters, never exceeding the width the parent allows.
@@ -240,11 +246,11 @@ using {/Verse.org/Native}
         # Largest height in centimeters, unlimited by default. If MinHeight is larger, MinHeight wins.
         var MaxHeight<public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     text_effect<native><epic_internal> := class<abstract><epic_internal>:
 
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     text_style<native><epic_internal> := class:
         @editable
         @replicated("")
@@ -261,7 +267,7 @@ using {/Verse.org/Native}
         # Text effects to apply with this style
         Effects<native><public>:[]text_effect = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     # Text outline corner styles.
     outline_text_corners<native><epic_internal> := enum:
         # The outline will have rounded corners.
@@ -269,7 +275,7 @@ using {/Verse.org/Native}
         # The outline will have sharp corners.
         Mitered
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     outline_text_effect<native><epic_internal> := class(text_effect):
         @editable
         @replicated("")
@@ -286,7 +292,7 @@ using {/Verse.org/Native}
         # How the corners of the outline should be styled.
         CornerStyle<native><public>:outline_text_corners = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     # How outlines are applied to drop shadows.
     drop_shadow_text_outline<native><epic_internal> := enum:
         # The outline will not be applied to the drop shadow.
@@ -294,7 +300,7 @@ using {/Verse.org/Native}
         # The outline will be applied to the drop shadow.
         OutlineDropShadow
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     drop_shadow_text_effect<native><epic_internal> := class(text_effect):
         @editable
         @replicated("")
@@ -311,27 +317,28 @@ using {/Verse.org/Native}
         # How the outline will apply to the text's drop shadow.
         Outline<native><public>:drop_shadow_text_outline = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     skew_text_effect<native><epic_internal> := class(text_effect):
         @editable
         @replicated("")
         # How much to skew the text by
         Amount<native><public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     letter_spacing_text_effect<native><epic_internal> := class(text_effect):
         @editable
         @replicated("")
         # The uniform spacing (or tracking) to apply between all characters in the text.
         Amount<native><public>:float = external {}
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     material_text_effect<native><epic_internal> := class(text_effect):
         @editable
         @replicated("")
         # A material to apply to the text
         Material<native><public>:material
 
+    @experimental
     # How text should be aligned within the `text_widget`.
     horizontal_text_alignment<native><epic_internal> := enum:
         # Align the text logically to the left of the frame based on current culture.
@@ -345,6 +352,7 @@ using {/Verse.org/Native}
         # Align the text logically to the right of the frame ignoring the current culture.
         InvariantRight
 
+    @experimental
     # Alignment mode for `text_widget`.
     vertical_text_alignment<native><epic_internal> := enum:
         # Center the rendered text vertically within the frame.
@@ -354,6 +362,7 @@ using {/Verse.org/Native}
         # Align the rendered text to the bottom of the frame.
         Bottom
 
+    @experimental
     # The policy that determines what happens when the text is larger than the `text_widget`.
     text_frame_overflow_policy<native><epic_internal> := enum:
         # Overflowing text will be clipped.
@@ -361,7 +370,7 @@ using {/Verse.org/Native}
         # Overflowing text will be replaced with an ellipsis.
         Ellipsis
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
     # UI element that renders text.
     text_widget<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
         # The text to render.
@@ -381,12 +390,6 @@ using {/Verse.org/Native}
 
     DefaultTextValue<localizes><epic_internal>:message = external {}
 
-    @replicatable
-    @import_as("/Script/LocalizableMessage.FLocalizableMessage")
-    localizable_message_internal<native><epic_internal> := struct<concrete>:
-
-
-    @available {MinUploadedAtFNVersion := 4000}
     @cpp_name("umg_widget_entity")
     @hide_in_editor
     (/Verse.org/SceneGraph/UI:)umg_widget<native><epic_internal> := class((/Verse.org/SceneGraph/UI:)widget):
@@ -401,21 +404,52 @@ using {/Verse.org/Native}
 
         CreateMessage<native><protected>(LocalizableMessage:localizable_message_internal)<transacts>:message
 
-    @available {MinUploadedAtFNVersion := 4000}
     @hide_in_editor
-    umg_widget_component<native><epic_internal> := class<final_super>(component):
+    @cpp_name("umg_widget_component")
+    umg_widget_component<native><epic_internal> := class(umg_widget_component_base):
 
 
-    @available {MinUploadedAtFNVersion := 4000}
+    @experimental
+    # Viewport to add all screen-space UI to.
+    (Player:player).GetViewport<native><epic_internal>()<transacts>:(/Verse.org/SceneGraph/UI:)widget
+
+    @experimental
+    # Plaform-specific viewport to add specialized screen-space UI to. Always renders on top of the regular viewport.
+    (Player:player).GetPlatformViewport<native><epic_internal>()<transacts>:(/Verse.org/SceneGraph/UI:)widget
+
     @cpp_name("widget_entity")
-    (/Verse.org/SceneGraph/UI:)widget<native><epic_internal> := class(entity):
+    @hide_in_editor
+    (/Verse.org/SceneGraph/UI:)widget<native><epic_internal> := class<epic_internal>(widget_base):
 
 
-@available {MinUploadedAtFNVersion := 4100}
-@experimental
-# Viewport to add all screen-space UI to.
-(Player:player).GetViewport<native><epic_internal>()<transacts>:(/Verse.org/SceneGraph:)UI.widget
+# Module import path: /Verse.org/SceneGraph/UICore
+UICore<epic_internal> := module:
+    using {/Verse.org/Temporary/EpicGamesRestricted/Network}
+    using {/Verse.org/Simulation}
+    using {/Verse.org/Native}
+    @cpp_name("widget_entity_base")
+    @hide_in_editor
+    widget_base<native><epic_internal> := class(entity):
 
-@available {MinUploadedAtFNVersion := 4100}
-# Plaform-specific viewport to add specialized screen-space UI to. Always renders on top of the regular viewport.
-(Player:player).GetPlatformViewport<native><epic_internal>()<transacts>:(/Verse.org/SceneGraph:)UI.widget
+
+    @replicatable
+    @import_as("/Script/LocalizableMessage.FLocalizableMessage")
+    localizable_message_internal<native><epic_internal> := struct<concrete>:
+
+
+    @cpp_name("widget_component_base")
+    @hide_in_editor
+    widget_component_base<native><epic_internal> := class<final_super>(component):
+        OnInitializedInternal<native><override>():void
+
+        OnAddedToSceneInternal<native><override>():void
+
+        OnBeginSimulationInternal<native><override>():void
+
+        OnRemovingFromSceneInternal<native><override>():void
+
+        OnUninitializingInternal<native><override>():void
+
+    @cpp_name("umg_widget_component_base")
+    @hide_in_editor
+    umg_widget_component_base<native><epic_internal> := class<final_super>(widget_component_base):

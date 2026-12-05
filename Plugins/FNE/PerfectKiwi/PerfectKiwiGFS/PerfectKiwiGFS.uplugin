@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/PerfectKiwi",
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"IsGameFeatureSet": true,
 	"InstallItem": {
 		"InstallPhase": "Modular",

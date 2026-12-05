@@ -199,10 +199,10 @@ FN1Native<public> := module:
         using {/UnrealEngine.com/Temporary/SpatialMath}
         fort_battlebus_zone<native><epic_internal> := struct<concrete>:
             @editable
-            ZoneMin<native><public>:vector2 = external {}
+            ZoneMin<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 = external {}
 
             @editable
-            ZoneMax<native><public>:vector2 = external {}
+            ZoneMax<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector2 = external {}
 
         @import_as("/Script/FN1NativeRuntime.UVerseFortniteBattlebus")
         fort_battlebus_base<native><epic_internal> := class<abstract>:
@@ -248,6 +248,7 @@ FN1Native<public> := module:
         using {/Verse.org/SpatialMath}
         using {/Verse.org/SceneGraph}
         using {/Verse.org/Assets}
+        @predicts_compatible
         environment_query<native><epic_internal> := class<computes><final><epic_internal>(asset):
             AwaitEQSQuery<native><epic_internal>(Owner:entity, Params:[]tuple(string, float))<suspends>:[](/Verse.org/SpatialMath:)vector3
 

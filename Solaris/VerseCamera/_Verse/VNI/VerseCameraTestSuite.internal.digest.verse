@@ -43,6 +43,36 @@ VerseCameraTestSuite<public> := module:
     @available {MinUploadedAtFNVersion := 4110}
     @experimental
     @hide_in_editor
+    # Camera modifier that sets the physical camera weight to exactly the threshold where exposure switches to manual.
+    half_physical_camera_weight_test_modifier<native><epic_internal> := class(internal_camera_modifier):
+        Evaluate<override>(InValue:camera_state)<reads>:camera_state = external {}
+
+    @available {MinUploadedAtFNVersion := 4110}
+    @experimental
+    @hide_in_editor
+    # Camera modifier that raises the camera, written as a camera_modifier subclass.
+    server_only_offset_test_modifier<native><epic_internal> := class(camera_modifier):
+        Evaluate<override>(InValue:camera_state)<reads>:camera_state = external {}
+
+    @available {MinUploadedAtFNVersion := 4110}
+    @experimental
+    @hide_in_editor
+    # Camera modifier that raises the camera by a smaller amount, written in Verse but allowed to evaluate on the client.
+    client_offset_test_modifier<native><epic_internal> := class(internal_camera_modifier):
+        Evaluate<override>(InValue:camera_state)<reads>:camera_state = external {}
+
+    @available {MinUploadedAtFNVersion := 4110}
+    @experimental
+    @hide_in_editor
+    # Camera modifier that raises the camera, implementing modifier(camera_state) directly instead of deriving from camera_modifier.
+    interface_offset_test_modifier<native><epic_internal> := class(modifier(camera_state)):
+        Evaluate<override>(InValue:camera_state)<reads>:camera_state = external {}
+
+        AddToCamera<native_callable><epic_internal>(Camera:camera_component):cancelable = external {}
+
+    @available {MinUploadedAtFNVersion := 4110}
+    @experimental
+    @hide_in_editor
     # Component that associates an entity with a unique ID - For testing purposes
     test_identifier_component<native><epic_internal> := class<final_super>(component):
         @experimental

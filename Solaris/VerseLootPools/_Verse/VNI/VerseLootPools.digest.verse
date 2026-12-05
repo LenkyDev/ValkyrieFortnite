@@ -23,7 +23,7 @@ lootable_component<public> := class<final_super><abstract>(component):
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
 # Base class of all loot-generating classes.
-loot_pool<native><public> := class<abstract>:
+loot_pool<native><public> := class<abstract><unique>:
     # Returns the entities to be granted as loot, as determined by `Context`.
     # Fails if a loot selection cannot be made.
     SelectLoot<public>(Context:loot_context)<transacts><decides>:[]entity
@@ -32,11 +32,21 @@ loot_pool<native><public> := class<abstract>:
 @experimental
 # A `lootable_component` that contains loot pools and a selection mechanism that calls into each of them once.
 basic_lootable_component<public> := class(lootable_component):
-    @editable
-    # The loot pools that are queried for loot on each call to `SelectLoot`.
-    SourceLootPools<public>:[]loot_pool
+    @available {MinUploadedAtFNVersion := 4400}
+    # Returns this component's loot pools, in the order `SelectLoot` queries them.
+    GetLootPools<public>()<reads>:[]loot_pool = external {}
 
-    # Calls `SelectLoot` on each element of `SourceLootPools` and returns an array combining all of the results.
+    @available {MinUploadedAtFNVersion := 4400}
+    # Adds `Pool` after this component's existing loot pools.
+    # A pool that is added more than once is queried once for each time it was added.
+    AddLootPool<public>(Pool:loot_pool)<transacts>:void = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Removes the first occurrence of `Pool` from this component's loot pools.
+    # Fails if `Pool` is not one of this component's loot pools.
+    RemoveLootPool<public>(Pool:loot_pool)<transacts><decides>:void = external {}
+
+    # Calls `SelectLoot` on each pool returned by `GetLootPools` and returns an array combining all of the results.
     SelectLoot<override>(Instigator:?entity)<transacts><decides>:[]entity = external {}
 
 @available {MinUploadedAtFNVersion := 4310}
@@ -46,7 +56,7 @@ basic_lootable_component<public> := class(lootable_component):
 loot_weight_calculator<public> := class<abstract>:
     # Returns the selection weight of the owning entry for `Context`, evaluated once per call to SelectLoot.
     # Entries with a weight of `0.0` or less are never selected.
-    # An eligible entry with a weight of `Inf` is always selected. If several entries have a weight of `Inf`, the first one in `Options` is selected.
+    # An eligible entry with a weight of `Inf` is always selected. If several entries have a weight of `Inf`, the first one returned by `GetOptions` is selected.
     GetWeight<public>(Context:loot_context)<transacts>:float
 
 @available {MinUploadedAtFNVersion := 4310}
@@ -85,7 +95,7 @@ loot_roll_calculator_fixed<public> := class<final>(loot_roll_calculator):
 # A single option in a `weighted_loot_pool`.
 # Holds a selection weight and an optional limit on how many times the entry can be selected in a single call to `SelectLoot`.
 # Concrete subclasses define the loot that is returned when the entry is selected.
-weighted_loot_entry<public> := class<abstract>:
+weighted_loot_entry<public> := class<abstract><unique>:
     @editable
     # Calculates how likely this entry is to be selected, relative to the other entries in the pool.
     # A higher weight makes this entry more likely to be selected. Defaults to a fixed weight of `1.0`.
@@ -129,19 +139,28 @@ weighted_loot_entry_pool<public> := class<concrete>(weighted_loot_entry):
 
 @available {MinUploadedAtFNVersion := 4310}
 @experimental
-# A `loot_pool` that makes weighted random selections from `Options`.
+# A `loot_pool` that makes weighted random selections from its entries.
 # Entries with higher weights are selected more often. `RollCalculator` determines how many independent selections are made in a single call to `SelectLoot`.
 weighted_loot_pool<public> := class<concrete>(loot_pool):
     @editable
-    # Determines how many independent selections are made from `Options` in a single call to `SelectLoot`. Defaults to a fixed count of `1`.
+    # Determines how many independent selections are made from the entries in a single call to `SelectLoot`. Defaults to a fixed count of `1`.
     RollCalculator<public>:loot_roll_calculator = external {}
 
-    @editable
-    # The entries that can be selected, each with its own weight and optional selection limit.
-    Options<public>:[]weighted_loot_entry = external {}
+    @available {MinUploadedAtFNVersion := 4400}
+    # Returns this pool's entries, in the order `SelectLoot` considers them.
+    GetOptions<public>()<reads>:[]weighted_loot_entry = external {}
 
-    # Makes weighted random samples from `Options` and returns the combined loot.
+    @available {MinUploadedAtFNVersion := 4400}
+    # Adds `Option` after this pool's existing entries.
+    AddOption<public>(Option:weighted_loot_entry)<transacts>:void = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Removes the first instance of `Option` from this pool's entries.
+    # Fails if `Option` is not one of this pool's entries.
+    RemoveOption<public>(Option:weighted_loot_entry)<transacts><decides>:void = external {}
+
+    # Makes weighted random samples from the entries returned by `GetOptions` and returns the combined loot.
     # Stops early if no entry has both a positive weight and selections remaining. A selected entry whose `GetEntryValue` fails adds no loot but still uses up a selection.
     # To change how entries are weighted, use a custom `loot_weight_calculator`.
-    # Fails if `Options` is empty.
+    # Fails if `GetOptions` returns no entries.
     SelectLoot<override><final>(Context:loot_context)<transacts><decides>:[]entity = external {}

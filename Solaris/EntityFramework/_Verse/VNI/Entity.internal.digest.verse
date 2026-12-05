@@ -9,9 +9,9 @@ using {/Verse.org/SpatialMath}
 @import_as("/*.FBoundedBox")
 # 3-dimensional box.
 bounded_box<native><epic_internal> := struct<concrete>:
-    BoxMin<native>:(/Verse.org/SpatialMath:)vector3 = external {}
+    BoxMin<predicts><native>:(/Verse.org/SpatialMath:)vector3 = external {}
 
-    BoxMax<native>:(/Verse.org/SpatialMath:)vector3 = external {}
+    BoxMax<predicts><native>:(/Verse.org/SpatialMath:)vector3 = external {}
 
     Valid<native>:logic = external {}
 
@@ -200,7 +200,7 @@ scene_event<native><public> := interface:
 #   that you do not add code directly to the entity class, and instead keep logic in components. Keeping logic and data in
 #   components allows you to restructure your prefabs throughout production of your experience, without needing to massively
 #   refactor your class structure.
-entity<native><public> := class<concrete><unique><transacts><castable>(diagnosable, has_tags):
+entity<native><public> := class<concrete><unique><transacts><castable>(diagnosable, has_tags, @available {MinUploadedAtFNVersion := 4400} origin):
     # Returns the parent entity of this entity.
     #   * The parent entity controls the lifetime of its child entities and components. When an entity
     #     is removed from the scene, all its child entities and components will be removed as well.
@@ -231,6 +231,7 @@ entity<native><public> := class<concrete><unique><transacts><castable>(diagnosab
     GetComponents<native><final><public>()<reads>:[]component
 
     # Adds the provided components to the entity.
+    #   * A component should only be added to the entity it was constructed with. Adding it to a different entity is not supported and should not be relied upon.
     #   * If a component is not allowed to be added to this entity it is skipped.
     #   Note: When called during the AddedToScene or BeginSimulation phase, it will make sure the added component has achieved the corresponding phase.
     #   * Components are added following these rules:
@@ -238,6 +239,10 @@ entity<native><public> := class<concrete><unique><transacts><castable>(diagnosab
     #       2. All components have `OnAddedToScene` called (if this entity is in the scene).
     #       3. All components have `OnBeginSimulation` called (if this entity is simulating).
     AddComponents<native><final><public>(Components:[]component):void
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Returns the global transform of this entity so that it can be used directly as the origin of another entity. See `transform_component`.
+    GetTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
     GetDiagnostic<override><native>()<reads>:diagnostic
 
@@ -273,6 +278,14 @@ entity<native><public> := class<concrete><unique><transacts><castable>(diagnosab
 
 (InEntity:entity).Preload<native><epic_internal>()<suspends>:logic
 
+@available {MinUploadedAtFNVersion := 4400}
+# Succeeds if the entity is currently in the scene.
+#   * Succeeds once the entity is added under the simulation entity or under another entity already in the scene.
+#   * Fails once the entity, or an entity above it, is removed from the scene with `RemoveFromParent`.
+#   * Callable from <predicts> code: code that keeps a reference to an entity can check it before it reads the entity.
+(InEntity:entity).IsInScene<native><public>()<decides><reads>:void
+
+@predicts_compatible
 # Reference type to editor defined prefab. Only generated digest code should reference this type.
 entity_prefab<native><public> := class<computes><epic_internal>(asset):
 
@@ -287,6 +300,11 @@ entity_handle<public> := class<computes><epic_internal>:
     GetEntity<public>()<decides><reads>:entity = external {}
 
     Entity<epic_internal>:?entity = external {}
+
+@available {MinUploadedAtFNVersion := 4400}
+@experimental
+# Returns a handle that refers to the `Target` entity.
+MakeEntityHandle<constructor><public>(Target:entity)<computes>:entity_handle = external {}
 
 # Finds all descendant entities including `InEntity` that has any tags of type `tag_type`.
 # When querying from the simulation entity, the simulation entity itself is not included in the results.
@@ -306,6 +324,7 @@ change_icon_component_event<epic_internal> := class(scene_event):
 icon_component<native><public> := class<final_super>(component, has_icon):
     var Icon<override>:texture = external {}
 
+    @validator_ignore_access_specifiers
     var<private> HasChangedFields<native><epic_internal>:logic = external {}
 
     OnIconChanged<native_callable><epic_internal>():void = external {}
@@ -318,19 +337,34 @@ icon_component<native><public> := class<final_super>(component, has_icon):
 origin<native><public> := interface<epic_internal>:
     GetTransform<native_callable><public>()<transacts>:(/Verse.org/SpatialMath:)transform
 
+# Interface to provide an origin_proxy
+origin_proxy_provider<native><epic_internal> := interface<epic_internal>:
+    GetOrCreateOriginProxy<native_callable><epic_internal>(Follower:entity)<transacts>:origin_proxy
+
+# Internal class for origin replication.
+origin_proxy<native><epic_internal> := class<epic_internal>:
+    @replicated("RepNotify")
+    @transient
+    var FallbackTransform<native><epic_internal>:(/Verse.org/SpatialMath:)transform = external {}
+
+    OnRep_FallbackTransform<native><epic_internal>():void
+
+# Internal class for entity based origin replication
+entity_origin_proxy<native><epic_internal> := class<final>(origin, origin_proxy):
+    @replicated("RepNotify")
+    Entity<native><epic_internal>:entity
+
+    OnRep_Entity<native><epic_internal>():void
+
+    GetTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
+
 # class to provide alternative origin to the 'transform_component' as an entity
-entity_origin<native><public> := class<final>(origin):
+entity_origin<native><public> := class<final>(origin, origin_proxy):
     @editable
     @replicated("RepNotify")
     Entity<native><public>:entity
 
     OnRep_Entity<native><epic_internal>():void
-
-    @replicated("RepNotify")
-    @transient
-    var EntityOriginTransform<native><epic_internal>:(/Verse.org/SpatialMath:)transform = external {}
-
-    OnRep_EntityOriginTransform<native><epic_internal>():void
 
     GetTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
@@ -407,6 +441,7 @@ rarity_component<native><public> := class<final_super>(component):
     # The rarity of this entity. An entity can have only one rarity.
     var Rarity<public>:rarity = external {}
 
+    @validator_ignore_access_specifiers
     var<private> HasChangedFields<native><epic_internal>:logic = external {}
 
     GetRarity<native><epic_internal>(__dupe___unnamed_parameter_0:accessor)<transacts>:rarity
@@ -427,12 +462,12 @@ replication_component<native><epic_internal> := class<final_super>(component):
     OnEndSimulationInternal<native><override>():void
 
     @category("Epic Internal")
-    @editable
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     # Internal only - Flag to enable or disable replication
     EnableReplication<native><epic_internal>:logic = external {}
 
     @category("Epic Internal")
-    @editable
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     # Internal only - Flag to make this entity always relevant for replication to clients
     AlwaysRelevant<native><epic_internal>:logic = external {}
 
@@ -464,6 +499,7 @@ stackable_component<native><public> := class<abstract><final_super>(component):
     # The maximum amount this component can hold. If unset, it holds an unlimited amount.
     var<private> MaxStackSize<native><public>:?int = external {}
 
+    @validator_ignore_access_specifiers
     var<private> HasChangedFields<native><epic_internal>:logic = external {}
 
     # Sets the stack size of this component. If the provided stack size is invalid, e.g. negative or exceeding MaxStackSize, stack size will not change.
@@ -564,10 +600,11 @@ transform_component<native><public> := class<final><final_super>(component):
     # alternate origin than the default parent entity
     var Origin<public>:?origin = external {}
 
-# Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform
+# Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform. From <predicts> code on a client, a transform that follows an origin other than an entity, itself or through an ancestor, refuses the read: a resimulation never rewinds what such an origin follows.
 (InEntity:entity).GetGlobalTransform<native><public>()<transacts>:(/Verse.org/SpatialMath:)transform
 
-(InEntity:entity).GetGlobalTransformPredicts<native><epic_internal>()<transacts>:(/Verse.org/SpatialMath:)transform
+@deprecated {Message := "Use GetGlobalTransform."}
+(InEntity:entity).GetGlobalTransformPredicts<epic_internal>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
 
 # Returns the local transform of this entity, in the case the entity does not have a transform_component it will return identity
 (InEntity:entity).GetLocalTransform<native><public>()<transacts>:(/Verse.org/SpatialMath:)transform
@@ -575,8 +612,11 @@ transform_component<native><public> := class<final><final_super>(component):
 # Returns the origin of the entity in any, in the case the entity does not have a transform_component the method will fail
 (InEntity:entity).GetOrigin<native><public>()<transacts><decides>:origin
 
-# Sets the global transform of this entity, in the case the entity does not have a transform_component it will create one and set its global transform
+# Sets the global transform of this entity, in the case the entity does not have a transform_component it will create one and set its global transform, except from <predicts> code on a client, which can't add one: give the entity its transform_component outside <predicts>. From <predicts> code on a client it moves the local copy, which the replicated transform later confirms or corrects, unless something outside Scene Graph drives that transform, such as a character's movement, or it follows an origin, itself or through an ancestor, where the write is refused.
 (InEntity:entity).SetGlobalTransform<native><public>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
+
+@deprecated {Message := "Use SetGlobalTransform."}
+(InEntity:entity).SetGlobalTransformPredicts<epic_internal>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void = external {}
 
 # Sets the local transform of this entity, in the case the entity does not have a transform_component it will create one and set its local transform
 (InEntity:entity).SetLocalTransform<native><public>(NewLocalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void

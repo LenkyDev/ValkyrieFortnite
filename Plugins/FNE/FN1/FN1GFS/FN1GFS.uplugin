@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/FN1",
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"VerseVersion": 0,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -160,7 +160,17 @@
 			"Optional": true
 		},
 		{
+			"Name": "Heist_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Hera",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "IceC_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -175,12 +185,27 @@
 			"Optional": true
 		},
 		{
+			"Name": "LCity_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "LLanding_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "MatchMistMapContent",
 			"Enabled": true,
 			"Optional": true
 		},
 		{
 			"Name": "OXR_Assets",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OXR_Bound",
 			"Enabled": true,
 			"Optional": true
 		},

@@ -4832,6 +4832,50 @@ Weapons<public> := module:
         RarityComponent<override>:?rarity_component = external {}
 
     @preload
+    BonerattlerSMG_BR_CH7S4_Uncommon<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    BonerattlerSMG_BR_CH7S4_Rare<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    BonerattlerSMG_BR_CH7S4_Epic<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    BonerattlerSMG_BR_CH7S4_Legendary<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
     ModularBoomBolt_BR_CH5S3_Rare<public> := class<concrete>(fort_item_definition_entity):
         @available {MinUploadedAtFNVersion := 4000}
         ItemComponent<override>:item_component = external {}
@@ -7896,6 +7940,61 @@ Weapons<public> := module:
         RarityComponent<override>:?rarity_component = external {}
 
     @preload
+    FrenzyAutoShotgun_BR_CH7MS1_Common<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    FrenzyAutoShotgun_BR_CH7MS1_Uncommon<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    FrenzyAutoShotgun_BR_CH7MS1_Rare<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    FrenzyAutoShotgun_BR_CH7MS1_Epic<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    FrenzyAutoShotgun_BR_CH7MS1_Legendary<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
     FrenzyAutoShotgun_Ballistic_V1_Common<public> := class<concrete>(fort_item_definition_entity):
         @available {MinUploadedAtFNVersion := 4000}
         ItemComponent<override>:item_component = external {}
@@ -10375,6 +10474,17 @@ Weapons<public> := module:
         RarityComponent<override>:?rarity_component = external {}
 
     @preload
+    MarkerBonerattlerSMG_BR_CH7S4_Exotic<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
     MarksmanSixShooter_BR_CH2S6_Exotic<public> := class<concrete>(fort_item_definition_entity):
         @available {MinUploadedAtFNVersion := 4000}
         ItemComponent<override>:item_component = external {}
@@ -11102,6 +11212,17 @@ Weapons<public> := module:
 
     @preload
     OrangePaintLauncher_BR_CH2S2_Rare<public> := class<concrete>(fort_item_definition_entity):
+        @available {MinUploadedAtFNVersion := 4000}
+        ItemComponent<override>:item_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        IconComponent<override>:?icon_component = external {}
+
+        @available {MinUploadedAtFNVersion := 4020}
+        RarityComponent<override>:?rarity_component = external {}
+
+    @preload
+    OscarsFrenzyAutoShotgun_BR_CH7MS1_Mythic<public> := class<concrete>(fort_item_definition_entity):
         @available {MinUploadedAtFNVersion := 4000}
         ItemComponent<override>:item_component = external {}
 

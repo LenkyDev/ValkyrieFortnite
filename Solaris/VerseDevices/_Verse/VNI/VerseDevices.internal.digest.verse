@@ -17,6 +17,7 @@ Devices<public> := module:
     using {/Fortnite.com/Playspaces}
     # Module import path: /Fortnite.com/Devices/CreativeAnimation
     CreativeAnimation<public> := module:
+        using {/Verse.org/SpatialMath}
         using {/UnrealEngine.com/Temporary/SpatialMath}
         # A structure for defining Bezier interpolation parameters.
         # See https://en.wikipedia.org/wiki/B%C3%A9zier_curve for more info on Bezier curves.
@@ -53,14 +54,17 @@ Devices<public> := module:
 
         # Instead of specifying the actual keyframe positions, we specify the keyframe *deltas*. This allows us to treat the initial position of the prop as keyframe 0 and avoid the question of how to get the prop to its initial location. For a `animation_mode.Loop` animation, the net rotation and translation must both be zero. Each delta is interpreted as a world-space transformation to be concatenated onto the previous transform(s).
         keyframe_delta<native><public> := struct:
-            # Target position of the `creative_prop`. This is a world-space coordinate in cm, with the initial position of the `creative_prop` acting as coordinate (0,0).
-            DeltaLocation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+            # Target position of the `creative_prop`. This is a world-space coordinate in cm, with the initial position of the `creative_prop` acting as coordinate (0,0). It is added to the translation of `DeltaTransform`.
+            DeltaLocation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
 
-            # Target rotation for the `creative_prop`. Rotations are relative to the starting rotation of the `creative_prop`
-            DeltaRotation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation
+            # Target rotation for the `creative_prop`. Rotations are relative to the starting rotation of the `creative_prop`. It is applied first, followed by the rotation of `DeltaTransform`.
+            DeltaRotation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation = external {}
 
-            # Target scale for the `creative_prop`. Scale is multiplicative to the starting Scale of the `creative_prop`
+            # Target scale for the `creative_prop`. Scale is multiplicative to the starting Scale of the `creative_prop`. It is multiplied with the scale of `DeltaTransform`.
             DeltaScale<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+
+            # Target transform delta for the `creative_prop`, in world space and cm. It is combined with the other deltas: the translation is added to `DeltaLocation`, the rotation is applied after `DeltaRotation`, and the scale is multiplied with `DeltaScale`.
+            DeltaTransform<native><public>:(/Verse.org/SpatialMath:)transform = external {}
 
             # Time in seconds the `creative_prop` should animate between its last frame and this frame.
             Time<native><public>:float
@@ -326,7 +330,7 @@ Devices<public> := module:
 
         DeviceFunctionSetAgentArray<native><epic_internal>(FunctionName:string, Agents:[]agent):void
 
-        DeviceFunctionSetVector3<native><epic_internal>(FunctionName:string, Value:(/UnrealEngine.com/Temporary/SpatialMath:)vector3):void
+        DeviceFunctionSetVector3<native><epic_internal>(FunctionName:string, Value:(/Verse.org/SpatialMath:)vector3):void
 
         DeviceFunctionSetTexture<native><epic_internal>(FunctionName:string, Value:?texture):void
 
@@ -354,9 +358,9 @@ Devices<public> := module:
 
         DeviceFunctionGetVehicle<native><epic_internal>(FunctionName:string)<reads>:?fort_vehicle
 
-        DeviceFunctionGetVector3<native><epic_internal>(FunctionName:string)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+        DeviceFunctionGetVector3<native><epic_internal>(FunctionName:string)<reads>:(/Verse.org/SpatialMath:)vector3
 
-        DeviceFunctionGetTransform<native><epic_internal>(FunctionName:string)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)transform
+        DeviceFunctionGetTransform<native><epic_internal>(FunctionName:string)<reads>:(/Verse.org/SpatialMath:)transform
 
         DeviceFunctionGetCharacterDefinition<native><epic_internal>(FunctionName:string)<reads>:?npc_character_definition
 
@@ -368,6 +372,7 @@ Devices<public> := module:
 
         InvokeDeviceFunctionByNameConst<native><epic_internal>(FunctionName:string, Params:[string]function_parameter_base)<reads>:?function_parameter_base
 
+    @predicts_compatible
     # Internal asset for representing creative devices.
     creative_device_asset<native><public> := class<computes><final><epic_internal>(asset):
 
@@ -381,21 +386,21 @@ Devices<public> := module:
     creative_movable_object_base<native><epic_internal> := class<abstract><epic_internal>:
 
 
-    (MovableObject:creative_movable_object_base).GetTransformInternalImpl<native><epic_internal>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)transform
+    (MovableObject:creative_movable_object_base).GetTransformInternalImpl<native><epic_internal>()<transacts>:(/Verse.org/SpatialMath:)transform
 
-    (MovableObject:creative_movable_object_base).TeleportToInternalImpl<native><epic_internal>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, SkipTransformCheck:logic)<transacts>:teleport_to_result
+    (MovableObject:creative_movable_object_base).TeleportToInternalImpl<native><epic_internal>(Transform:(/Verse.org/SpatialMath:)transform, SkipTransformCheck:logic)<transacts>:teleport_to_result
 
-    (MovableObject:creative_movable_object_base).TeleportToInternal<epic_internal>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void = external {}
+    (MovableObject:creative_movable_object_base).TeleportToInternal<epic_internal>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void = external {}
 
-    (MovableObject:creative_movable_object_base).TeleportToInternal<epic_internal>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<transacts><decides>:void = external {}
+    (MovableObject:creative_movable_object_base).TeleportToInternal<epic_internal>(Transform:(/Verse.org/SpatialMath:)transform)<transacts><decides>:void = external {}
 
-    (MovableObject:creative_movable_object_base).MoveToInternalImpl<epic_internal>(TargetTransform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, OverTime:float)<suspends>:move_to_internal_result = external {}
+    (MovableObject:creative_movable_object_base).MoveToInternalImpl<epic_internal>(TargetTransform:(/Verse.org/SpatialMath:)transform, OverTime:float)<suspends>:move_to_internal_result = external {}
 
     # Moves the `creative_movable_object_base` to the specified `Position` and `Rotation` over the specified time. If an animation is currently playing on the `creative_movable_object_base` it will be stopped and put into the `AnimationNotSet` state.
-    (MovableObject:creative_movable_object_base).MoveToInternal<epic_internal>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation, OverTime:float)<suspends>:move_to_result = external {}
+    (MovableObject:creative_movable_object_base).MoveToInternal<epic_internal>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation, OverTime:float)<suspends>:move_to_result = external {}
 
     # Moves the `creative_movable_object_base` to the specified `Transform` over the specified time. If an animation is currently playing on the `creative_movable_object_base` it will be stopped and put into the `AnimationNotSet` state.
-    (MovableObject:creative_movable_object_base).MoveToInternal<epic_internal>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, OverTime:float)<suspends>:move_to_result = external {}
+    (MovableObject:creative_movable_object_base).MoveToInternal<epic_internal>(Transform:(/Verse.org/SpatialMath:)transform, OverTime:float)<suspends>:move_to_result = external {}
 
     # Base class for creative devices and props.
     creative_object<native><public> := class<epic_internal>(creative_movable_object_base, creative_object_interface):
@@ -555,6 +560,7 @@ Devices<public> := module:
         # Set whether a ‘creative_prop’ is dynamic (affected by physics functions). Will not do anything if physics is disabled OR the prop does not have a FortPhysicsComponent.
         SetDynamic<native><public>(Dynamic:logic):void
 
+    @ignore_constructor_access_specifier
     # Asset used to spawn `creative_prop` instances.
     creative_prop_asset<native><public> := class<computes><concrete><final><epic_internal>:
 
@@ -588,6 +594,20 @@ Devices<public> := module:
     #  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
     #  1: Success or failure results.
     SpawnProp<native><public>(Asset:creative_prop_asset, Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<transacts>:tuple(?creative_prop, spawn_prop_result)
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Spawns a `creative_prop` at the specified `Transform`. Units are in cm.
+    # Returns tuple:
+    #  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+    #  1: Success or failure results.
+    SpawnProp<native><public>(Asset:creative_prop_asset, Transform:(/Verse.org/SpatialMath:)transform)<transacts>:tuple(?creative_prop, spawn_prop_result)
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The relative scale defined in the `creative_prop_asset` will be applied upon spawn.
+    # Returns tuple:
+    #  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+    #  1: Success or failure results.
+    SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)
 
     creative_prop_debug_log<epic_internal> := class(log_channel):
 
@@ -753,11 +773,11 @@ Devices<public> := module:
     function_parameter_logic<native><epic_internal> := class<computes>(function_parameter_base):
         Value<native><epic_internal>:logic
 
-    function_parameter_vector3<native><epic_internal> := class<computes>(function_parameter_base):
-        Value<native><epic_internal>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+    function_parameter_scalar_vector3<native><epic_internal> := class<computes>(function_parameter_base):
+        Value<native><epic_internal>:(/Verse.org/SpatialMath:)vector3
 
     function_parameter_transform<native><epic_internal> := class<computes>(function_parameter_base):
-        Value<native><epic_internal>:(/UnrealEngine.com/Temporary/SpatialMath:)transform
+        Value<native><epic_internal>:(/Verse.org/SpatialMath:)transform
 
     function_parameter_texture<native><epic_internal> := class<computes>(function_parameter_base):
         Value<native><epic_internal>:?texture

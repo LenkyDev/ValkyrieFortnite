@@ -45,6 +45,11 @@
 			"LoadingPhase": "EarliestPossible"
 		},
 		{
+			"Name": "VersePredictsIris",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
 			"Name": "VersePredictsTesting",
 			"Type": "Program",
 			"LoadingPhase": "EarliestPossible"

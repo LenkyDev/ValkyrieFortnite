@@ -5,8 +5,9 @@ Building<public> := module:
 
 # Module import path: /Fortnite.com/Characters
 Characters<public> := module:
-    using {/Verse.org/SpatialMath}
     using {/Verse.org/SceneGraph}
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     using {/Fortnite.com/Game}
@@ -23,6 +24,10 @@ Characters<public> := module:
 
         # Returns the location where this `fort_character` is looking or aiming from.
         GetViewLocation<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+
+        @available {MinUploadedAtFNVersion := 4400}
+        # Returns the transform this `fort_character` is looking or aiming from, with identity scale.
+        GetGlobalViewTransform<public>()<transacts>:(/Verse.org/SpatialMath:)transform
 
         # Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`.
         JumpedEvent<public>():listenable(fort_character)
@@ -87,6 +92,10 @@ Characters<public> := module:
         # Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
         TeleportTo<public>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void
 
+        @available {MinUploadedAtFNVersion := 4400}
+        # Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
+        TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void
+
         # Returns the entity associated with this `fort_character`. Use this when interacting with APIs that require an `entity` reference.
         GetEntity<public>()<transacts><decides>:entity
 
@@ -127,6 +136,8 @@ Characters<public> := module:
 
 # Module import path: /Fortnite.com/FortPlayerUtilities
 FortPlayerUtilities<public> := module:
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     # Sends `InPlayer` back to the main game lobby.
@@ -146,6 +157,10 @@ FortPlayerUtilities<public> := module:
 
     # Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`.
     (InAgent:agent).Respawn<native><public>(RespawnPosition:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, RespawnRotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts>:void
+
+    @available {MinUploadedAtFNVersion := 4400}
+    # Respawns the character for `InAgent` at the translation of `RespawnTransform` and applies the yaw of its rotation.
+    (InAgent:agent).Respawn<native><public>(RespawnTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
 
 # Module import path: /Fortnite.com/Game
 Game<public> := module:
@@ -410,6 +425,8 @@ Teams<public> := module:
 
 # Module import path: /Fortnite.com/Vehicles
 Vehicles<public> := module:
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     using {/Fortnite.com/Game}
@@ -449,6 +466,10 @@ Vehicles<public> := module:
 
         # Teleports the `fort_vehicle` to the specified `Position` and `Rotation`.
         TeleportTo<public>(Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts><decides>:void
+
+        @available {MinUploadedAtFNVersion := 4400}
+        # Teleports the `fort_vehicle` to the specified `Position` and `Rotation`.
+        TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts><decides>:void
 
         # The current speed of the vehicle in m/s.
         var<private> Speed<public>:float

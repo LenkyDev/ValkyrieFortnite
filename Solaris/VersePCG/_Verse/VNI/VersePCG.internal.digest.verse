@@ -22,9 +22,11 @@ VersePCG<public> := module:
     pcg_graphinterface_asset<native><epic_internal> := interface<computes><epic_internal>:
 
 
+    @predicts_compatible
     pcg_graph_asset<native><epic_internal> := class<concrete><computes><final><epic_internal>(asset, pcg_graphinterface_asset):
 
 
+    @predicts_compatible
     pcg_graphinstance_asset<native><epic_internal> := class<concrete><computes><final><epic_internal>(asset, pcg_graphinterface_asset):
 
 

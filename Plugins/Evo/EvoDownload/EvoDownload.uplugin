@@ -1,5 +1,5 @@
 {
-	"FileVersion": 1,
+	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "0.1",
 	"FriendlyName": "EvoDownload",
@@ -29,6 +29,16 @@
 		{
 			"Name": "ValkyrieEngine",
 			"Enabled": true
+		}
+	],
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"LocalizationTargets": [
+		{
+			"Name": "EvoDownload",
+			"LoadingPolicy": "Always",
+			"ConfigGenerationPolicy": "Auto"
 		}
 	]
 }

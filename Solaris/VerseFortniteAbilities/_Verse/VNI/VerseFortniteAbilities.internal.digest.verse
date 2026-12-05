@@ -1,7 +1,7 @@
 # Verse path: /Fortnite.com/Abilities
 using {/Fortnite.com/Animation/PlayAnimation}
-using {/Verse.org}
 using {/Verse.org/Assets}
+using {/Verse.org}
 using {/Verse.org/SpatialMath}
 using {/Verse.org/Simulation}
 using {/UnrealEngine.com/Abilities}
@@ -126,6 +126,15 @@ fort_template_ability_effect_component<native><public> := class(ability_effect_c
 
     CanCancel<override>(Reason:cancel_reason)<transacts><decides>:void = external {}
 
+    @available {MinUploadedAtFNVersion := 4400}
+    OnReceive<override>(SceneEvent:scene_event):logic = external {}
+
+@available {MinUploadedAtFNVersion := 4400}
+fort_ability_element_interrupted_event<native><epic_internal> := class(scene_event):
+    Effect<native><public>:fort_template_ability_effect_component
+
+    Element<native><public>:(/Verse.org:)Timeline.timeline_element
+
 @available {MinUploadedAtFNVersion := 4200}
 fort_template_ability<native><public> := class(ability(ability_context, fort_template_ability_effect)):
     var ActiveEffects<override>:[]fort_template_ability_effect = external {}
@@ -151,6 +160,9 @@ fort_template_ability<native><public> := class(ability(ability_context, fort_tem
 
     OnRep_SpecHandle<native><public>():void
 
+    @available {MinUploadedAtFNVersion := 4400}
+    OnElementInterrupted<epic_internal>(Effect:fort_template_ability_effect_component, Element:(/Verse.org:)Timeline.timeline_element)<transacts>:void = external {}
+
 @available {MinUploadedAtFNVersion := 4200}
 fort_ability_attach_socket<native><public> := enum<open>:
     Root
@@ -173,16 +185,25 @@ fort_cancel_reason_canceled<native><public> := class<final><castable>(cancel_rea
 fort_cancel_reason_invalid<native><public> := class<final><castable>(cancel_reason):
 
 
+@available {MinUploadedAtFNVersion := 4400}
+fort_cancel_reason_interrupted<native><epic_internal> := class<final><castable>(cancel_reason):
+
+
 @available {MinUploadedAtFNVersion := 4310}
 @hide_in_editor
-fort_ability_point<native><epic_internal> := class(fort_ability_timeline_element_point):
+# Runs custom Verse logic at one moment of the ability timeline, on the server. Subclass it and override AbilityPoint, then add the subclass to an ability. Do not add fort_ability_point itself: it does nothing on its own.
+fort_ability_point<native><public> := class(fort_ability_timeline_element_point):
+    # Called once when the timeline reaches Time. Canceled when the ability ends if it is still running; work started with `spawn` keeps running.
     AbilityPoint<native_callable><public>(AbilityEffect:ability_effect_component)<suspends>:void = external {}
 
 @available {MinUploadedAtFNVersion := 4310}
 @hide_in_editor
-fort_ability_span<native><epic_internal> := class(fort_ability_timeline_element_span):
+# Runs custom Verse logic over a window of the ability timeline, on the server. Subclass it and override AbilitySpanStarted and AbilitySpanStopped, then add the subclass to an ability. Do not add fort_ability_span itself: it does nothing on its own.
+fort_ability_span<native><public> := class(fort_ability_timeline_element_span):
+    # Called when the timeline reaches BeginTime. Canceled when the span stops if it is still running; work started with `spawn` keeps running.
     AbilitySpanStarted<native_callable><public>(AbilityEffect:ability_effect_component)<suspends>:void = external {}
 
+    # Called when the timeline reaches EndTime, or when the ability ends first (including for an EndTime of Inf). Canceled when the ability ends if it is still running; work started with `spawn` keeps running.
     AbilitySpanStopped<native_callable><public>(AbilityEffect:ability_effect_component)<suspends>:void = external {}
 
 @available {MinUploadedAtFNVersion := 4200}

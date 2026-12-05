@@ -111,6 +111,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AINavigation",
+			"Enabled": true
+		},
+		{
 			"Name": "Verse",
 			"Enabled": true
 		},

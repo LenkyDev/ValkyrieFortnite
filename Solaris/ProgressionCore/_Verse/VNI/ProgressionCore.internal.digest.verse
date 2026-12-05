@@ -8,6 +8,82 @@ using {/Verse.org/Native}
     using {/Verse.org/SceneGraph}
     using {/Verse.org/Simulation}
     using {/Verse.org}
+    # Module import path: /UnrealEngine.com/Progression/Levels
+    Levels<epic_internal> := module:
+        using {/Verse.org/SceneGraph}
+        using {/Verse.org}
+        @experimental
+        xp_source<native><epic_internal> := class:
+            Condition<native><epic_internal>:concrete_subtype(gameplay_conditional)
+
+            XP<native><epic_internal>:int = external {}
+
+        @experimental
+        xp_source_listener<native><epic_internal> := class:
+            Source<epic_internal>:xp_source
+
+            Owner<epic_internal>:basic_level
+
+            OnConditionalExecuted<epic_internal>(Context:gameplay_conditional_context):void = external {}
+
+        @experimental
+        basic_level_progress_data<epic_internal> := class<final><persistable><computes>:
+            LevelClassPath<epic_internal>:string = external {}
+
+            XP<epic_internal>:int = external {}
+
+            LifetimeXP<epic_internal>:int = external {}
+
+            FractionalLevel<epic_internal>:float = external {}
+
+            HighestLevelRewarded<epic_internal>:int = external {}
+
+            ExcessXP<epic_internal>:int = external {}
+
+        @experimental
+        basic_level<native><epic_internal> := class<abstract>:
+            Level<native><epic_internal>:(/Verse.org:)Progression.progression_level
+
+            XPSources<native><epic_internal>:[]xp_source = external {}
+
+            LevelRewards<epic_internal>:[int][]quest_reward = external {}
+
+            LevelGates<epic_internal>:[int][]basic_level_requirement = external {}
+
+            RepeatingLevelRewards<epic_internal>:[]quest_reward = external {}
+
+            OnActivate<epic_internal>(ContextAnchor:entity):void = external {}
+
+            OnDeactivate<epic_internal>():void = external {}
+
+            GetClassPath<native><final><epic_internal>()<reads>:string
+
+            SnapshotProgress<epic_internal>()<reads>:basic_level_progress_data = external {}
+
+            RestoreProgress<epic_internal>(Data:basic_level_progress_data, Policy:(/Verse.org:)Progression.progression_level_sanitize_policy):logic = external {}
+
+            AddParticipant<epic_internal>(QuestParticipant:(/Verse.org:)Progression.quest_participant):void = external {}
+
+            RemoveParticipant<epic_internal>(QuestParticipant:(/Verse.org:)Progression.quest_participant):void = external {}
+
+            SyncReplicationObservers<native><epic_internal>(Participants:[](/Verse.org:)Progression.quest_participant):void
+
+            RegisterLevel<native><epic_internal>(Owner:entity):void
+
+            UnregisterLevel<native><epic_internal>():void
+
+            ReportDroppedExcessXP<native><epic_internal>(Amount:int):void
+
+            NotifyGatesChanged<epic_internal>():void = external {}
+
+            HandleXPSourceFired<epic_internal>(Source:xp_source, Context:gameplay_conditional_context):void = external {}
+
+        @experimental
+        basic_level_requirement<native><epic_internal> := class<abstract>:
+            Evaluate<epic_internal>()<decides><reads>:void
+
+            GetReason<epic_internal>()<reads>:message
+
     # An objective composed of sub-objectives, complete when at least RequiredCount of them are; RequiredCount 0, the default, means all of them.
     # Completion is derived from the sub-objectives on every read, so subscribe to CompleteEvent rather than polling State.
     composite_objective<native><epic_internal> := class<epic_internal>((/Verse.org:)Progression.objective, (/Verse.org:)Progression.has_objective_contributors, (/Verse.org:)Progression.has_objective_anchor):
@@ -84,6 +160,9 @@ using {/Verse.org/Native}
         # Skips memberships whose participant is not a player agent.
         OnGrant<override><native><final>(Memberships:[](/Verse.org:)Progression.quest_membership)<transacts>:void
 
+    verb_conditional_context<epic_internal> := class(gameplay_conditional_context):
+        Event<epic_internal>:scene_event
+
     gameplay_conditional_verbs<epic_internal> := class(gameplay_conditional):
         OnInitialization<override>(ContextAnchor:entity):void = external {}
 
@@ -101,6 +180,10 @@ using {/Verse.org/Native}
 
         VerbMessageTypes<epic_internal>:[]subtype(scene_event) = external {}
 
+    @experimental
+    has_xp_amount<epic_internal> := interface:
+        GetXPAmount<epic_internal>()<reads>:int
+
     locker_entitlement<native><epic_internal> := class(ecosystem_entitlement):
         Consumable<override><final>:logic = external {}
 
@@ -110,6 +193,48 @@ using {/Verse.org/Native}
         OnEnter<override><native><native_callable>():void
 
         OnExit<override><native><native_callable>():void
+
+    @experimental
+    progression_level_changed_verb_filter<epic_internal> := class(verb_filter):
+        Level<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        Evaluate<override>(SceneEvent:scene_event)<decides>:void = external {}
+
+        GetDelta<override>(SceneEvent:scene_event):float = external {}
+
+    @experimental
+    progression_level_condition_type<epic_internal> := enum:
+        ReachedTarget
+        ExactLevel
+        AnyChange
+
+    @experimental
+    progression_level_changed_verb_conditional<epic_internal> := class<concrete>(gameplay_conditional_verbs):
+        ConditionType<epic_internal>:progression_level_condition_type = external {}
+
+        TargetLevel<epic_internal>:int = external {}
+
+        VerbFilterTypes<override>:[]subtype(verb_filter) = external {}
+
+        OnVerbMessageReceivedWithDelta<override>(Author:entity, SceneEvent:scene_event, Delta:float):void = external {}
+
+    @experimental
+    progression_level_quest_objective<epic_internal> := class(conditional_objective):
+        Level<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        TargetLevel<epic_internal>:int = external {}
+
+        var RegisteredVerbHandles<epic_internal>:[]verb_listener_handle = external {}
+
+        OnActivate<override>()<transacts>:void = external {}
+
+        OnLevelChangedVerb<epic_internal>(Author:entity, SceneEvent:scene_event, Delta:float):void = external {}
+
+        AddContributor<override>(Agent:agent)<transacts>:void = external {}
+
+        RemoveContributor<override>(Agent:agent)<transacts>:void = external {}
+
+        OnDeactivate<override>()<transacts>:void = external {}
 
     # Tracks numeric progress toward a required threshold; complete when `Progress >= RequiredProgress`.
     # A commanded `Complete()` succeeds at any progress and does not advance it.
@@ -211,6 +336,8 @@ using {/Verse.org/Native}
 
         var CompletionStates<native><epic_internal>:[]state
 
+        var States<native><epic_internal>:[]objective_machine_state = external {}
+
         var<private> CurrentState<native><epic_internal>:?objective_machine_state = external {}
 
         UpdateCurrentState<native><final><epic_internal>():void
@@ -242,3 +369,11 @@ using {/Verse.org/Native}
 
     xp_entitlement<native><epic_internal> := class(ecosystem_entitlement):
         Consumable<override><final>:logic = external {}
+
+    @experimental
+    xp_quest_reward<native><epic_internal> := class(quest_reward):
+        Level<native><epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        Amount<native><epic_internal>:int = external {}
+
+        OnGrant<override><native><final>(Memberships:[](/Verse.org:)Progression.quest_membership)<transacts>:void

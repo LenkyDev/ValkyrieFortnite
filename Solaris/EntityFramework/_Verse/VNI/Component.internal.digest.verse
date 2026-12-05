@@ -1,5 +1,5 @@
 # Verse path: /Verse.org/SceneGraph
-using {/UnrealEngine.com/Temporary/SpatialMath}
+using {/UnrealEngine.com/Temporary/UI}
 using {/Verse.org/Restricted}
 using {/Verse.org/Colors}
 using {/Verse.org/Simulation}
@@ -10,8 +10,6 @@ using {/Verse.org/SpatialMath}
 # A `capsule_light_component` emits light in all directions into the scene from a capsule shaped source with a specified radius and length. A radius and length of 0 makes it a point light. You can use these
 # to simulate any kind of light sources that emit in all directions and need an elongated source shape, such as a long light bulb.
 capsule_light_component<native><public> := class<final>(light_component):
-    OnAddedToSceneInternal<native><override>():void
-
     # Set the visible light intensity emitted in SI unit Candela.
     # Specified before ColorFilter (which multiplies each color component after the intensity calculation and can change the effective intensity of the light).
     var Intensity<public>:float = external {}
@@ -705,10 +703,12 @@ KeyframedMovement<public> := module:
     using {/Verse.org/Temporary/EpicGamesRestricted/Network}
     using {/Verse.org/Simulation}
     using {/Verse.org/SpatialMath}
+    using {/Verse.org/Native}
     # Base class for an animation easing function.
     easing_function<native><public> := class<abstract><computes><epic_internal>:
         Evaluate<native><public>(Input:float):float
 
+    @ignore_constructor_access_specifier
     # Cubic bezier easing function. See CubicBezierEasingFunctions for some basic easing values.
     cubic_bezier_easing_function<native><public> := class<concrete><computes><epic_internal>(easing_function):
         X0<native><public>:float = external {}
@@ -902,6 +902,7 @@ KeyframedMovement<public> := module:
         OnRep__PendingCommand<native><epic_internal>():void
 
         @replicated("RepNotify")
+        @validator_ignore_access_specifiers
         var _PendingCommand<native><epic_internal>:keyframed_movement_command_data = external {}
 
 # Base class for light components in the SceneGraph.
@@ -945,99 +946,99 @@ light_component<native><public> := class<abstract><final_super><epic_internal>(c
     # Succeeds if the component is enabled, fails if it's disabled.
     IsEnabled<native><override>()<transacts><decides>:void
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to enable lighting on the default channel for all primitives and lights
     EnableLightingChannel0<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to enable lighting on the first custom channel
     EnableLightingChannel1<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to enable lighting on the second custom channel
     EnableLightingChannel2<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether the light affects global illumination, when ray-traced global illumination is enabled
     AffectGlobalIllumination<native><epic_internal>:logic = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {0.000000}; MaxValue := option {6.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {0.000000}; MaxValue := option {6.000000}}
     @category("Epic Internal")
     # Scales the indirect lighting contribution from this light
     IndirectLightingIntensity<native><epic_internal>:float = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {0.000000}; MaxValue := option {4.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {0.000000}; MaxValue := option {4.000000}}
     @category("Epic Internal")
     # Intensity of the volumetric scattering from this light
     VolumetricScatteringIntensity<native><epic_internal>:float = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether the light shadows volumetric fog
     CastVolumetricShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to render light shaft bloom from this light
     EnableLightShaftBloom<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Scales the additive color
     BloomScale<native><epic_internal>:float = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Scene color must be larger than this to create bloom in the light shafts
     BloomThreshold<native><epic_internal>:float = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # After exposure is applied, scene color brightness larger than the max brightness will be rescaled down to the max brightness
     BloomMaxBrightness<native><epic_internal>:float = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Multiplies against scene color to create the bloom color
     BloomTint<native><epic_internal>:color = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # The light function material to be applied to this light
     LightFunctionMaterial<native><epic_internal>:?material = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Scales the light function projection. X and Y scale in the directions perpendicular to the light's direction, Z scales along the light direction.
     LightFunctionScale<native><epic_internal>:(/Verse.org/SpatialMath:)vector3 = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Distance, in centimeters, at which the light function should be completely faded to the configured disabled brightness
     LightFunctionFadeDistance<native><epic_internal>:float = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {0.000000}; MaxValue := option {1.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {0.000000}; MaxValue := option {1.000000}}
     @category("Epic Internal")
     # Brightness factor applied to the light when the light function is specified but disabled
     LightFunctionDisabledBrightness<native><epic_internal>:float = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @display_name("IES Profile Texture")
     @category("Epic Internal")
     # If true, take light brightness from IES profile texture. If false, use the light brightness. The maximum light in one direction is used to define no masking. Will be disabled if a valid IES profile texture is not supplied.
     IESProfileTexture<native><epic_internal>:?texture = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @display_name("Use IES Intensity")
     @category("Epic Internal")
     # If true, take light brightness from IES profile texture. If false, use the light brightness. The maximum light in one direction is used to define no masking. Will be disabled if a valid IES profile texture is not supplied.
     UseIESIntensity<native><epic_internal>:logic = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {0.000000}; MaxValue := option {10.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {0.000000}; MaxValue := option {10.000000}}
     @display_name("IES Intensity Scale")
     @category("Epic Internal")
     # Global scale for IES brightness contribution. Only available when "Use IES Intensity" is selected, and a valid IES profile texture is set.
@@ -1079,6 +1080,7 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 
     OnEndSimulationInternal<native><override>():void
 
+    @validator_ignore_access_specifiers
     # The `mesh` to be rendered by this `mesh_component`.
     Mesh<native><epic_internal>:mesh = external {}
 
@@ -1137,40 +1139,44 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
     # Get mesh_part's on this mesh_component.
     GetMeshParts<native><epic_internal>()<transacts>:[]mesh_part
 
+    @available {MinUploadedAtFNVersion := 4110}
+    @experimental
+    GetMeshPartsPredicts<native><epic_internal>()<transacts>:[]mesh_part
+
     OnPropertyChangedFromVerse<native><override>(PropertyName:string)<transacts>:void
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     @experimental
     # Whether to hide this mesh in game, if the mesh is Visible.
     var HiddenInGame<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Controls whether this mesh should cast a shadow or not.
     var CastShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this mesh should cast dynamic shadows as if it were a two sided material.
     var CastShadowAsTwoSided<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # If true, the mesh will cast shadows even if HiddenInGame is true.
     var CastHiddenShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Controls whether the mesh should influence indirect lighting.
     var AffectDynamicIndirectLighting<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Controls whether the mesh should affect indirect lighting when hidden.
     var AffectIndirectLightingWhileHidden<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     @experimental
     # Whether this mesh should allow decals.
@@ -1186,53 +1192,58 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
     # Value (0-255) written to the stencil buffer in the CustomDepth pass when RenderCustomDepth is enabled (requires project setting or r.CustomDepth == 3).
     var CustomDepthStencilValue<native><epic_internal>:int = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Controls the sort priority of this mesh if it is translucent.
     var TranslucencySortPriority<native><epic_internal>:int = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     @experimental
     # When enabled this mesh will never be culled by distance.
     var NeverDistanceCull<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # When enabled, the component will be rendering into the far shadow cascades (only for directional lights).
     var CastFarShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this component should create a per-object shadow that gives higher effective shadow resolution.
     var CastInsetShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this component should cast contact shadows.
     var CastContactShadow<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this component should be affected by lighting in channel 0.
     var AffectedByLightingChannel0<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this component should be affected by lighting in channel 1.
     var AffectedByLightingChannel1<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether this component should be affected by lighting in channel 2.
     var AffectedByLightingChannel2<native><epic_internal>:logic = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # If true, this component will be visible in ray traced reflections. Screen space traces will ignore this flag, as they directly sample SceneColor
     var VisibleInReflections<native><epic_internal>:logic = external {}
 
     @editable {EpicOnly := true}
+    @category("Epic Internal")
+    # If true, this component will be visible in hardware ray tracing effects (ray traced reflections, shadows, hardware Lumen and the path tracer). Software Lumen and screen space effects ignore this flag
+    var VisibleInRayTracing<native><epic_internal>:logic = external {}
+
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     @experimental
     # Minimum scalability `r.DetailMode` tier required to render this mesh. If the current scalability tier is lower than this value, no render scene proxy is created. Re-evaluated automatically when the player's quality settings change.
@@ -1245,6 +1256,8 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 
     # Returns the bounded box of this component, in local space.
     GetBoundedLocalBox<override><native>()<reads>:bounded_box
+
+    GetBoundedLocalBoxPredicts<native><epic_internal>()<reads>:bounded_box
 
     @experimental
     @experimental_always_overridden
@@ -1314,6 +1327,55 @@ network_physics_settings_component<native><epic_internal> := class<final_super><
     # The NetworkPhysicsSettingsData Asset to use for this entity
     var NetworkedPhysicsSettingsData<native><epic_internal>:network_physics_settings_data = external {}
 
+@available {MinUploadedAtFNVersion := 4400}
+# A component that lets its entity be occupied by one other entity, and possessed by that occupant's agent.
+occupancy_component<native><public> := class<final_super>(possessable_component, enableable):
+    # Enable this, allowing it to be occupied.
+    Enable<native><override>():void
+
+    # Disable this. A disabled occupancy_component cannot be occupied; an existing occupant is left alone.
+    Disable<native><override>():void
+
+    # Succeeds if this is enabled, fails if it's disabled.
+    IsEnabled<native><override>()<transacts><decides>:void
+
+    # Fires when this is enabled or disabled.
+    EnabledChangedEvent<native><final><epic_internal>:listenable(occupancy_component) = external {}
+
+    @editable {}
+    @category("Occupancy")
+    @replicated("RepNotify")
+    # Whether this can be occupied. A disabled occupancy_component is skipped by occupancy searches.
+    var Enabled<native><epic_internal>:logic = external {}
+
+    # The entity currently occupying this component.
+    var<private> Occupant<native><final><public>:?entity = external {}
+
+    # Clear the occupant. No-op when unoccupied.
+    Vacate<final><public>()<transacts>:void = external {}
+
+    # Occupies this with NewOccupant. Fails if this this component is disabled, already occupied.
+    Occupy<final><public>(NewOccupant:entity)<transacts><decides>:void = external {}
+
+    # Reports whether this component can be occupied, i.e. not disabled or already occupied.
+    CanOccupy<public>(NewOccupant:entity)<decides><reads>:void = external {}
+
+    # Fires when an occupant takes this. Payload is (this component, the occupant entity).
+    OccupiedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}
+
+    # Fires when an occupant leaves. Payload is (this component, the former occupant entity).
+    VacatedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}
+
+    # Commits NewOccupant into this component; on failure Occupant is left untouched.
+    CommitOccupy<native_callable><epic_internal>(NewOccupant:entity)<transacts><decides>:void = external {}
+
+    # Succeeds if this can take an occupant right now: enabled and unoccupied. This is the rule an
+    #  occupancy search uses to pick a candidate and to decide whether to offer a prompt.
+    IsAvailable<epic_internal>()<transacts><decides>:void = external {}
+
+    # Releases FormerOccupant from this component
+    CommitVacate<native_callable><epic_internal>(FormerOccupant:entity)<transacts>:void = external {}
+
 # Used to spawn a `particle_system` at the location of this entity. The `particle_system` will simulate while the `particle_system_component` is in the scene.
 # 
 # Dependencies:
@@ -1352,12 +1414,16 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
     # Controls if the `particle_system_component` should play the simulation automatically when added to the scene, or when enabled from a disabled state.
     var<private> AutoPlay<native><public>:logic = external {}
 
+    @validator_ignore_access_specifiers
     ParticleSystem<native><epic_internal>:particle_system = external {}
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Should the niagara component tick pre (default) or post physics?
     TickPostPhysicsInternal<native><epic_internal>:logic = external {}
+
+    @validator_ignore_access_specifiers
+    LoopsInternal<native><epic_internal>:logic = external {}
 
     SetVariableBool<native><epic_internal>(PropertyName:string, Value:logic, MarkDirty:logic)<transacts>:void
 
@@ -1365,7 +1431,7 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
 
     SetVariableFloat<native><epic_internal>(PropertyName:string, Value:float, MarkDirty:logic)<transacts>:void
 
-    SetVariableVec2<native><epic_internal>(PropertyName:string, Value:vector2, MarkDirty:logic)<transacts>:void
+    SetVariableVec2<native><epic_internal>(PropertyName:string, Value:(/UnrealEngine.com/Temporary/UI:)vector2, MarkDirty:logic)<transacts>:void
 
     SetVariableVec3<native><epic_internal>(PropertyName:string, Value:(/Verse.org/SpatialMath:)vector3, MarkDirty:logic)<transacts>:void
 
@@ -1385,7 +1451,7 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
 
     SetVariableArrayFloat<native><epic_internal>(PropertyName:string, Values:[]float, MarkDirty:logic)<transacts>:void
 
-    SetVariableArrayVec2<native><epic_internal>(PropertyName:string, Values:[]vector2, MarkDirty:logic)<transacts>:void
+    SetVariableArrayVec2<native><epic_internal>(PropertyName:string, Values:[](/UnrealEngine.com/Temporary/UI:)vector2, MarkDirty:logic)<transacts>:void
 
     SetVariableArrayVec3<native><epic_internal>(PropertyName:string, Values:[](/Verse.org/SpatialMath:)vector3, MarkDirty:logic)<transacts>:void
 
@@ -1558,6 +1624,7 @@ agent_changed_result<native><epic_internal> := struct:
 @hide_in_editor
 # Marks an entity that can be possessed by an agent.
 possessable_component<native><public> := class<final_super><epic_internal>(component):
+    @replicated("")
     # Which agent is this entity currently possessed by.
     var<private> Agent<native><final><public>:?agent = external {}
 
@@ -1587,6 +1654,9 @@ possessable_component<native><public> := class<final_super><epic_internal>(compo
 
 # Checks if an entity is possessed.
 (InAgent:agent).IsEntityPossessed<public>(PossessableComponent:possessable_component)<decides><reads>:void = external {}
+
+# Adds the possessor_component that BeginPossess needs to the agent; does nothing if it already has one. Native because an agent refuses components added from Verse, which is how the possess-event accessors create it.
+(InAgent:agent).AddPossessorComponent<native><epic_internal>():void
 
 # Possess an entity. Fails if PossessableComponent.CanBePossessedBy[Self] fails.
 (InAgent:agent).BeginPossess<epic_internal>(PossessableComponent:possessable_component)<transacts><decides>:void = external {}
@@ -1633,8 +1703,6 @@ FindPresentationOrigin<native><epic_internal>(Mesh:mesh_component, SocketName:st
 # to simulate any kind of light sources that have rectangular areas, such as televisions or monitor screens, overhead lighting
 # fixtures, or wall sconces.
 rect_light_component<native><public> := class<final>(light_component, bounded):
-    OnAddedToSceneInternal<native><override>():void
-
     # Set the visible light intensity emitted in SI unit Candela.
     # Specified before ColorFilter (which multiplies each color component after the intensity calculation and can change the effective intensity of the light).
     var Intensity<public>:float = external {}
@@ -1755,16 +1823,18 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
     @replicated("RepNotify")
     var<private> Enabled<native><public>:logic = external {}
 
+    @validator_ignore_access_specifiers
     # The path to the sound asset
     InternalMetaSoundAssetPath<native><epic_internal>:metasound = external {}
+
+    @validator_ignore_access_specifiers
+    LoopsInternal<native><epic_internal>:logic = external {}
 
     OnPropertyChangedFromVerse<native><override>(PropertyName:string)<transacts>:void
 
 # A `sphere_light_component` emits light in all directions into the scene from a spherical source shape with a specified radius. A radius of 0 makes it a point light. You can use these
 # to simulate any kind of light sources that emit in all directions, such as a light bulb.
 sphere_light_component<native><public> := class<final>(light_component, bounded):
-    OnAddedToSceneInternal<native><override>():void
-
     # Set the visible light intensity emitted in SI unit Candela.
     # Specified before ColorFilter (which multiplies each color component after the intensity calculation and can change the effective intensity of the light).
     var Intensity<public>:float = external {}
@@ -1783,12 +1853,12 @@ sphere_light_component<native><public> := class<final>(light_component, bounded)
     # Returns the bounded box of this component, in local space.
     GetBoundedLocalBox<override><native>()<reads>:bounded_box
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to use physically based inverse squared distance falloff
     UseInverseSquaredFalloff<native><epic_internal>:logic = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {2.000000}; MaxValue := option {16.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {2.000000}; MaxValue := option {16.000000}}
     @category("Epic Internal")
     # Controls the radial falloff of the light when UseInverseSquaredFalloff is disabled
     LightFalloffExponent<native><epic_internal>:float = external {}
@@ -1798,8 +1868,6 @@ sphere_light_component<native><public> := class<final>(light_component, bounded)
 # extents of the `OuterConeAngleDegrees` a falloff takes place, creating a penumbra, or softening around the `spot_light_component`'s disc of
 # illumination. The Radius of the light defines the length of the cones. More simply, this will work like a flash light or stage can light.
 spot_light_component<native><public> := class<final>(light_component, bounded):
-    OnAddedToSceneInternal<native><override>():void
-
     # Set the visible light intensity emitted in SI unit Candela.
     # Specified before ColorFilter (which multiplies each color component after the intensity calculation and can change the effective intensity of the light).
     var Intensity<public>:float = external {}
@@ -1824,12 +1892,12 @@ spot_light_component<native><public> := class<final>(light_component, bounded):
     # Returns the bounded box of this component, in local space.
     GetBoundedLocalBox<override><native>()<reads>:bounded_box
 
-    @editable {EpicOnly := true}
+    @editable {EpicOnly := true; EditorIgnoreAccessSpecifiers := true}
     @category("Epic Internal")
     # Whether to use physically based inverse squared distance falloff
     UseInverseSquaredFalloff<native><epic_internal>:logic = external {}
 
-    @editable_slider(float) {EpicOnly := true; MinValue := option {2.000000}; MaxValue := option {16.000000}}
+    @editable_slider(float) {EpicOnly := true; EditorIgnoreAccessSpecifiers := true; MinValue := option {2.000000}; MaxValue := option {16.000000}}
     @category("Epic Internal")
     # Controls the radial falloff of the light when UseInverseSquaredFalloff is disabled
     LightFalloffExponent<native><epic_internal>:float = external {}
@@ -1844,6 +1912,7 @@ float_range<native><public> := struct<concrete>:
     Maximum<native><public>:float = external {}
 
 @experimental
+@deprecated {Message := "Use /Verse.org/SceneGraph/UI instead."}
 # Used to render a string at the location of this entity.
 # 
 # Dependencies:

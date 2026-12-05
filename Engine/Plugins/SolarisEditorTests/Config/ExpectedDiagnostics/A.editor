@@ -16,6 +16,18 @@
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
 				},
 				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
+				},
+				{
 					"name": "non-abstract-missing-impl",
 					"severity": "Error",
 					"code": "3591",
@@ -55,6 +67,18 @@
 					"severity": "Error",
 					"code": "3523",
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
 				},
 				{
 					"name": "non-abstract-missing-impl",
@@ -98,6 +122,18 @@
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
 				},
 				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
+				},
+				{
 					"name": "non-abstract-missing-impl",
 					"severity": "Error",
 					"code": "3591",
@@ -137,6 +173,18 @@
 					"severity": "Error",
 					"code": "3523",
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
 				},
 				{
 					"name": "non-abstract-missing-impl",
@@ -180,6 +228,18 @@
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
 				},
 				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
+				},
+				{
 					"name": "non-abstract-missing-impl",
 					"severity": "Error",
 					"code": "3591",
@@ -221,6 +281,18 @@
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
 				},
 				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
+				},
+				{
 					"name": "non-abstract-missing-impl",
 					"severity": "Error",
 					"code": "3591",
@@ -260,6 +332,18 @@
 					"severity": "Error",
 					"code": "3523",
 					"message_pattern": "^Function \\(/Verse\\.org/[\\w/]+:\\)\\w+ has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-override-no-parent",
+					"severity": "Error",
+					"code": "3523",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) has an <override> attribute, but could not find a parent function to override \\(perhaps the parent function's access specifiers are too restrictive\\?\\)\\.$"
+				},
+				{
+					"name": "basic-quest-distinct-domain",
+					"severity": "Error",
+					"code": "3532",
+					"message_pattern": "^Function \\(/UnrealEngine\\.com/Progression/basic_quest:\\)Can(Activate|Deactivate|Complete) must have a distinct domain from these other functions with the same name:$"
 				},
 				{
 					"name": "non-abstract-missing-impl",

@@ -4,12 +4,168 @@ using {/Verse.org/Native}
 # Module import path: /UnrealEngine.com/ProgressionCoreTests
 ProgressionCoreTests<public> := module:
     using {/Verse.org/StateMachine}
-    using {/Verse.org/SceneGraph}
-    using {/Verse.org/Simulation}
     using {/Verse.org/Presentation}
     using {/Verse.org/Assets}
+    using {/Verse.org/SceneGraph}
     using {/Verse.org}
+    using {/Verse.org/Simulation}
     using {/UnrealEngine.com}
+    BasicLevelTestReason<localizes><epic_internal>:message = external {}
+
+    @experimental
+    @hide_in_editor
+    test_basic_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
+
+
+    @experimental
+    @hide_in_editor
+    test_repeating_default_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
+        Level<override>:(/Verse.org:)Progression.progression_level = external {}
+
+    @experimental
+    @hide_in_editor
+    test_other_basic_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
+
+
+    @experimental
+    @hide_in_editor
+    test_level_broadcast_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        TargetLevel<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    test_level_requirement<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level_requirement):
+        var Passes<epic_internal>:logic = external {}
+
+        Evaluate<override>()<decides><reads>:void = external {}
+
+        GetReason<override>()<reads>:message = external {}
+
+    @experimental
+    @hide_in_editor
+    test_level_reward<epic_internal> := class((/UnrealEngine.com:)Progression.quest_reward):
+        var GrantCallCount<epic_internal>:int = external {}
+
+        var LastRecipientCount<epic_internal>:int = external {}
+
+        OnGrant<override>(Memberships:[](/Verse.org:)Progression.quest_membership)<transacts>:void = external {}
+
+    @experimental
+    @hide_in_editor
+    test_xp_conditional<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional):
+        OnInitialization<override>(ContextAnchor:entity):void = external {}
+
+        OnInvalidation<override>():void = external {}
+
+        OnParticipantAdded<override>(Participant:entity):void = external {}
+
+        OnParticipantRemoved<override>(Participant:entity):void = external {}
+
+        OnForceExecute<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+    @experimental
+    @hide_in_editor
+    test_xp_message<epic_internal> := class(scene_event, (/UnrealEngine.com:)Progression.has_xp_amount):
+        XPAmount<epic_internal>:int = external {}
+
+        GetXPAmount<override>()<reads>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    test_xp_message_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional_verbs):
+        VerbMessageTypes<override>:[]subtype(scene_event) = external {}
+
+    @experimental
+    @hide_in_editor
+    basic_level_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        ForceXPExecution<epic_internal>:subscribable_event_intrnl((/UnrealEngine.com:)Progression.gameplay_conditional_context) = external {}
+
+        var MaybeTickReward<epic_internal>:?test_level_reward = external {}
+
+        var MaybeObservedBundle<epic_internal>:?test_basic_level = external {}
+
+        var MaybeObservedParticipant<epic_internal>:?(/Verse.org:)Progression.agent_quest_participant = external {}
+
+        var CapturedGrantSourceIsPlayer<epic_internal>:[]logic = external {}
+
+        var MaybeBroadcastHandle<epic_internal>:?(/UnrealEngine.com:)Progression.gameplay_conditional_listener_handle = external {}
+
+        var LevelBroadcastCount<epic_internal>:int = external {}
+
+        OnLevelBroadcast<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+        OnXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+
+        GetObservedLevel<native_callable><epic_internal>():?(/Verse.org:)Progression.progression_level = external {}
+
+        GetObservedBundle<native_callable><epic_internal>():?(/UnrealEngine.com:)Progression.Levels.basic_level = external {}
+
+        MakeTestReward<epic_internal>()<transacts>:test_level_reward = external {}
+
+        MakeLevel<epic_internal>(Steps:[]int)<transacts>:(/Verse.org:)Progression.progression_level = external {}
+
+        TEST_BasicLevel_XPSourceFeedsLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_GatesPushCap<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RewardWatermarkPaysOncePerLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupLevelEventPayout<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_VerifyLevelEventPayout<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_ParticipantEnrollsOnceAndLeaves<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_MessageAmountOverridesRowXP<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_VerifyGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_VerifyLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_VerbMessagePaysEnrolledAuthorOnly<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RestoreDoesNotRePayRewards<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RestoreStaleWatermarkPaysMissedRewards<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RestoreThenGateKeepsPaidRewardsPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RestoreProgressPolicy<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RestoreProgressChecksClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupRegisteredBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_GrantObservedXP<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RemoveObservedParticipant<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_DeactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_ReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_ReAddObservedParticipant<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_DeactivateThenReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_SetupControllerlessBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_ExcessRoundTripsThroughRecord<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_RepeatingLevelRewardsPayPastTheMap<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_DelayedApplyPaysWatermarkOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_BasicLevel_FieldDefaultRepeatingLevelDerivesPastCurve<native_callable><epic_internal>():logic = external {}
+
     @hide_in_editor
     manager_less_probe_objective<native><epic_internal> := class((/UnrealEngine.com:)Progression.progress_objective, (/Verse.org:)Progression.has_objective_contributors, (/Verse.org:)Progression.has_objective_anchor, has_icon, has_description):
         var OnActivateCallCount<native><epic_internal>:int = external {}
@@ -378,6 +534,8 @@ ProgressionCoreTests<public> := module:
 
         MakeStateMachineObjective<epic_internal>((local:)StateMachine:state_machine, CompletionStates:[](/UnrealEngine.com:)Progression.objective_machine_state)<transacts>:(/UnrealEngine.com:)Progression.state_machine_objective = external {}
 
+        MakeStateMachineObjectiveWithStates<epic_internal>((local:)StateMachine:state_machine, CompletionStates:[](/UnrealEngine.com:)Progression.objective_machine_state, States:[](/UnrealEngine.com:)Progression.objective_machine_state)<transacts>:(/UnrealEngine.com:)Progression.state_machine_objective = external {}
+
         TEST_ContextualReactions_Cleanup<native_callable><epic_internal>():logic = external {}
 
         TEST_ConditionalVerbs_ContributorLifecycle<native_callable><epic_internal>():logic = external {}
@@ -712,6 +870,10 @@ ProgressionCoreTests<public> := module:
 
         TEST_Composite_Cheat_ResetAdvertised<native_callable><epic_internal>():logic = external {}
 
+        TEST_Bridge_AssertCompositeFindObjectiveByUIDResolvesNestedChild<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.composite_objective):logic
+
+        TEST_Composite_FindObjectiveByUID_ResolvesNestedChild<native_callable><epic_internal>():logic = external {}
+
         TEST_Bridge_AssertSequentialConstructViewReturnsSequentialSubclass<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective):logic
 
         TEST_Bridge_AssertSequentialViewExposesStagesAsPolymorphic<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective, ExpectedStageCount:int):logic
@@ -732,13 +894,17 @@ ProgressionCoreTests<public> := module:
 
         TEST_Bridge_AssertSequentialAdvanceStageCheatAdvancesOne<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective):logic
 
-        TEST_Bridge_AssertSequentialResetReturnsToZero<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective):logic
+        TEST_Bridge_AssertSequentialResetAdvertised<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective):logic
+
+        TEST_Bridge_AssertSequentialFindObjectiveByUIDResolvesUnreachedStage<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.sequential_objective):logic
 
         TEST_Sequential_Cheat_CompleteRunsToEnd<native_callable><epic_internal>():logic = external {}
 
         TEST_Sequential_Cheat_AdvanceStageAdvancesOne<native_callable><epic_internal>():logic = external {}
 
-        TEST_Sequential_Cheat_ResetReturnsToZero<native_callable><epic_internal>():logic = external {}
+        TEST_Sequential_Cheat_ResetAdvertised<native_callable><epic_internal>():logic = external {}
+
+        TEST_Sequential_FindObjectiveByUID_ResolvesUnreachedStage<native_callable><epic_internal>():logic = external {}
 
         TEST_Bridge_AssertStateMachineConstructViewReturnsStateMachineSubclass<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.state_machine_objective):logic
 
@@ -754,6 +920,12 @@ ProgressionCoreTests<public> := module:
 
         TEST_Bridge_AssertStateMachineGetDebugActionsReturnsOneEntry<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.state_machine_objective):logic
 
+        TEST_Bridge_AssertStateMachineFindObjectiveByUIDResolvesCurrentStateInner<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.state_machine_objective):logic
+
+        TEST_Bridge_AssertStateMachineFindObjectiveByUIDResolvesInactiveStateObjective<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.state_machine_objective):logic
+
+        TEST_Bridge_AssertStateMachineFindObjectiveByUIDPersistenceRestoreGuard<native><epic_internal>():logic
+
         TEST_StateMachine_Construct_ReturnsStateMachineSubclass<native_callable><epic_internal>():logic = external {}
 
         TEST_StateMachine_Construct_CurrentStateNamePopulated<native_callable><epic_internal>():logic = external {}
@@ -767,6 +939,12 @@ ProgressionCoreTests<public> := module:
         TEST_StateMachine_Cheat_ForceEnterCompletionAdvancesToCompletion<native_callable><epic_internal>():logic = external {}
 
         TEST_StateMachine_Cheat_GetDebugActionsReturnsOneEntry<native_callable><epic_internal>():logic = external {}
+
+        TEST_StateMachine_FindObjectiveByUID_ResolvesCurrentStateInner<native_callable><epic_internal>():logic = external {}
+
+        TEST_StateMachine_FindObjectiveByUID_ResolvesInactiveStateObjective<native_callable><epic_internal>():logic = external {}
+
+        TEST_StateMachine_FindObjectiveByUID_PersistenceRestoreGuard<native_callable><epic_internal>():logic = external {}
 
         TEST_Bridge_AssertTimedConstructViewReturnsTimedSubclass<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.timed_objective):logic
 
@@ -792,6 +970,8 @@ ProgressionCoreTests<public> := module:
 
         TEST_Bridge_AssertTimedResetRestoresTimeRemaining<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.timed_objective):logic
 
+        TEST_Bridge_AssertTimedFindObjectiveByUIDResolvesInner<native><epic_internal>(Objective:(/UnrealEngine.com:)Progression.timed_objective):logic
+
         TEST_Timed_Cheat_CompleteDispatchesToInner<native_callable><epic_internal>():logic = external {}
 
         TEST_Timed_Cheat_Skip10sDecreasesTime<native_callable><epic_internal>():logic = external {}
@@ -799,6 +979,12 @@ ProgressionCoreTests<public> := module:
         TEST_Timed_Cheat_ExpireTimerDrivesToZero<native_callable><epic_internal>():logic = external {}
 
         TEST_Timed_Cheat_ResetRestoresTimeRemaining<native_callable><epic_internal>():logic = external {}
+
+        TEST_Timed_FindObjectiveByUID_ResolvesInner<native_callable><epic_internal>():logic = external {}
+
+        TEST_Bridge_AssertVerseObjectiveInterfaceIsReflected<native><epic_internal>(NativeLeafObjective:(/Verse.org:)Progression.objective, NativeContainerObjective:(/Verse.org:)Progression.objective, VerseAuthoredObjective:(/Verse.org:)Progression.objective):logic
+
+        TEST_ObjectiveInterfaceReflection_VerseObjectivesConvertFromUObject<native_callable><epic_internal>():logic = external {}
 
         var ProbeFailedLeg<epic_internal>:int = external {}
 
@@ -901,3 +1087,87 @@ ProgressionCoreTests<public> := module:
         ProbeB16CompleteThenUncomplete<epic_internal>()<transacts><decides>:void = external {}
 
         RunProbeB16CompleteThenUncomplete<native_callable><epic_internal>():logic = external {}
+
+    @experimental
+    @hide_in_editor
+    test_level_reached_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        TargetLevel<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    test_level_exact_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        ConditionType<override>:(/UnrealEngine.com:)Progression.progression_level_condition_type = external {}
+
+        TargetLevel<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    test_level_any_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        ConditionType<override>:(/UnrealEngine.com:)Progression.progression_level_condition_type = external {}
+
+    @experimental
+    @hide_in_editor
+    quest_level_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        TestManagerComponent<native><epic_internal>:(/Verse.org:)Progression.quest_manager_component
+
+        var LevelConditionalFireCount<epic_internal>:int = external {}
+
+        OnLevelConditionalFired<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+        var CapturedRewardSourceIsPlayer<epic_internal>:[]logic = external {}
+
+        var MaybeRewardTrack<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybeDrivenBundle<epic_internal>:?test_basic_level = external {}
+
+        var MaybeDrivenQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeDrivenObjective<epic_internal>:?(/UnrealEngine.com:)Progression.progression_level_quest_objective = external {}
+
+        var MaybePaidQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybePayoutTrack<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        OnRewardLevelXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+
+        MakeTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:progression_test_quest = external {}
+
+        MakeRewardingTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective, Rewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:progression_test_quest = external {}
+
+        MakeLevelChangedEvent<epic_internal>(Level:(/Verse.org:)Progression.progression_level, OldLevel:int, NewLevel:int)<transacts>:(/Verse.org:)Progression.progression_level_changed_event = external {}
+
+        MakeLevelObjective<epic_internal>(Level:(/Verse.org:)Progression.progression_level, TargetLevel:int)<transacts>:(/UnrealEngine.com:)Progression.progression_level_quest_objective = external {}
+
+        MakeXPReward<epic_internal>(Level:?(/Verse.org:)Progression.progression_level, Amount:int)<transacts>:(/UnrealEngine.com:)Progression.xp_quest_reward = external {}
+
+        TEST_LevelVerbConditional_FiresOnTarget<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_UnsetLevelStaysInert<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_CompletesOnJoin<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_JoinBeforeActivateHearsChanges<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_SetupJoinFirstPaysXPReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_VerifyJoinFirstPaysXPReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_ReactivateReEnrolls<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_AbandonStopsProgress<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_DeactivateStopsProgress<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_SetupBundleDrivenCompletion<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_VerifyBundleDrivenCompletion<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_CompletesOnRoutedChange<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_CompletesOnActivation<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPQuestReward_SetupSharedLevelPaysOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPQuestReward_VerifyGrantSource<native_callable><epic_internal>():logic = external {}

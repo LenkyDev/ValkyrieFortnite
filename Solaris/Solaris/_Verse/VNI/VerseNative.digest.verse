@@ -2,6 +2,10 @@
 # Module import path: /Verse.org/Native
 Native<public> := module:
     @attribscope_class
+    ignore_constructor_access_specifier<epic_internal> := class<computes>(attribute):
+
+
+    @attribscope_class
     @attribscope_struct
     @attribscope_enum
     @attribscope_interface

@@ -34,6 +34,10 @@ Native<public> := module:
     doc<constructor><epic_internal>(DocumentationString:string)<computes>:doc_attribute = external {}
 
     @attribscope_class
+    ignore_constructor_access_specifier<epic_internal> := class<computes>(attribute):
+
+
+    @attribscope_class
     @attribscope_struct
     @attribscope_enum
     @attribscope_interface
@@ -50,6 +54,11 @@ Native<public> := module:
     @cpp_name("verse::property_changed_interface")
     property_changed_interface<native><epic_internal> := interface:
         OnPropertyChangedFromVerse<epic_internal>(PropertyName:string)<transacts>:void
+
+    @attribscope_data
+    @customattribhandler
+    validator_ignore_access_specifiers<epic_internal> := class<computes>(attribute):
+
 
 @cpp_name("verse::VerseNative_Verse_org_Persona_module_impl")
 # Module import path: /Verse.org/Persona

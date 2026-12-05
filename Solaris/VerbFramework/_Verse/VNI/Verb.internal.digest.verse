@@ -23,7 +23,7 @@ Progression<public> := module:
 
         RemoveParticipant<native><epic_internal>(Entity:entity)<transacts>:void
 
-        Unregister<native><epic_internal>():void
+        Unregister<native><epic_internal>()<transacts>:void
 
         IsRegistered<native><epic_internal>()<transacts><decides>:void
 

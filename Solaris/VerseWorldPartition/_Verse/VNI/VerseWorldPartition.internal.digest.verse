@@ -4,6 +4,7 @@ VerseWorldPartition<public> := module:
     using {/Verse.org/SceneGraph}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Assets}
+    @predicts_compatible
     data_layer_asset<native><epic_internal> := class<concrete><computes><final><epic_internal>(asset):
 
 

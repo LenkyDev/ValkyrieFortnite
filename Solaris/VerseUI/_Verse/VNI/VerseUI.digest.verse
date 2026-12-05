@@ -3,7 +3,6 @@
 (/UnrealEngine.com/Temporary:)UI<public> := module:
     using {/Verse.org/Colors}
     using {/Verse.org/Assets}
-    using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
     # Returns the `player_ui` associated with `Player`.
     # Fails if there is no `player_ui` associated with `Player`.
@@ -113,10 +112,10 @@
     # `anchor`s range from `(0.0, 0.0)` (left, top) to `(1.0, 1.0)` (right, bottom).
     anchors<native><public> := struct<concrete><computes>:
         # Holds the minimum anchors, (left, top). The valid range is between `0.0` and `1.0`.
-        Minimum<native><public>:vector2 = external {}
+        Minimum<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
         # Holds the maximum anchors, (right, bottom). The valid range is between `0.0` and `1.0`.
-        Maximum<native><public>:vector2 = external {}
+        Maximum<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     # Specifies the gap outside each edge separating a `widget` from its neighbors.
     # Distance is measured in units where `1.0` unit is the width of a pixel at 1080p resolution.
@@ -191,7 +190,7 @@
 
         # Alignment is the pivot/origin point of the widget.
         # Starting in the upper left at (0.0,0.0), ending in the lower right at (1.0,1.0).
-        Alignment<native><public>:vector2 = external {}
+        Alignment<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
         # Z Order of this slot relative to other slots in this canvas panel.
         # Higher values are rendered last (and so they will appear to be on top)
@@ -205,7 +204,7 @@
     # If Size is not set, then Right and Bottom are set to zero and are not used. The widget size will be automatically calculated. The SizeToContent is set to true.
     # The widget is not anchored and will not move if the parent is resized.
     # The Anchors is set to zero.
-    MakeCanvasSlot<native><public>(Widget:widget, Position:vector2, ?Size:vector2 = external {}, ?ZOrder:type{_X:int where 0 <= _X, _X <= 2147483647} = external {}, ?Alignment:vector2 = external {})<computes>:canvas_slot
+    MakeCanvasSlot<native><public>(Widget:widget, Position:(/UnrealEngine.com/Temporary/UI:)vector2, ?Size:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}, ?ZOrder:type{_X:int where 0 <= _X, _X <= 2147483647} = external {}, ?Alignment:(/UnrealEngine.com/Temporary/UI:)vector2 = external {})<computes>:canvas_slot
 
     # A solid color widget.
     color_block<native><public> := class<final>(widget):
@@ -216,7 +215,7 @@
         DefaultOpacity<native><public>:type{_X:float where 0.000000 <= _X, _X <= 1.000000} = external {}
 
         # The size this widget desired to be displayed in. Used only during initialization of the widget and not modified by SetDesiredSize.
-        DefaultDesiredSize<native><public>:vector2 = external {}
+        DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
         # Sets the widget's color.
         SetColor<native><public>(InColor:color):void
@@ -231,10 +230,10 @@
         GetOpacity<native><public>():type{_X:float where 0.000000 <= _X, _X <= 1.000000}
 
         # Sets the size this widget desired to be displayed in.
-        SetDesiredSize<native><public>(InDesiredSize:vector2):void
+        SetDesiredSize<native><public>(InDesiredSize:(/UnrealEngine.com/Temporary/UI:)vector2):void
 
         # Gets the size this widget desired to be displayed in.
-        GetDesiredSize<native><public>():vector2
+        GetDesiredSize<native><public>():(/UnrealEngine.com/Temporary/UI:)vector2
 
     # Tiling options values
     image_tiling<native><public> := enum:
@@ -252,7 +251,7 @@
         DefaultTint<native><public>:color = external {}
 
         # The size this widget desired to be displayed in. Used only during initialization of the widget and not modified by SetDesiredSize.
-        DefaultDesiredSize<native><public>:vector2 = external {}
+        DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
         # The horizontal tiling option. Used only during initialization of the widget and not modified by SetTiling.
         DefaultHorizontalTiling<native><public>:image_tiling = external {}
@@ -273,10 +272,10 @@
         GetTint<native><public>():color
 
         # Sets the size this widget desired to be displayed in.
-        SetDesiredSize<native><public>(InDesiredSize:vector2):void
+        SetDesiredSize<native><public>(InDesiredSize:(/UnrealEngine.com/Temporary/UI:)vector2):void
 
         # Gets the size this widget desired to be displayed in.
-        GetDesiredSize<native><public>():vector2
+        GetDesiredSize<native><public>():(/UnrealEngine.com/Temporary/UI:)vector2
 
         # Sets the tiling option when the image is smaller than the allocated size.
         SetTiling<native><public>(InHorizontalTiling:image_tiling, InVerticalTiling:image_tiling):void
@@ -293,7 +292,7 @@
         DefaultTint<native><public>:color = external {}
 
         # The size this widget desired to be displayed in. Used only during initialization of the widget and not modified by SetDesiredSize.
-        DefaultDesiredSize<native><public>:vector2 = external {}
+        DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
         # Sets the image to render.
         SetImage<native><public>(InImage:material):void
@@ -308,10 +307,10 @@
         GetTint<native><public>():color
 
         # Sets the size this widget desired to be displayed in.
-        SetDesiredSize<native><public>(InDesiredSize:vector2):void
+        SetDesiredSize<native><public>(InDesiredSize:(/UnrealEngine.com/Temporary/UI:)vector2):void
 
         # Gets the size this widget desired to be displayed in.
-        GetDesiredSize<native><public>():vector2
+        GetDesiredSize<native><public>():(/UnrealEngine.com/Temporary/UI:)vector2
 
     # Overlay is a container consisting of widgets stacked on top of each other.
     overlay<native><public> := class<final>(widget):

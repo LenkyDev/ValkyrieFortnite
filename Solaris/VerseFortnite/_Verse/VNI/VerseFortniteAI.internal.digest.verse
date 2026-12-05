@@ -107,6 +107,7 @@ AI<public> := module:
     # Get the focus_interface interface for the specified character.
     (InCharacter:fort_character).GetFocusInterface<public>()<transacts><decides>:focus_interface = external {}
 
+    @predicts_compatible
     fort_aisettings<native><epic_internal> := class<computes><final><epic_internal>(asset):
 
 
@@ -147,25 +148,26 @@ AI<public> := module:
     # Get the current fort_leashable interface for the specified character.
     (InCharacter:fort_character).GetFortLeashable<public>()<transacts><decides>:fort_leashable = external {}
 
-    # NPC Component
-    fort_npc_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface, transform_bridge_offset_interface):
+    # Bridge between a Scene Graph entity and the Fortnite AI pawn that simulates it.
+    fort_npc_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface):
         @editable
-        # Path to AI spawner data to spawn the interop actor
-        SpawnerData<native><protected>:string = external {}
+        # AI spawner data to spawn the interop actor
+        SpawnerData<native><epic_internal>:?ai_spawner_data = external {}
 
         @editable
-        HasCosmetic<native><protected>:logic = external {}
+        HasCosmetic<native><epic_internal>:logic = external {}
 
         @editable
-        # Path to the anim instance class to apply to the interop pawn alongside the avatar mesh. Leave empty to keep the animation blueprint the pawn was authored with.
-        CosmeticAnimClass<native><protected>:string = external {}
+        # Anim instance class to apply to the interop pawn alongside the avatar mesh. Leave unset to keep the animation blueprint the pawn was authored with.
+        CosmeticAnimClass<native><epic_internal>:?anim_instance_class = external {}
 
         @editable
-        NPCBehavior<native><public>:?npc_behavior = external {}
+        # Behavior to run while the character is possessed by an agent
+        var<private> NPCBehavior<native><public>:?npc_behavior = external {}
+
+        SetNPCBehavior<native><public>(NewNPCBehavior:npc_behavior)<transacts>:void
 
         HandlePawnLinked<override><native>(Info:pawn_linked_info):void
-
-        GetTransformOrigin<override><native>()<reads>:?transform_bridge_origin
 
         OnBeginSimulation<override>():void = external {}
 
@@ -173,13 +175,42 @@ AI<public> := module:
 
     @available {MinUploadedAtFNVersion := 4300}
     @experimental
-    # Controls whether a creature can be tamed and ridden
-    fort_riding_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface):
+    # Controls whether a wildlife can be ridden. Enable or disable this component to allow or block riding.
+    fort_rideable_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface, enableable):
         HandlePawnLinked<override><native>(Info:pawn_linked_info):void
 
-        var AllowTaming<public>:logic = external {}
+        # Allows this creature to be ridden if its skeleton supports it.
+        Enable<override><native>():void
 
-        var AllowRiding<public>:logic = external {}
+        # Prevents this creature from being ridden.
+        Disable<override><native>():void
+
+        # Succeeds if this creature can be ridden, fails otherwise.
+        IsEnabled<override><native>()<transacts><decides>:void
+
+        # Signaled when a character starts riding this creature. Sends the ridden entity and the rider entity.
+        RideEvent<native><epic_internal>:listenable(tuple(entity, entity)) = external {}
+
+        # Signaled when a character stops riding this creature. Sends the rider entity.
+        DismountEvent<native><epic_internal>:listenable(entity) = external {}
+
+    @available {MinUploadedAtFNVersion := 4300}
+    @experimental
+    # Controls whether a wildlife can be tamed. Enable or disable this component to allow or block taming.
+    fort_tameable_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface, enableable):
+        HandlePawnLinked<override><native>(Info:pawn_linked_info):void
+
+        # Allows this creature to be tamed.
+        Enable<override><native>():void
+
+        # Prevents this creature from being tamed.
+        Disable<override><native>():void
+
+        # Succeeds if this creature can be tamed, fails otherwise.
+        IsEnabled<override><native>()<transacts><decides>:void
+
+        # Signaled when a character tames this creature. Sends the tamed entity and the tamer entity.
+        TamedEvent<native><epic_internal>:listenable(tuple(entity, entity)) = external {}
 
     @available {MinUploadedAtFNVersion := 3900}
     # Fortnite Wildlife AI actions management
@@ -430,11 +461,16 @@ AI<public> := module:
         # Navigate toward the specified navigation target.
         NavigateTo<native><public>(Target:navigation_target, ?MovementType:movement_type = external {}, ?ReachRadius:float = external {}, ?AllowPartialPath:logic = external {})<suspends>:result(navigation_action_success_type, navigation_action_error_type)
 
+        var<private> DefaultMovementType<native><protected>:movement_type = external {}
+
         # Multiplier on the movement speed (value is clamped between 0.5 and 2).
         var MovementSpeedMultiplier<public>:float = external {}
 
         # Stop navigation.
         StopNavigation<native><public>():void
+
+        # Set the default movement type used by Navigation actions. Navigation in progress switches to the new movement type.
+        SetMovementType<native><epic_internal>(MovementType:movement_type):void
 
         # Stay idle for a specific duration.
         Idle<native><public>(?Duration:float = external {})<suspends>:void
@@ -460,12 +496,24 @@ AI<public> := module:
         # Simulate the Use button.
         Use<native><epic_internal>(Duration:float)<suspends>:void
 
+    @predicts_compatible
+    # An AI spawner data Blueprint, such as the one that spawns the pawn of a fort_npc_component.
+    ai_spawner_data<native><epic_internal> := class<epic_internal>(asset):
+
+
+    @predicts_compatible
+    # An anim instance Blueprint class, such as an animation blueprint to apply to a pawn.
+    anim_instance_class<native><epic_internal> := class<epic_internal>(asset):
+
+
     @available {MinUploadedAtFNVersion := 3900}
     # Fortnite NPC perception management
-    npc_awareness_component<native><public> := class<final_super><epic_internal>(component):
+    npc_awareness_component<native><public> := class<final_super><epic_internal>(component, pawn_controller_interop_interface):
         OnInitialized<native><override>():void
 
         OnUninitializing<native><override>():void
+
+        HandlePawnControllerChanged<override><native>(Info:pawn_linked_info):void
 
         # Information about all detected targets.
         var<private> DetectedTargets<native><public>:[]npc_target_info = external {}
@@ -507,6 +555,7 @@ AI<public> := module:
     # Returns the `npc_behavior` for `InAgent`.
     (InAgent:agent).GetNPCBehavior<native><public>()<transacts><decides>:npc_behavior
 
+    @deprecated {Message := "Use the `NPCBehavior` field of `fort_npc_component` instead."}
     npc_behavior_component<native><epic_internal> := class<final_super>(component):
         OnInitialized<native><override>():void
 
@@ -770,22 +819,31 @@ Animation<public> := module:
 
 # Module import path: /Fortnite.com/Assets
 (/Fortnite.com:)Assets<public> := module:
+    using {/Verse.org/Native}
+    using {/Verse.org/SpatialMath}
     using {/Verse.org/Simulation}
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Fortnite.com/Playspaces}
     using {/Verse.org/Assets}
+    @predicts_compatible
     emote<native><epic_internal> := class<computes><final><epic_internal>(asset):
 
 
+    @predicts_compatible
     character_cosmetic_definition<native><epic_internal> := class<computes><final><epic_internal>(asset):
 
 
+    @predicts_compatible
     sidekick_cosmetic_definition<native><epic_internal> := class<computes><final><epic_internal>(asset):
         GetDisplayName<native><epic_internal>()<decides><reads>:message
 
+    @predicts_compatible
     npc_character_definition<native><public> := class<computes><final><epic_internal>(asset):
         IsSame<native><epic_internal>(NPCCharacterDefinition:npc_character_definition)<decides><reads>:void
 
     (InPlayspace:fort_playspace).SpawnCharacter<native><epic_internal>(CharacterDefinition:npc_character_definition, Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<suspends>:?agent
+
+    @available {MinUploadedAtFNVersion := 4400}
+    (InPlayspace:fort_playspace).SpawnCharacter<native><epic_internal>(CharacterDefinition:npc_character_definition, Transform:(/Verse.org/SpatialMath:)transform)<suspends>:?agent
 
     (InPlayspace:fort_playspace).DespawnCharacter<native><epic_internal>(Agent:agent):void

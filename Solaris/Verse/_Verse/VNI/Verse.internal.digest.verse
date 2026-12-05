@@ -202,6 +202,7 @@ Verse<public> := module:
     SecondsSinceEpochClock<public>:clock = external {}
 
     @cpp_name("verse::diagnostic")
+    @predicts_compatible
     # An opaque diagnostic message that only shows up in diagnostic logs. The format of the diagnostic may change at any time without warning and may not be inspected by Verse code.
     diagnostic<native><public> := class<computes><epic_internal>(diagnosable):
         String<native><epic_internal>:string
@@ -281,6 +282,7 @@ Verse<public> := module:
     Err<native><public>(Message:string)<computes>:false
 
     @cpp_name("verse::event_base_intrnl")
+    @predicts_compatible
     event_base_intrnl<native><epic_internal> := class:
 
 
@@ -320,7 +322,7 @@ Verse<public> := module:
         # Call `Cancel` on the returned `cancelable` to unregister `Callback`.
         Subscribe<native><override>(Callback:type {_(:t):void})<transacts>:cancelable
 
-        Signal<native><override>(Val:t):void
+        Signal<native><override>(Val:t)<predicts>:void
 
     subscribable_event_intrnl<epic_internal>() := subscribable_event_intrnl(tuple())
 
@@ -370,12 +372,16 @@ Verse<public> := module:
 
 
     @cpp_name("verse::message")
+    @ignore_constructor_access_specifier
     # A localizable text message.
     message<native><public> := class<epic_internal>:
+        @validator_ignore_access_specifiers
         Key<native><epic_internal>:string = external {}
 
+        @validator_ignore_access_specifiers
         DefaultText<native><epic_internal>:string = external {}
 
+        @validator_ignore_access_specifiers
         Substitutions<native><epic_internal>:[string]localizable_value = external {}
 
     # Makes a `string` by localizing `Message` based on the current `locale`.
@@ -626,7 +632,7 @@ Verse<public> := module:
     ToString<native><public>(Character:char)<computes>:string
 
     # Makes a `string` by converting `Character` to UTF-8 from UTF-32.
-    ToString<native><epic_internal>(Character:char32)<computes>:string
+    ToString<native><epic_internal>(Character:char32)<computes><predicts>:string
 
     @cpp_name("verse::subscribable")
     # A parametric interface implemented by events with a `payload` that can be subscribed to.
@@ -700,7 +706,7 @@ Verse<public> := module:
         StopEvent<final><public>:listenable(playable_stop_reason) = external {}
 
     @available {MinUploadedAtFNVersion := 4300}
-    @cpp_name("verse::proxy_listenable(payload)")
+    @cpp_name("verse::proxy_listenable")
     # A listenable class that proxies to an inner implementation to prevent casting.
     proxy_listenable<native><public>(payload:type) := class<internal>(listenable(payload)):
         @available {MinUploadedAtFNVersion := 4210}

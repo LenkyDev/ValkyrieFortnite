@@ -113,6 +113,7 @@ Verse<public> := module:
     # Globally accessible clock object that returns the number of seconds  January 1, 1970 UTC, ignoring leap seconds.
     SecondsSinceEpochClock<public>:clock = external {}
 
+    @predicts_compatible
     # An opaque diagnostic message that only shows up in diagnostic logs. The format of the diagnostic may change at any time without warning and may not be inspected by Verse code.
     diagnostic<native><public> := class<computes><epic_internal>:
 
@@ -248,6 +249,7 @@ Verse<public> := module:
     locale<native><public> := struct<epic_internal>:
 
 
+    @ignore_constructor_access_specifier
     # A localizable text message.
     message<native><public> := class<epic_internal>:
 

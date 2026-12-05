@@ -1,8 +1,9 @@
 # Verse path: /UnrealEngine.com/Marketplace
-using {/Verse.org/Native}
 using {/Verse.org/Simulation}
 using {/Verse.org/Presentation}
 using {/Verse.org/Assets}
+using {/Verse.org/Native}
+@ignore_constructor_access_specifier
 price_dimension<native><public> := class<computes><abstract><epic_internal>:
 
 

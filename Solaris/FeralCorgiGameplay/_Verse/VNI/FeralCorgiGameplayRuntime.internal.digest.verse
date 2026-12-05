@@ -77,6 +77,7 @@ cheat_bridge<native><epic_internal> := class<concrete>(cheat_bridge_base):
 CommonBridge<epic_internal> := module:
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
+    @deprecated {Message := "Convert to /Verse.org/SpatialMath."}
     AgentRespawnCleanup<native><epic_internal>(Agent:agent, RespawnPosition:(/UnrealEngine.com/Temporary/SpatialMath:)vector3):void
 
     GetVersePlayerId<native><epic_internal>(Player:player)<transacts>:int
@@ -148,6 +149,7 @@ ReservationHoldingBridge<epic_internal> := module:
 
     FreeHeldReservation<native><epic_internal>(Playspace:fort_playspace, Player:player):logic
 
+@deprecated {Message := "Convert to /Verse.org/SpatialMath."}
 respawn_query_info<native><epic_internal> := struct:
     QueryLocation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
 
@@ -159,6 +161,7 @@ respawn_query_info<native><epic_internal> := struct:
 FeralCorgiRespawnLogic<epic_internal> := module:
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Simulation}
+    @deprecated {Message := "Convert to /Verse.org/SpatialMath."}
     RunRespawnEQS<native><epic_internal>(InAgent:agent, RespawnQueryLocation:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)<reads>:respawn_query_info
 
 ranked_track_progress<native><epic_internal> := struct<concrete>:

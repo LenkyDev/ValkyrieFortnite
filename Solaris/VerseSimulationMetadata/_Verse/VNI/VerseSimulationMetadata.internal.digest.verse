@@ -81,6 +81,9 @@ Simulation<public> := module:
         # If true the property will only be displayed if epic developer permission exist.
         EpicOnly<epic_internal>:logic = external {}
 
+        # If true the editor ignores the field's access specifier, including epic_internal, when deciding whether to show it. Verse code access is unchanged.
+        EditorIgnoreAccessSpecifiers<epic_internal>:logic = external {}
+
     @attribscope_class
     @attribscope_struct
     @attribscope_data

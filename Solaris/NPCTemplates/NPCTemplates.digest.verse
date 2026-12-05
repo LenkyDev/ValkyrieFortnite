@@ -38,6 +38,13 @@ chicken_cosmetic<public> := class<concrete>(entity):
 chicken_template<public> := class<concrete>(entity):
 
 
+@available {MinUploadedAtFNVersion := 4400}
+@export_metadata {Category := "NavigationRequirements"; Key := "Phoebe"; Value := ""}
+@experimental
+# The entity prefab for a creator customizable guard
+guard_template<public> := class<concrete>(entity):
+
+
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
 raptor_mesh_component<public> := class<final><epic_internal>(mesh_component):

@@ -36,6 +36,11 @@
 			"Name": "EntityRegistryTestSuite",
 			"Type": "Runtime",
 			"TargetConfigurationDenyList": [ "Shipping", "Test" ]
+		},
+		{
+			"Name": "PackedMeshTestSuite",
+			"Type": "Runtime",
+			"TargetConfigurationDenyList": [ "Shipping", "Test" ]
 		}
 	],
 	"Plugins": [

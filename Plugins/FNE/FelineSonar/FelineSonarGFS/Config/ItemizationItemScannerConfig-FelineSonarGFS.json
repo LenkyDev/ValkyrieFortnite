@@ -1,0 +1,34 @@
+{
+    "OutputPlugin": "FelineSonarEntityItems",
+    "DefaultProductModuleName": "FelineSonar",
+    "DefaultCategoryModuleName": "Items",
+    "DefaultModuleProperties": {
+        "bExperimentalStatus": false,
+        "bAllowInternalItems": false,
+        "AccessLevel": "Public"
+    },
+    "InternalProductModuleNames": [],
+    "ProductModules": {
+        "FelineSonar": {
+            "Tags": [
+                "FelineSonar"
+            ]
+        }
+    },
+    "CategoryModules": {
+        "Items": {
+            "Tags": [
+                "Item"
+            ]
+        },
+        "Weapons": {
+            "Tags": [
+                "Weapon"
+            ]
+        }
+    },
+    "ExcludeAssetsInFeatureSets": [
+        ""
+    ],
+    "VariantModules": {}
+}

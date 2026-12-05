@@ -1,12 +1,12 @@
 # Verse path: /Fortnite.com/Characters
+using {/UnrealEngine.com}
 using {/Verse.org/Presentation}
 using {/Verse.org/Native}
 using {/Verse.org/Simulation}
 using {/Verse.org/SceneGraph}
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating an amplified launch impulse when jumping from a ledge while sprinting
-fort_boosted_jump_component<native><epic_internal> := class<final_super><epic_internal>(component, enableable):
+fort_boosted_jump_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
     # Vertical jump velocity during a boosted jump, in cm/s.
     var<private> VerticalVelocity<native><public>:float = external {}
@@ -28,14 +28,49 @@ fort_boosted_jump_component<native><epic_internal> := class<final_super><epic_in
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating crouch settings to drive Fortnite crouched movement
-fort_crouch_component<native><public> := class<final_super><epic_internal>(component, enableable):
+fort_crouch_component<native><public> := class<final_super><epic_internal>(component, enableable, fort_strafeable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Movement speed while crouched, in cm/s.
-    var<private> CrouchSpeed<native><public>:float = external {}
+    # Ground speed while walking crouched, in cm/s.
+    var<private> CrouchWalkSpeed<native><public>:float = external {}
 
-    SetCrouchSpeed<native><public>(NewCrouchSpeed:float)<transacts>:void
+    SetCrouchWalkSpeed<native><public>(NewCrouchWalkSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Ground speed while jogging crouched, in cm/s. The character is always running when moving forward, so this applies when it isn't, such as backward.
+    var<private> CrouchJogSpeed<native><public>:float = external {}
+
+    SetCrouchJogSpeed<native><public>(NewCrouchJogSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Ground speed while running crouched, in cm/s. By default, the character is always considered to be running when moving forward, so this is the forward crouched speed.
+    var<private> CrouchRunSpeed<native><public>:float = external {}
+
+    SetCrouchRunSpeed<native><public>(NewCrouchRunSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {1.000000}}
+    # Ground speed multiplier, from 0.0 to 1.0, while moving sideways crouched.
+    var SidewaysSpeedModifier<override><native>:float = external {}
+
+    SetSidewaysSpeedModifier<native><override>(NewSidewaysSpeedModifier:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {1.000000}}
+    # Ground speed multiplier, from 0.0 to 1.0, while moving backwards crouched.
+    var BackwardSpeedModifier<override><native>:float = external {}
+
+    SetBackwardSpeedModifier<native><override>(NewBackwardSpeedModifier:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {180.000000}}
+    # Angle in degrees between the movement direction and the facing from which SidewaysSpeedModifier applies while crouched.
+    var SidewaysAngle<override><native>:float = external {}
+
+    SetSidewaysAngle<native><override>(NewSidewaysAngle:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {180.000000}}
+    # Angle in degrees between the movement direction and the facing from which BackwardSpeedModifier applies while crouched. Raised to SidewaysAngle if lower.
+    var BackwardAngle<override><native>:float = external {}
+
+    SetBackwardAngle<native><override>(NewBackwardAngle:float)<transacts>:void
 
     EnterCrouchEvent<native><public>:listenable(entity) = external {}
 
@@ -48,7 +83,6 @@ fort_crouch_component<native><public> := class<final_super><epic_internal>(compo
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating Down But Not Out settings for a Fortnite character
 fort_down_but_not_out_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
@@ -86,7 +120,6 @@ fort_down_but_not_out_component<native><public> := class<final_super><epic_inter
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating a deployable glider providing steerable, speed-limited descent
 fort_glide_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100.000000}}
@@ -136,9 +169,8 @@ fort_glide_component<native><public> := class<final_super><epic_internal>(compon
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating traversal over low obstacles at full forward speed
-fort_hurdle_component<native><epic_internal> := class<final_super><epic_internal>(component, enableable):
+fort_hurdle_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable {}
     # Whether the character automatically hurdles.
     var<private> AutoHurdle<native><public>:logic = external {}
@@ -160,7 +192,6 @@ fort_hurdle_component<native><epic_internal> := class<final_super><epic_internal
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating jumping settings to drive Fortnite movement settings
 fort_jump_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
@@ -190,9 +221,8 @@ fort_jump_component<native><public> := class<final_super><epic_internal>(compone
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating base movement capability: ground speeds and airborne directional control
-fort_locomotion_component<native><public> := class<final_super><epic_internal>(component):
+fort_locomotion_component<native><public> := class<final_super><epic_internal>(component, fort_strafeable, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
     # Minimum movement speed (cm/s) the character can move. Clamps at 0.0.
     var<private> WalkSpeed<native><public>:float = external {}
@@ -200,16 +230,16 @@ fort_locomotion_component<native><public> := class<final_super><epic_internal>(c
     SetWalkSpeed<native><public>(NewWalkSpeed:float)<transacts>:void
 
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Ground speed while moving without sprinting, in cm/s. The character is always sprinting when moving forward, so this applies when it isn't, such as backwards.
+    # Ground speed while jogging, in cm/s. The character is always running when moving forward, so this applies when it isn't, such as backward.
+    var<private> JogSpeed<native><public>:float = external {}
+
+    SetJogSpeed<native><public>(NewJogSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Ground speed while running, in cm/s. By default, the character is always considered to be running when moving forward, so this is the forward speed.
     var<private> RunSpeed<native><public>:float = external {}
 
     SetRunSpeed<native><public>(NewRunSpeed:float)<transacts>:void
-
-    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Ground speed while sprinting, in cm/s. By default, the character is always considered to be sprinting when moving forward, so this is the forward speed.
-    var<private> SprintSpeed<native><public>:float = external {}
-
-    SetSprintSpeed<native><public>(NewSprintSpeed:float)<transacts>:void
 
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100000.000000}}
     # Sets the maximum acceleration, which is the rate of change of velocity.
@@ -223,14 +253,43 @@ fort_locomotion_component<native><public> := class<final_super><epic_internal>(c
 
     SetAirControl<native><public>(NewAirControl:float)<transacts>:void
 
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {1.000000}}
+    # Ground speed multiplier, from 0.0 to 1.0, while moving sideways.
+    var SidewaysSpeedModifier<override><native>:float = external {}
+
+    SetSidewaysSpeedModifier<native><override>(NewSidewaysSpeedModifier:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {1.000000}}
+    # Ground speed multiplier, from 0.0 to 1.0, while moving backwards.
+    var BackwardSpeedModifier<override><native>:float = external {}
+
+    SetBackwardSpeedModifier<native><override>(NewBackwardSpeedModifier:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {180.000000}}
+    # Angle in degrees between the movement direction and the facing from which SidewaysSpeedModifier applies.
+    var SidewaysAngle<override><native>:float = external {}
+
+    SetSidewaysAngle<native><override>(NewSidewaysAngle:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {180.000000}}
+    # Angle in degrees between the movement direction and the facing from which BackwardSpeedModifier applies. Raised to SidewaysAngle if lower.
+    var BackwardAngle<override><native>:float = external {}
+
+    SetBackwardAngle<native><override>(NewBackwardAngle:float)<transacts>:void
+
     EnterInAirEvent<native><public>:listenable(entity) = external {}
 
     ExitInAirEvent<native><public>:listenable(entity) = external {}
 
+    Enable<native><override>():void
+
+    Disable<native><override>():void
+
+    IsEnabled<native><override>()<transacts><decides>:void
+
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating traversal onto ledges above hurdle height
-fort_mantle_component<native><epic_internal> := class<final_super><epic_internal>(component, enableable):
+fort_mantle_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
     # Minimum ledge height the character can mantle onto, in cm.
     var<private> MinLedgeHeight<native><public>:float = external {}
@@ -252,7 +311,6 @@ fort_mantle_component<native><epic_internal> := class<final_super><epic_internal
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating free-fall descent with lateral steering and a capped fall speed
 fort_skydive_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100000.000000}}
@@ -262,22 +320,40 @@ fort_skydive_component<native><public> := class<final_super><epic_internal>(comp
     SetMaxAcceleration<native><public>(NewMaxAcceleration:float)<transacts>:void
 
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100.000000}}
-    # Horizontal friction applied while skydiving, damping lateral drift.
-    var<private> LateralFriction<native><public>:float = external {}
+    # Horizontal friction applied while diving, damping lateral drift.
+    var<private> DivingLateralFriction<native><public>:float = external {}
 
-    SetLateralFriction<native><public>(NewLateralFriction:float)<transacts>:void
-
-    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Maximum horizontal speed while skydiving, in cm/s.
-    var<private> MaxLateralSpeed<native><public>:float = external {}
-
-    SetMaxLateralSpeed<native><public>(NewMaxLateralSpeed:float)<transacts>:void
+    SetDivingLateralFriction<native><public>(NewDivingLateralFriction:float)<transacts>:void
 
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Maximum downward speed while skydiving, in cm/s.
-    var<private> TerminalVelocity<native><public>:float = external {}
+    # Maximum horizontal speed while diving, in cm/s.
+    var<private> DivingMaxLateralSpeed<native><public>:float = external {}
 
-    SetTerminalVelocity<native><public>(NewTerminalVelocity:float)<transacts>:void
+    SetDivingMaxLateralSpeed<native><public>(NewDivingMaxLateralSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Maximum downward speed while diving straight down, in cm/s. Blended with FreeFallTerminalVelocity by dive angle.
+    var<private> DivingTerminalVelocity<native><public>:float = external {}
+
+    SetDivingTerminalVelocity<native><public>(NewDivingTerminalVelocity:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100.000000}}
+    # Horizontal friction applied while free falling without diving, damping lateral drift.
+    var<private> FreeFallLateralFriction<native><public>:float = external {}
+
+    SetFreeFallLateralFriction<native><public>(NewFreeFallLateralFriction:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Maximum horizontal speed while free falling without diving, in cm/s.
+    var<private> FreeFallMaxLateralSpeed<native><public>:float = external {}
+
+    SetFreeFallMaxLateralSpeed<native><public>(NewFreeFallMaxLateralSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Maximum downward speed while free falling without diving, in cm/s.
+    var<private> FreeFallTerminalVelocity<native><public>:float = external {}
+
+    SetFreeFallTerminalVelocity<native><public>(NewFreeFallTerminalVelocity:float)<transacts>:void
 
     EnterSkydiveEvent<native><public>:listenable(entity) = external {}
 
@@ -290,11 +366,10 @@ fort_skydive_component<native><public> := class<final_super><epic_internal>(comp
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Component encapsulating a momentum-preserving slide with optional slide-kick functionality
-fort_slide_component<native><epic_internal> := class<final_super><epic_internal>(component, enableable):
+fort_slide_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Maximum speed the character can reach while sliding, in cm/s.
+    # Maximum speed the character can reach while sliding, in cm/s. At or below the minimum slide speed (400 by default), the character cannot slide.
     var<private> MaxSlideSpeed<native><public>:float = external {}
 
     SetMaxSlideSpeed<native><public>(NewMaxSlideSpeed:float)<transacts>:void
@@ -316,7 +391,83 @@ fort_slide_component<native><epic_internal> := class<final_super><epic_internal>
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
+# Component encapsulating sprint settings to drive Fortnite sprinting movement
+fort_sprint_component<native><public> := class<final_super><epic_internal>(component, enableable):
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Ground speed while sprinting, in cm/s.
+    var<private> SprintSpeed<native><public>:float = external {}
+
+    SetSprintSpeed<native><public>(NewSprintSpeed:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100000.000000}}
+    # Sets the maximum acceleration, which is the rate of change of velocity.
+    var<private> SprintAcceleration<native><public>:float = external {}
+
+    SetSprintAcceleration<native><public>(NewAcceleration:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Energy consumption per second, when actively Sprinting.
+    var<private> SprintEnergyCost<native><public>:float = external {}
+
+    SetSprintEnergyCost<native><public>(NewSprintEnergyCost:float)<transacts>:void
+
+    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
+    # Energy consumed each time the character jumps while sprinting.
+    var<private> SprintJumpEnergyCost<native><public>:float = external {}
+
+    SetSprintJumpEnergyCost<native><public>(NewSprintJumpEnergyCost:float)<transacts>:void
+
+    @editable {}
+    # Determines if a character can shoulder bash through closed doors while sprinting.
+    var<private> ShoulderBash<native><public>:logic = external {}
+
+    SetShoulderBash<native><public>(NewShoulderBash:logic)<transacts>:void
+
+    EnterSprintEvent<native><public>:listenable(entity) = external {}
+
+    ExitSprintEvent<native><public>:listenable(entity) = external {}
+
+    Enable<native><override>():void
+
+    Disable<native><override>():void
+
+    IsEnabled<native><override>()<transacts><decides>:void
+
+@available {MinUploadedAtFNVersion := 4400}
+# Without this component, characters rotate toward their movement direction. When enabled, a possessed character faces its owner's camera direction, or a valid TargetLock when one is set.
+fort_strafe_component<native><public> := class<final_super><epic_internal>(component, enableable):
+    @editable
+    # When set to an entity with a transform_component, faces that entity while strafing. Otherwise, uses the owner's camera direction if possessed.
+    var<private> TargetLock<native><public>:?entity = external {}
+
+    SetTargetLock<native><public>(NewTargetLock:?entity)<transacts>:void
+
+    Enable<native><override>():void
+
+    Disable<native><override>():void
+
+    IsEnabled<native><override>()<transacts><decides>:void
+
+@available {MinUploadedAtFNVersion := 4300}
+# Implemented by movement components whose ground speed depends on the angle between the movement direction and the character's facing. Applies while jogging or running; walking keeps full speed.
+fort_strafeable<native><public> := interface<epic_internal>:
+    var<private> SidewaysSpeedModifier<public>:float
+
+    SetSidewaysSpeedModifier<public>(NewSidewaysSpeedModifier:float)<transacts>:void
+
+    var<private> BackwardSpeedModifier<public>:float
+
+    SetBackwardSpeedModifier<public>(NewBackwardSpeedModifier:float)<transacts>:void
+
+    var<private> SidewaysAngle<epic_internal>:float
+
+    SetSidewaysAngle<epic_internal>(NewSidewaysAngle:float)<transacts>:void
+
+    var<private> BackwardAngle<epic_internal>:float
+
+    SetBackwardAngle<epic_internal>(NewBackwardAngle:float)<transacts>:void
+
+@available {MinUploadedAtFNVersion := 4300}
 # Component encapsulating surface water traversal with a dedicated movement speed
 fort_swim_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
@@ -336,48 +487,16 @@ fort_swim_component<native><public> := class<final_super><epic_internal>(compone
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
-# Component encapsulating tactical sprint settings to drive Fortnite sprinting movement
-fort_tactical_sprint_component<native><epic_internal> := class<final_super><epic_internal>(component, enableable):
-    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {100000.000000}}
-    # Sets the maximum acceleration, which is the rate of change of velocity.
-    var<private> TacticalSprintAcceleration<native><public>:float = external {}
-
-    SetTacticalSprintAcceleration<native><public>(NewAcceleration:float)<transacts>:void
-
-    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Energy consumption per second, when actively Sprinting.
-    var<private> TacticalSprintEnergyCost<native><public>:float = external {}
-
-    SetTacticalSprintEnergyCost<native><public>(NewSprintEnergyCost:float)<transacts>:void
-
-    @editable_number(float) {MinValue := option {0.000000}; MaxValue := option {10000.000000}}
-    # Energy consumed each time the character jumps while sprinting.
-    var<private> TacticalSprintJumpEnergyCost<native><public>:float = external {}
-
-    SetTacticalSprintJumpEnergyCost<native><public>(NewSprintJumpEnergyCost:float)<transacts>:void
-
-    @editable {}
-    # Determines if a character can shoulder bash through closed doors while sprinting.
-    var<private> ShoulderBash<native><public>:logic = external {}
-
-    SetShoulderBash<native><public>(NewShoulderBash:logic)<transacts>:void
-
-    EnterSprintEvent<native><public>:listenable(entity) = external {}
-
-    ExitSprintEvent<native><public>:listenable(entity) = external {}
-
-    Enable<native><override>():void
-
-    Disable<native><override>():void
-
-    IsEnabled<native><override>()<transacts><decides>:void
+@preload
+@hide_in_editor
+# Internal base for the player character prefab
+fort_player_character_base<native><epic_internal> := class<concrete><epic_internal>(entity, transform_bridge_offset_interface):
+    GetTransformOrigin<override>()<reads>:?transform_bridge_origin = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 @preload
 # The entity prefab to customize a player character
-fort_player_character<native><epic_internal> := class<concrete>(entity):
+fort_player_character<native><public> := class<concrete>(fort_player_character_base):
     @field("Components")
     # Provides the icon representing this character in developer-facing UI.
     IconComponent<native><public>:icon_component = external {}
@@ -404,7 +523,12 @@ fort_player_character<native><epic_internal> := class<concrete>(entity):
 
     @field("Components")
     # Grants Sprint: a raised movement speed sustained by energy.
-    TacticalSprintComponent<native><public>:fort_tactical_sprint_component = external {}
+    SprintComponent<native><public>:fort_sprint_component = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @field("Components")
+    # Faces the owner's camera direction, or a target when locked. Remove to face the movement direction.
+    StrafeComponent<native><public>:fort_strafe_component = external {}
 
     @field("Components")
     # Grants a crouched stance with a reduced movement speed and collision profile.
@@ -433,3 +557,13 @@ fort_player_character<native><epic_internal> := class<concrete>(entity):
     @field("Components")
     # Grants controlled free-fall.
     SkydiveComponent<native><public>:fort_skydive_component = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @field("Components")
+    # Grants a downed state in place of elimination, providing reduced-speed crawling and a revive window for teammates.
+    DownButNotOutComponent<native><public>:fort_down_but_not_out_component = external {}
+
+    @available {MinUploadedAtFNVersion := 4400}
+    @field("Components")
+    # Holds the cosmetics applied to the character, one per cosmetic category. Without a cosmetic, the character keeps the player's own look.
+    CosmeticLoadoutComponent<native><public>:(/UnrealEngine.com:)Characters.Cosmetics.cosmetic_loadout_component = external {}

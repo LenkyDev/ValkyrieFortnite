@@ -33,6 +33,15 @@ Competitive<epic_internal> := module:
 
         NumDesiredResults<native><public>:int = external {}
 
+    tournament_leaderboard_params<native><epic_internal> := struct:
+        GameIdOverride<native><public>:?string = external {}
+
+        TournamentIdOverride<native><public>:?string = external {}
+
+        EventWindowIdOverride<native><public>:?string = external {}
+
+        NumDesiredResults<native><public>:int = external {}
+
     ranked_leaderboard_entry<native><epic_internal> := struct:
         Position<native><public>:int = external {}
 
@@ -42,6 +51,16 @@ Competitive<epic_internal> := module:
 
     ranked_leaderboard<native><epic_internal> := struct:
         Entries<native><public>:[]ranked_leaderboard_entry = external {}
+
+    tournament_leaderboard_entry<native><epic_internal> := struct:
+        Position<native><public>:int = external {}
+
+        Points<native><public>:int = external {}
+
+        PlayerNames<native><public>:[]string = external {}
+
+    tournament_leaderboard<native><epic_internal> := struct:
+        Entries<native><public>:[]tournament_leaderboard_entry = external {}
 
     tournament_stat_update<native><epic_internal> := struct:
         Stat<native><public>:string = external {}
@@ -57,6 +76,9 @@ Competitive<epic_internal> := module:
 
         # Returns the top players for a given mode
         GetRankedLeaderboard<native><epic_internal>(LeaderboardParams:ranked_leaderboard_params)<suspends>:ranked_leaderboard
+
+        # Returns the top players for a given tournament event window
+        GetTournamentLeaderboard<native><epic_internal>(LeaderboardParams:tournament_leaderboard_params)<suspends>:tournament_leaderboard
 
     (Entity:entity).GetCompetitiveManager<native><epic_internal>()<transacts><decides>:competitive_manager
 
@@ -170,6 +192,15 @@ Matchmaking<epic_internal> := module:
 
     # Method to call to apply an early match ban penalty to a player.
     ApplyLeaveEarlyBanhammerPenaltyToPlayer<native><epic_internal>(Player:player, Details:string):logic
+
+# Module import path: /Fortnite.com/Framework/NativePersistence
+NativePersistence<public> := module:
+    native_base_persistence_interface<native><epic_internal> := interface<epic_internal>:
+
+
+    RegisterInterface<native><epic_internal>(Interface:native_base_persistence_interface):void
+
+    UnregisterInterface<native><epic_internal>(Interface:native_base_persistence_interface):void
 
 # Module import path: /Fortnite.com/Framework/Persistence
 Persistence<public> := module:

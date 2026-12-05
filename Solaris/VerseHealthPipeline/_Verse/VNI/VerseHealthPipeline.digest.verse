@@ -4,41 +4,35 @@ using {/Verse.org/SceneGraph}
 using {/Verse.org/Native}
 using {/Verse.org/Simulation/Tags}
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Base tag type categorizing health adjustments.
 health_adjustment_tag<native><public> := class<epic_internal>(tag):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Categorizes an adjustment or result entry as damage.
 damage_tag<native><public> := class(health_adjustment_tag):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Categorizes an adjustment or result entry as healing.
 healing_tag<native><public> := class(health_adjustment_tag):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Pool identity: define one subclass per pool type and set an instance as the pool's Tag. 
 #  Conditional matching and result entries reference pools by it.
 health_pool_tag<native><public> := class(tag):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # A context object passed through the adjustment pipeline in the scene_event 
-#  to provide the instigator and contributing entities.
+#  to provide the instigator and participating entities.
 health_adjustment_context<native><public> := class<concrete>:
     var Instigator<native><public>:?entity = external {}
 
-    var Contributors<native><public>:[]entity = external {}
+    var Participants<native><public>:[]entity = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # The health delta to apply plus categories describing the adjustment.
 health_adjustment_entry<native><public> := class<final><concrete><reads>:
     HealthDelta<native><public>:float = external {}
@@ -46,7 +40,6 @@ health_adjustment_entry<native><public> := class<final><concrete><reads>:
     Categories<native><public>:[]tag = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # A slice of an adjustment as applied to one pool. 
 #  Categories carries the entry's direction - damage_tag when the pool was damaged, 
 #  healing_tag when it was healed - alongside the adjustment's tags.
@@ -58,7 +51,6 @@ health_adjustment_result_entry<native><public> := class<final><concrete>:
     var Categories<native><public>:[]tag = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # The outcome of a processed health adjustment event.
 health_adjustment_result<native><public> := class<final><concrete>:
     var Results<native><public>:[]health_adjustment_result_entry = external {}
@@ -66,10 +58,9 @@ health_adjustment_result<native><public> := class<final><concrete>:
     var Excess<native><public>:[]health_adjustment_entry = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Adjustments are scene events: senders build them and deliver with entity.SendUp; 
 #  receivers (health_component) process them in OnReceive. 
-#  Modifiers is the event LAYER stack, supplied by the sender (gather from contributors 
+#  Modifiers is the event LAYER stack, supplied by the sender (gather from participants 
 #  however your game sees fit) before the event is sent.
 health_adjustment_event<native><public> := class<abstract><epic_internal>(scene_event):
     Context<native><public>:health_adjustment_context = external {}
@@ -81,19 +72,16 @@ health_adjustment_event<native><public> := class<abstract><epic_internal>(scene_
     var Result<native><public>:?health_adjustment_result = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # A health adjustment delivered as damage; cast to distinguish in OnReceive.
 damage_event<native><public> := class(health_adjustment_event):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # A health adjustment delivered as healing; cast to distinguish in OnReceive.
 healing_event<native><public> := class(health_adjustment_event):
 
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # A pool of health that can be damaged and/or healed. 
 #  Pool identifier is the Tag: define one health_pool_tag subclass per pool type 
 #  (e.g. shields_pool_tag := class(health_pool_tag)) - conditional matching and result entries 
@@ -122,7 +110,6 @@ health_pool_entry<native><public> := class<concrete><unique>:
     CanProcessAdjustment<public>(Adjustment:health_adjustment_entry)<decides><reads>:void = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # The default health component: processes damage and healing scene events
 # against an ordered array of health pools.
 # 
@@ -138,7 +125,7 @@ health_pool_entry<native><public> := class<concrete><unique>:
 #     DealtResult := Event.Result
 # 
 #   The event's Modifiers stack is supplied by the sender - gather modifiers
-#   from contributors however your game sees fit before sending.
+#   from participants however your game sees fit before sending.
 # 
 #   OnReceive consumes the first damage_event/healing_event that reaches this
 #   component: pools are adjusted, the event's Result is set, OnDamaged or
@@ -196,11 +183,6 @@ health_pool_entry<native><public> := class<concrete><unique>:
 #   shields absorb 50; the remaining 370 unwinds to ~61.7 and continues to
 #   the next pool at THAT pool's multipliers.
 health_component<native><public> := class<final_super>(component):
-    @editable {}
-    # The health pools associated w/ this health component; adjustments are
-    #  applied to each pool in this order.
-    var<protected> HealthPools<native><public>:[]health_pool_entry = external {}
-
     # The health pools, in adjustment-application order.
     GetHealthPools<public>()<reads>:[]health_pool_entry = external {}
 
@@ -250,7 +232,6 @@ health_component<native><public> := class<final_super>(component):
     OnReceive<override>(SceneEvent:scene_event):logic = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # Modifiers evaluate individual adjustment entries: real entry in, modified entry out 
 #  (health_adjustment_entry is <reads>-constructible, so a <reads> body can build the modified entry). 
 #  Evaluation state (Context/Target/Pool) is delivered through vars at the time of adjustment evaluation.
@@ -268,7 +249,6 @@ health_adjustment_modifier<public> := class(modifier(health_adjustment_entry)):
     Evaluate<override>(InValue:health_adjustment_entry)<reads>:health_adjustment_entry = external {}
 
 @available {MinUploadedAtFNVersion := 4300}
-@experimental
 # An ordered stack of health adjustment modifiers. 
 #  Itself a modifier, so stacks nest; the Pre/PostEvaluate broadcasts forward evaluation state down the chain.
 health_adjustment_modifier_stack<public> := class(modifier_stack(health_adjustment_entry)):

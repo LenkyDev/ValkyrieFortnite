@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FM/FriedRice",
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"VerseVersion": 0,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -47,6 +47,12 @@
 		},
 		{
 			"Name": "FMDanceSpotlight",
+			"Enabled": true,
+			"Activate": true,
+			"Optional": true
+		},
+		{
+			"Name": "FortCrowdMannequins",
 			"Enabled": true,
 			"Activate": true,
 			"Optional": true

@@ -5,7 +5,7 @@ Blastberry<public> := module:
     Respawn<public> := module:
         using {/Fortnite.com/Playspaces}
         using {/Verse.org/Native}
-        using {/UnrealEngine.com/Temporary/SpatialMath}
+        using {/Verse.org/SpatialMath}
         using {/Verse.org/Simulation}
         using {/Fortnite.com/FortSafeZone}
         team_translation_group<epic_internal> := class:
@@ -17,18 +17,18 @@ Blastberry<public> := module:
 
             InRangeOfGroup<public>(InAgent:agent, RangeSq:float)<transacts>:logic = external {}
 
-            GetAverageTranslation<public>()<transacts><decides>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+            GetAverageTranslation<public>()<transacts><decides>:(/Verse.org/SpatialMath:)vector3 = external {}
 
-            InSafeZone<public>(SafeZoneCenter:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, SafeZoneRadius:float)<transacts>:logic = external {}
+            InSafeZone<public>(SafeZoneCenter:(/Verse.org/SpatialMath:)vector3, SafeZoneRadius:float)<transacts>:logic = external {}
 
             GetGroupWeight<public>()<transacts>:int = external {}
 
             ResetCachedData<public>()<transacts>:void = external {}
 
         respawn_information<native><public> := struct<epic_internal>:
-            SpawnLocation<public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+            SpawnLocation<public>:(/Verse.org/SpatialMath:)vector3
 
-            DeathLocation<public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3
+            DeathLocation<public>:(/Verse.org/SpatialMath:)vector3
 
         @import_as("/Script/BlastBerryRuntime.UBlastBerryVerseRespawnLogic")
         blastberry_respawn_logic_base<native><epic_internal> := class<abstract>:
@@ -39,12 +39,12 @@ Blastberry<public> := module:
 
             PlayerRespawned<native_callable><epic_internal>(RespawnedAgent:agent):void = external {}
 
-            EQSQueryCompleted<native_callable><epic_internal>(ResultAgent:agent, ResultLoc:(/UnrealEngine.com/Temporary/SpatialMath:)vector3):(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+            EQSQueryCompleted<native_callable><epic_internal>(ResultAgent:agent, ResultLoc:(/Verse.org/SpatialMath:)vector3):(/Verse.org/SpatialMath:)vector3 = external {}
 
-            RunSoloEQSQuery<native><epic_internal>(RespawningAgent:agent, SpawnLocation:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, SafeZoneRadius:float, SafeZoneCenter:(/UnrealEngine.com/Temporary/SpatialMath:)vector3):void
+            RunSoloEQSQuery<native><epic_internal>(RespawningAgent:agent, SpawnLocation:(/Verse.org/SpatialMath:)vector3, SafeZoneRadius:float, SafeZoneCenter:(/Verse.org/SpatialMath:)vector3):void
 
-            CalculateRespawnLocation<native_callable><epic_internal>(RespawningAgent:agent, WholeTeamDead:logic, DebugRandRange:float, DebugRandAngle:float):(/UnrealEngine.com/Temporary/SpatialMath:)transform = external {}
+            CalculateRespawnLocation<native_callable><epic_internal>(RespawningAgent:agent, WholeTeamDead:logic, DebugRandRange:float, DebugRandAngle:float):(/Verse.org/SpatialMath:)transform = external {}
 
         (InAgent:agent).GetTimeRemainingForRespawn<native><epic_internal>()<transacts><decides>:float
 
-        (InAgent:agent).GetDeathLocation<native><epic_internal>()<transacts><decides>:(/UnrealEngine.com/Temporary/SpatialMath:)transform
+        (InAgent:agent).GetDeathLocation<native><epic_internal>()<transacts><decides>:(/Verse.org/SpatialMath:)transform

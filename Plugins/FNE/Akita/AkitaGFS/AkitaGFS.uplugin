@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/Akita",
-	"FortReleaseVersion": "43.10",
+	"FortReleaseVersion": "44.00",
 	"ProductChunkId": 13,
 	"VerseVersion": 0,
 	"IsGameFeatureSet": true,
@@ -50,6 +50,36 @@
 			"Optional": true
 		},
 		{
+			"Name": "Arctic_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Cars_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Cattus_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Coliseum_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "CoralCastle_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "CoralCove_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "CR_Legacy",
 			"Enabled": true,
 			"Optional": true
@@ -66,6 +96,16 @@
 		},
 		{
 			"Name": "DeepFox",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "EGO_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Factories_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -477,7 +517,42 @@
 			"Optional": true
 		},
 		{
+			"Name": "Fortilla_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Game_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Halloween_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "HolidayCheer_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "HulkShip",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "IceCastle_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Igloo_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Invasion_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -500,7 +575,42 @@
 			"Optional": true
 		},
 		{
+			"Name": "JungleTemple_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Kevin_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Lab_Assets",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Nature_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Obstacle_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OilRig_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ParadisePalms_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Particles_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -510,7 +620,22 @@
 			"Optional": true
 		},
 		{
+			"Name": "PrincessCastle_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "PropHunt_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "SparrowQuest",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Spooky_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -594,6 +719,11 @@
 			"Name": "SW_NPCDialog",
 			"Enabled": true,
 			"Activate": true,
+			"Optional": true
+		},
+		{
+			"Name": "Vikings_Bound",
+			"Enabled": true,
 			"Optional": true
 		}
 	],

@@ -31,11 +31,6 @@
 			]
 		},
 		{
-			"Name": "ValkyrieMCPBeacon",
-			"Type": "Runtime",
-			"LoadingPhase": "Default"
-		},
-		{
 			"Name": "ValkyrieAccount",
 			"Type": "Editor",
 			"LoadingPhase": "Default"
@@ -120,6 +115,11 @@
 		}
 	],
 	"Plugins": [
+		{
+			"Name": "CanvasValkyrie",
+			"Enabled": true,
+			"TargetAllowList": [ "Editor" ]
+		},
 		{
 			"Name": "ModelContextProtocol",
 			"Enabled": false,
@@ -242,6 +242,11 @@
 			"Enabled": false
 		},
 		{
+			"Name": "VerseUI",
+			"Optional": true,
+			"Enabled": false
+		},
+		{
 			"Name": "GameFeatures",
 			"Enabled": true
 		},
@@ -271,6 +276,10 @@
 		},
 		{
 			"Name": "MCPBeacon",
+			"Enabled": true
+		},
+		{
+			"Name": "ValkyrieFortniteMCPBeacon",
 			"Enabled": true
 		},
 		{
@@ -396,10 +405,36 @@
 			"Name": "PluginDependenciesFromSettingsEditor",
 			"Enabled": true,
 			"TargetAllowList": [ "Editor" ]
-		},		
+		},
 		{
 			"Name": "PolarisSurveys",
 			"Enabled": true
+		},
+		{
+			"Name": "Emporium",
+			"Enabled": true,
+			"TargetAllowList": [ "Editor" ]
+		},
+		{
+			"Name": "MetaHumanAnimatorToolset",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "MetaHumanDepthGeneratorToolset",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "CaptureManagerToolset",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
 		}
 	]
 }

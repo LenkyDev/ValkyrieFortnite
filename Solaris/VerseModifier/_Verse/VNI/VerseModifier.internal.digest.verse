@@ -5,7 +5,6 @@ Verse<public> := module:
     using {/Verse.org/Temporary/EpicGamesRestricted/Network}
     using {/Verse.org/Native}
     @available {MinUploadedAtFNVersion := 4100}
-    @experimental
     # Implemented by classes to provide a method for modification evaluation.
     modifier<native><public>(t:type) := interface<computes>:
         (/Verse.org/Verse/modifier:)Verse_modifier_Variance<private>(:t):tuple(t) = external {}
@@ -13,7 +12,6 @@ Verse<public> := module:
         Evaluate<native_callable><public>(InValue:t)<reads>:t
 
     @available {MinUploadedAtFNVersion := 4100}
-    @experimental
     # Modifier stacks provide an ordered application of modifiers.
     modifier_stack<native><public>(t:type) := class(modifier(t)):
         @available {MinUploadedAtFNVersion := 4210}
@@ -35,7 +33,6 @@ Verse<public> := module:
         var Entries<native><epic_internal>:[]modifier_stack_entry = external {}
 
     @available {MinUploadedAtFNVersion := 4100}
-    @experimental
     modifier_stack_entry<native><epic_internal> := class<epic_internal>(cancelable):
         Cancel<override>()<transacts>:void = external {}
 

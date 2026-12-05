@@ -29,6 +29,8 @@ Predicts<public> := module:
 
     PredictsDebugFindObject<native><epic_internal>(ObjectID:int)<transacts><decides>:any
 
+    PredictsDebugIsObjectFieldDirty<native><epic_internal>(Obj:any, FieldName:string)<transacts><decides>:void
+
     PredictsDebugNameObject<native><epic_internal>(Obj:any, Name:string)<transacts><decides>:void
 
     PredictsDebugFindObjectNamed<native><epic_internal>(Name:string)<transacts><decides>:any
@@ -39,13 +41,27 @@ Predicts<public> := module:
 
     PredictsDebugReplicateToClients<native><epic_internal>()<transacts>:void
 
+    PredictsDebugCallPendingTickFunctions<native><epic_internal>()<transacts>:void
+
     PredictsDebugUseReachabilityBasedReplication<native><epic_internal>()<transacts>:void
 
-    PredictsDebugSetClientCallLimits<native><epic_internal>(TimeoutSeconds:float, MaxLoopIterations:int)<transacts>:void
+    PredictsDebugSetClientExecutionLimits<native><epic_internal>(FrameBudgetSeconds:float, MaxLoopIterations:int)<transacts>:void
+
+    PredictsDebugSetClientExecutionTimeOverride<native><epic_internal>(Seconds:float)<transacts>:void
 
     PredictsDebugSetCircuitBreakerParams<native><epic_internal>(Capacity:float, LeakRate:float)<transacts>:void
 
+    PredictsDebugResetClientCircuitBreaker<native><epic_internal>()<transacts>:void
+
+    PredictsDebugSetCircuitBreakerWarnOnly<native><epic_internal>(WarnOnly:logic)<transacts>:void
+
+    PredictsDebugGetClientExecutionTimeLimit<native><epic_internal>()<transacts><predicts>:float
+
+    PredictsDebugGetClientExecutionTimeRemaining<native><epic_internal>()<transacts><predicts>:float
+
     PredictsDebugSetPredictsEnabledCVar<native><epic_internal>(Enabled:logic)<transacts>:void
+
+    PredictsDebugSetNativeClassCompatibilityEnforcementCVar<native><epic_internal>(Mode:int)<transacts>:void
 
     PredictsDebugRegisterFunc<native><epic_internal>(__dupe___unnamed_parameter_0:int, __dupe___unnamed_parameter_1:type {_()<predicts>:void})<transacts>:int
 

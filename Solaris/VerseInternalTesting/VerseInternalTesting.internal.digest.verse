@@ -92,9 +92,9 @@ NexusFramework<public> := module:
 
         AfterEach<public>()<suspends>:void = external {}
 
-        StartPhase<public>((local:)PhaseName:string, ?Category:?nexus_failure_category = external {}):void = external {}
+        StartPhase<public>(PhaseName:string, ?Category:?nexus_failure_category = external {}):void = external {}
 
-        EndPhase<public>((local:)PhaseName:string):void = external {}
+        EndPhase<public>(PhaseName:string):void = external {}
 
         RunHeartbeat<public>(IntervalSeconds:float)<suspends>:void = external {}
 
@@ -140,9 +140,9 @@ NexusFramework<public> := module:
 
         ResetGuard<public>():void = external {}
 
-        StartPhase<public>((local:)PhaseName:string, ?Category:?nexus_failure_category = external {}):void = external {}
+        StartPhase<public>(PhaseName:string, ?Category:?nexus_failure_category = external {}):void = external {}
 
-        EndPhase<public>((local:)PhaseName:string):void = external {}
+        EndPhase<public>(PhaseName:string):void = external {}
 
         RunHeartbeat<public>(IntervalSeconds:float)<suspends>:void = external {}
 
@@ -189,9 +189,9 @@ NexusFramework<public> := module:
 
         GetPassCount<public>(Category:nexus_failure_category):int = external {}
 
-        StartPhase<public>((local:)PhaseName:string):void = external {}
+        StartPhase<public>(PhaseName:string):void = external {}
 
-        EndPhase<public>((local:)PhaseName:string):void = external {}
+        EndPhase<public>(PhaseName:string):void = external {}
 
         Heartbeat<public>(ComponentName:string):void = external {}
 
@@ -572,27 +572,27 @@ VerseFramework<public> := module:
         Blocked
         Warned
 
-    (/Fortnite.com/VerseInternalTesting/VerseFramework:)node<epic_internal> := class:
+    node<epic_internal> := class:
 
 
-    test_suite_node<epic_internal> := class((/Fortnite.com/VerseInternalTesting/VerseFramework:)node):
+    test_suite_node<epic_internal> := class(node):
         TestSuite<epic_internal>:test_suite
 
-    test_case_node<epic_internal> := class((/Fortnite.com/VerseInternalTesting/VerseFramework:)node):
+    test_case_node<epic_internal> := class(node):
         TestCase<epic_internal>:test_case
 
     dependency_tree<epic_internal> := class:
-        AddNode<public>(InNode:(/Fortnite.com/VerseInternalTesting/VerseFramework:)node):void = external {}
+        AddNode<public>(InNode:node):void = external {}
 
-        GetNode<public>(Name:string)<transacts><decides>:(/Fortnite.com/VerseInternalTesting/VerseFramework:)node = external {}
+        GetNode<public>(Name:string)<transacts><decides>:node = external {}
 
         AddDependency<public>(NodeName:string, PreReqName:string):void = external {}
 
-        GetAvailableNodes<public>():[](/Fortnite.com/VerseInternalTesting/VerseFramework:)node = external {}
+        GetAvailableNodes<public>():[]node = external {}
 
         SetNodeStatusByName<epic_internal>(Name:string, Status:node_status):void = external {}
 
-        SetNodeStatus<epic_internal>(Node:(/Fortnite.com/VerseInternalTesting/VerseFramework:)node, Status:node_status):void = external {}
+        SetNodeStatus<epic_internal>(Node:node, Status:node_status):void = external {}
 
     test_case<public> := struct:
         Name<public>:string
@@ -724,9 +724,9 @@ VerseFramework<public> := module:
 
         CheckEqual<public>(Expected:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Actual:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Message:any, ?Tolerance:float = external {}):void = external {}
 
-        CheckEqual<public>(Expected:vector2, Actual:vector2, Message:any, ?Tolerance:float = external {}):void = external {}
+        CheckEqual<public>(Expected:(/UnrealEngine.com/Temporary/SpatialMath:)vector2, Actual:(/UnrealEngine.com/Temporary/SpatialMath:)vector2, Message:any, ?Tolerance:float = external {}):void = external {}
 
-        CheckEqual<public>(Expected:vector2i, Actual:vector2i, Message:any):void = external {}
+        CheckEqual<public>(Expected:(/UnrealEngine.com/Temporary/SpatialMath:)vector2i, Actual:(/UnrealEngine.com/Temporary/SpatialMath:)vector2i, Message:any):void = external {}
 
         CheckEqual<public>(Expected:color, Actual:color, Message:any, ?Tolerance:float = external {}):void = external {}
 

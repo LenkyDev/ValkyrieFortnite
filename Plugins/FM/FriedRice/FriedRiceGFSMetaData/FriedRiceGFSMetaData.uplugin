@@ -19,5 +19,12 @@
 			"Name": "CR_Legacy",
 			"Enabled": true
 		}
+	],
+	"LocalizationTargets": [
+		{
+			"Name": "FriedRiceGFSMetaData",
+			"LoadingPolicy": "Game",
+			"ConfigGenerationPolicy": "Auto"
+		}
 	]
 }

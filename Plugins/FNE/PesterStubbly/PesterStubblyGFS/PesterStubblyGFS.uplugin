@@ -34,7 +34,12 @@
 	},
 	"Plugins": [
 		{
-			"Name": "PesterStubbly",
+			"Name": "FNE_PesterStubbly_Hammer",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "PesterStubblyPawn",
 			"Enabled": true,
 			"Optional": true,
 			"Activate": true
@@ -55,11 +60,6 @@
 			"Enabled": true,
 			"Optional": true,
 			"Activate": true
-		},
-		{
-			"Name": "FNE_PesterStubbly_Hammer",
-			"Enabled": true,
-			"Optional": true
 		}
 	],
 	"Version": 0,

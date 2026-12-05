@@ -1,1 +1,3 @@
-# Verse path: /Fortnite.com/Devices
+# Verse path: /Fortnite.com
+# Module import path: /Fortnite.com/Devices
+Devices<public> := module:

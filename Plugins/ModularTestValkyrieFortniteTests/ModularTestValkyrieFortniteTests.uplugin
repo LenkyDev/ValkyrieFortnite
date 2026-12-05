@@ -21,6 +21,10 @@
 	],
 	"Plugins": [
 		{
+			"Name": "FortniteGameTests",
+			"Enabled": true
+		},
+		{
 			"Name": "ModularTestFramework",
 			"Enabled": true
 		},
@@ -38,11 +42,13 @@
 		},
 		{
 			"Name": "Valkyrie",
-			"Enabled": true
+			"Enabled": true,
+			"TargetAllowList": [ "Editor" ]
 		},
 		{
 			"Name": "ValkyrieFortnite",
-			"Enabled": true
+			"Enabled": true,
+			"TargetAllowList": [ "Editor" ]
 		}
 	]
 }
