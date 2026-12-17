@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/Lime",
-	"FortReleaseVersion": "44.00",
+	"FortReleaseVersion": "44.10",
 	"ProductChunkId": 13,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -578,6 +578,11 @@
 		},
 		{
 			"Name": "Temples_Comp",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Temples_Comp_Bound",
 			"Enabled": true,
 			"Optional": true
 		},

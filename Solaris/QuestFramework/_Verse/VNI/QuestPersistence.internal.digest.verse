@@ -60,11 +60,15 @@ using {/Verse.org/Native}
 
         StateMachine<native><epic_internal>:?state_machine_objective_snapshot = external {}
 
-    SnapshotQuestData<native><epic_internal>(Quest:(/Verse.org:)Progression.quest)<reads>:quest_progress_data
+    SnapshotQuestData<native><epic_internal>(Quest:(/Verse.org:)Progression.quest)<decides><reads>:quest_progress_data
 
     RestoreQuestData<native><epic_internal>(Data:quest_progress_data)<transacts><decides>:(/Verse.org:)Progression.quest
 
     FindPersistedParticipation<native><epic_internal>(Data:quest_progress_data, Participant:(/Verse.org:)Progression.quest_participant)<decides><reads>:quest_membership_data
+
+    EstimateSnapshotPersistSize<native><epic_internal>(Snapshot:quest_progress_data)<reads>:int
+
+    PersistSizeLimitBytes<native><epic_internal>()<reads>:int
 
     quest_membership_data<native><epic_internal> := class<final><persistable><epic_internal>:
         ParticipantKey<native><epic_internal>:string = external {}
@@ -87,3 +91,22 @@ using {/Verse.org/Native}
         Objective<native><epic_internal>:?objective_snapshot = external {}
 
         Memberships<native><epic_internal>:[]quest_membership_data = external {}
+
+        ExtensionSnapshots<native><epic_internal>:[]quest_extension_snapshot = external {}
+
+    @experimental
+    quest_snapshot_extension<native><epic_internal> := class<abstract><castable><epic_internal>:
+        GenerateJSON<native><native_callable><epic_internal>()<reads>:string
+
+    @experimental
+    bundle_quest_snapshot_extension<native><epic_internal> := class<epic_internal>(quest_snapshot_extension):
+        QuestBundlePath<native><epic_internal>:string
+
+    @experimental
+    expiration_quest_snapshot_extension<native><epic_internal> := class<epic_internal>(quest_snapshot_extension):
+        ExpirationTimeSeconds<native><epic_internal>:int
+
+    quest_extension_snapshot<native><epic_internal> := class<final><persistable><epic_internal>:
+        ExtensionVersePath<native><epic_internal>:string
+
+        ExtendedData<native><epic_internal>:?string

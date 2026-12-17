@@ -206,6 +206,13 @@
 			]
 		},
 		{
+			"Name": "SequencerScripting",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
 			"Name": "VerseSpatialMath",
 			"Enabled": true
 		},

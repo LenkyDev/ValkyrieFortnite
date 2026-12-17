@@ -267,6 +267,12 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AssetLiveEdit",
+			"Enabled": true,
+			"Optional": true,
+			"TargetAllowList": [ "Editor" ]
+		},
+		{
 			"Name": "LiveEditObject",
 			"Enabled": true
 		},
@@ -414,20 +420,6 @@
 			"Name": "Emporium",
 			"Enabled": true,
 			"TargetAllowList": [ "Editor" ]
-		},
-		{
-			"Name": "MetaHumanAnimatorToolset",
-			"Enabled": true,
-			"TargetAllowList": [
-				"Editor"
-			]
-		},
-		{
-			"Name": "MetaHumanDepthGeneratorToolset",
-			"Enabled": true,
-			"TargetAllowList": [
-				"Editor"
-			]
 		},
 		{
 			"Name": "CaptureManagerToolset",

@@ -5,6 +5,11 @@ using {/Verse.org/Native}
 Progression<public> := module:
     using {/Verse.org/Simulation}
     using {/Verse.org/AgentGroup}
+    @experimental
+    # Module import path: /Verse.org/Progression/ProgressionTime
+    ProgressionTime<public> := module:
+
+
     # Describes how a participant relates to a quest.
     quest_participant_info<native><public> := class<castable>(member_info_interface):
         # Sets `Contribute`, enrolling or withdrawing this participant's contribution on the quest that holds this info.

@@ -443,7 +443,7 @@ camera_modifier<native><public> := class(modifier(camera_state)):
 @available {MinUploadedAtFNVersion := 4110}
 @experimental
 @hide_in_editor
-# Epic internal-only `camera_modifier` class that is free of the restrictions temporarily in place on `camera_modifier` until we have full prediction support.
+# Epic internal-only `camera_modifier` class that is free of the restrictions temporarily in place on `camera_modifier` until we have full `<predicts>` support.
 internal_camera_modifier<native><epic_internal> := class(camera_modifier):
 
 

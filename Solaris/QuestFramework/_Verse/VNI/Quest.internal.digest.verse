@@ -21,6 +21,25 @@ Progression<public> := module:
 
         var<private> TrackedQuests<native><epic_internal>:[]quest = external {}
 
+    has_quest_bundle<native><epic_internal> := interface:
+        var<private> QuestBundle<native><epic_internal>:subtype(quest_bundle) = external {}
+
+        SetQuestBundle<final><native_callable><epic_internal>(InQuestBundle:subtype(quest_bundle))<transacts>:void = external {}
+
+    @experimental
+    has_quest_expiration<native><epic_internal> := interface:
+        var<private> ExpirationTimeSeconds<native><epic_internal>:int = external {}
+
+        SetExpirationTimeSeconds<final><native_callable><epic_internal>(InExpirationTimeSeconds:int)<transacts>:void = external {}
+
+        IsExpired<final><native_callable><epic_internal>()<decides><reads>:void = external {}
+
+    @experimental
+    # Module import path: /Verse.org/Progression/ProgressionTime
+    ProgressionTime<public> := module:
+        @experimental
+        UtcNowUnixSeconds<native><epic_internal>()<reads>:int
+
     # Describes how a participant relates to a quest.
     quest_participant_info<native><public> := class<castable>(member_info_interface):
         # Sets `Contribute`, enrolling or withdrawing this participant's contribution on the quest that holds this info.
@@ -65,6 +84,9 @@ Progression<public> := module:
     join_quest_vetoed_error<native><epic_internal> := class<epic_internal>(join_quest_error):
 
 
+    restore_membership_error<native><epic_internal> := class<epic_internal>(quest_error):
+
+
     abandon_quest_error<native><epic_internal> := class<epic_internal>(quest_error):
 
 
@@ -93,8 +115,6 @@ Progression<public> := module:
     #   * A tutorial quest line that guides a player through the mechanics of your game, one quest after another.
     #   * An achievement system where each player owns a quest and progresses toward it alone.
     quest<native><public> := class<abstract>(objective):
-        Fail<native><final><epic_internal>()<transacts>:void
-
         # Adds `Participant` with `Info` to this quest and returns the new membership; a refusal returns an error, and a `CanJoin` veto returns that guard's own errors.
         (/Verse.org/Progression/quest:)Join<native><final><public>(Participant:quest_participant, Info:quest_participant_info)<transacts>:result(quest_membership, []quest_error)
 
@@ -131,11 +151,9 @@ Progression<public> := module:
 
         GetState<native><final><epic_internal>()<reads>:quest_state
 
-        IsActive<native><final><epic_internal>()<decides><reads>:void
-
         GetCompletionContext<native><final><epic_internal>()<reads>:?quest_completion_context
 
-        MarkQuestViewDirty<native><final><epic_internal>()<transacts>:void
+        MarkViewDirty<native><final><epic_internal>()<transacts>:void
 
         # The collection this quest belongs to; an archetype must name one.
         # Write it with `SetCollection`.
@@ -155,6 +173,8 @@ Progression<public> := module:
 
     MakeJoinQuestErrorResult<native_callable><epic_internal>():result(quest_membership, []quest_error) = external {}
 
+    MakeRestoreMembershipErrorResult<native_callable><epic_internal>():result(void, []quest_error) = external {}
+
     MakeAbandonQuestErrorResult<native_callable><epic_internal>():result(void, []quest_error) = external {}
 
     MakeQuestSuccessResult<native_callable><epic_internal>():result(void, []quest_error) = external {}
@@ -171,14 +191,14 @@ Progression<public> := module:
 
     MakeRevokeQuestErrorResultFrom<native_callable><epic_internal>(Error:remove_quest_error):result(void, []remove_quest_error) = external {}
 
-    quest_bundle<native><epic_internal> := class<unique><epic_internal>(has_icon, has_description):
-        GetCompletedCount<native><final><epic_internal>()<reads>:int
+    quest_bundle<native><epic_internal> := class<abstract><unique><epic_internal>(has_icon, has_description):
+        Quests<native><epic_internal>:[]concrete_subtype(quest)
 
-        GetProgress<native><final><epic_internal>()<reads>:message
+        GetCompletedCount<native><final><epic_internal>(Manager:quest_manager_component)<reads>:int
 
-        IsComplete<native><final><epic_internal>()<decides><reads>:void
+        GetProgress<native><final><epic_internal>(Manager:quest_manager_component)<reads>:message
 
-        var Quests<native><epic_internal>:[]quest
+        IsComplete<native><final><epic_internal>(Manager:quest_manager_component)<decides><reads>:void
 
     # Delivered by `quest_collection.CompleteEvent`.
     quest_complete_event_data<native><public> := struct<epic_internal>:
@@ -236,18 +256,20 @@ Progression<public> := module:
 
         GrantQuests<native><final><epic_internal>(Manager:quest_manager_component)<transacts>:[]quest
 
-        QuestsToGrant<native><epic_internal>:[]subtype(quest)
+        QuestsToGrant<native><epic_internal>:[]concrete_subtype(quest)
 
         GrantEvent<native><final><epic_internal>:listenable(quest) = external {}
 
     quest_manager_component<native><epic_internal> := class<final_super><epic_internal>(component):
-        GrantQuest<native><native_callable><epic_internal>(quest_type:subtype(quest))<transacts>:result(quest_type, []add_quest_error)
+        GrantQuest<native><native_callable><final><epic_internal>(quest_type:concrete_subtype(quest))<transacts>:result(quest_type, []add_quest_error)
 
-        RevokeQuest<native><native_callable><epic_internal>(Quest:quest)<transacts>:result(void, []remove_quest_error)
+        RevokeQuest<native><native_callable><final><epic_internal>(Quest:quest)<transacts>:result(void, []remove_quest_error)
 
-        JoinQuest<native><native_callable><epic_internal>(Quest:quest, Participant:quest_participant, Info:quest_participant_info)<transacts>:result(quest_membership, []quest_error)
+        JoinQuest<native><native_callable><final><epic_internal>(Quest:quest, Participant:quest_participant, Info:quest_participant_info)<transacts>:result(quest_membership, []quest_error)
 
-        AbandonQuest<native><native_callable><epic_internal>(Quest:quest, Participant:quest_participant)<transacts>:result(void, []quest_error)
+        RestoreMembership<native><native_callable><final><epic_internal>(Quest:quest, Participant:quest_participant, Info:quest_participant_info)<transacts>:result(quest_membership, []quest_error)
+
+        AbandonQuest<native><native_callable><final><epic_internal>(Quest:quest, Participant:quest_participant)<transacts>:result(void, []quest_error)
 
         AddQuest<native><native_callable><epic_internal>(Quest:quest):void
 
@@ -261,6 +283,8 @@ Progression<public> := module:
 
         OnRemove<native><native_callable><epic_internal>(Quest:quest):void
 
+        SetRegrantHandler<native><native_callable><epic_internal>(Handler:quest_regrant_handler)<transacts>:void
+
         Collection<native><epic_internal>:quest_collection
 
         var<private> Quests<native><epic_internal>:[]quest = external {}
@@ -268,6 +292,8 @@ Progression<public> := module:
         GrantEvent<native><final><epic_internal>:listenable(quest) = external {}
 
         RevokeEvent<native><final><epic_internal>:listenable(quest) = external {}
+
+        var<private> RegrantHandler<native><epic_internal>:?quest_regrant_handler = external {}
 
     # Delivered by `quest_participant.CompleteEvent`.
     quest_membership_complete_event_data<native><public> := struct<epic_internal>:
@@ -319,3 +345,6 @@ Progression<public> := module:
 
     quest_participant_component<native><epic_internal> := class<final_super><epic_internal>(component):
         Participant<native><epic_internal>:agent_quest_participant
+
+    quest_regrant_handler<native><epic_internal> := class<epic_internal>:
+        Regrant<native><native_callable><epic_internal>(Manager:quest_manager_component, QuestType:concrete_subtype(quest), PreviousMemberships:[]quest_membership):void

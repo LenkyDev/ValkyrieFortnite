@@ -3,7 +3,6 @@
 	"CanContainContent": true,
 	"ExplicitlyLoaded": false,
 	"EnabledByDefault": false,
-	"EditorOnly": true,
 	"Plugins": [
 		{
 			"Name": "VerseStaticMeshEditorExtension",

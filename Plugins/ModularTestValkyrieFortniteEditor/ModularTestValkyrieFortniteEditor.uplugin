@@ -23,6 +23,11 @@
 			"Enabled": true
 		},
 		{
+			"Name": "Solaris",
+			"Enabled": true,
+			"TargetAllowList": [ "Editor" ]
+		},
+		{
 			"Name": "Valkyrie",
 			"Enabled": true,
 			"TargetAllowList": [ "Editor" ]

@@ -12,15 +12,13 @@ using {/Verse.org/Assets}
 using {/Verse.org/SceneGraph}
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-boar_mesh_component<public> := class<final><epic_internal>(mesh_component, has_skeletal_animation):
+boar_mesh_component<public> := class<final><epic_internal>(mesh_component):
     Mesh<override>:mesh = external {}
 
     @replicated("RepNotify=___PropertyInterface_On_Boar_Changed")
     @display_name("Material")
     @editable
     var Boar<public>:material = external {}
-
-    SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_Boar_Changed<epic_internal>():void = external {}
 
@@ -45,7 +43,8 @@ boar_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RideableComponent<override>:?fort_rideable_component = external {}
+    @available {MinUploadedAtFNVersion := 4400}
+    Saddle<override>:?wildlife_saddle_template = external {}
 
     TameableComponent<override>:?fort_tameable_component = external {}
 
@@ -55,15 +54,13 @@ boar_template<public> := class<concrete>(wildlife_template):
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-chicken_mesh_component<public> := class<final><epic_internal>(mesh_component, has_skeletal_animation):
+chicken_mesh_component<public> := class<final><epic_internal>(mesh_component):
     Mesh<override>:mesh = external {}
 
     @replicated("RepNotify=___PropertyInterface_On_Chicken_Changed")
     @display_name("Material")
     @editable
     var Chicken<public>:material = external {}
-
-    SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_Chicken_Changed<epic_internal>():void = external {}
 
@@ -125,7 +122,7 @@ guard_template<public> := class<concrete>(humanoid_template):
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-raptor_mesh_component<public> := class<final><epic_internal>(mesh_component, has_skeletal_animation):
+raptor_mesh_component<public> := class<final><epic_internal>(mesh_component):
     Mesh<override>:mesh = external {}
 
     @replicated("RepNotify=___PropertyInterface_On_ML_JungleRaptor_Dinosaur_Changed")
@@ -137,8 +134,6 @@ raptor_mesh_component<public> := class<final><epic_internal>(mesh_component, has
     @display_name("EyeMaterial")
     @editable
     var ML_JungleRaptor_Dinosaur_eye<public>:material = external {}
-
-    SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_ML_JungleRaptor_Dinosaur_Changed<epic_internal>():void = external {}
 
@@ -165,7 +160,8 @@ raptor_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RideableComponent<override>:?fort_rideable_component = external {}
+    @available {MinUploadedAtFNVersion := 4400}
+    Saddle<override>:?wildlife_saddle_template = external {}
 
     TameableComponent<override>:?fort_tameable_component = external {}
 
@@ -175,15 +171,13 @@ raptor_template<public> := class<concrete>(wildlife_template):
 
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
-wolf_mesh_component<public> := class<final><epic_internal>(mesh_component, has_skeletal_animation):
+wolf_mesh_component<public> := class<final><epic_internal>(mesh_component):
     Mesh<override>:mesh = external {}
 
     @replicated("RepNotify=___PropertyInterface_On_Wolf_Changed")
     @display_name("Material")
     @editable
     var Wolf<public>:material = external {}
-
-    SkeletalAnimation<override>:modifier_stack(skeleton) = external {}
 
     ___PropertyInterface_On_Wolf_Changed<epic_internal>():void = external {}
 
@@ -208,7 +202,8 @@ wolf_template<public> := class<concrete>(wildlife_template):
 
     LocomotionComponent<override>:fort_locomotion_component = external {}
 
-    RideableComponent<override>:?fort_rideable_component = external {}
+    @available {MinUploadedAtFNVersion := 4400}
+    Saddle<override>:?wildlife_saddle_template = external {}
 
     TameableComponent<override>:?fort_tameable_component = external {}
 

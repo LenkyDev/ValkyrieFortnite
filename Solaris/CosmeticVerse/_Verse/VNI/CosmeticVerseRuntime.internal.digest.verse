@@ -12,6 +12,10 @@ cosmetic_definition<native><epic_internal> := class<concrete>(asset):
     # Display name, read from the item definition.
     GetName<native><public>()<reads>:message
 
+    # Internal-only. Succeeds if this cosmetic and `OtherCosmetic` resolve to the same item definition. Nothing is loaded.
+    # Use this instead of `=`, which compares objects.
+    IsSame<native><epic_internal>(OtherCosmetic:cosmetic_definition)<decides><reads>:void
+
     # Full description, read from the item definition.
     GetDescription<native><public>()<reads>:message
 
@@ -41,6 +45,13 @@ IsCosmeticEquipped<native><epic_internal>(InAgent:agent, Cosmetic:cosmetic_defin
 #  * `Cosmetic` does not resolve to a known item definition.
 #  * `InAgent` does not own `Cosmetic`.
 IsCosmeticOwned<native><epic_internal>(InAgent:agent, Cosmetic:cosmetic_definition)<decides><reads>:void
+
+@experimental
+# Internal-only way to get the cosmetic a player has equipped in a loadout slot. Nothing is loaded.
+# `SlotTagName` must be the exact slot tag, such as `LoadoutSlot.Vehicle.Body.Coronado`.
+# Returns a new object on each call; compare it with `cosmetic_definition.IsSame`, not `=`.
+# Fails if `InAgent` has no player controller, the tag is unknown, or the slot is missing or empty.
+GetEquippedCosmeticForSlot<native><epic_internal>(InAgent:agent, SlotTagName:string)<decides><reads>:cosmetic_definition
 
 @available {MinUploadedAtFNVersion := 4400}
 # The Fortnite cosmetic component. Takes the place of cosmetic_component on an entity. Subclasses such as fort_outfit_cosmetic_component add the data for a kind of cosmetic.

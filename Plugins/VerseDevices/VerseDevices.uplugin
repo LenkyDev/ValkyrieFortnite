@@ -123,6 +123,10 @@
 		{
 			"Name": "VerseInput",
 			"Enabled":  true
+		},
+		{
+			"Name": "VerseFortnite",
+			"Enabled": true
 		}
 	]
 }

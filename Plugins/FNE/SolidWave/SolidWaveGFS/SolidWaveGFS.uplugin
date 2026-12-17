@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/SolidWave",
-	"FortReleaseVersion": "44.00",
+	"FortReleaseVersion": "44.10",
 	"VerseVersion": 0,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -28,7 +28,22 @@
 	},
 	"Plugins": [
 		{
+			"Name": "Agency_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Arctic_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ArtDeco_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "BlackMonday_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -58,6 +73,31 @@
 			"Optional": true
 		},
 		{
+			"Name": "CraggyCliffs_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Devices_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Diners_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Doggus_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Dusty_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "EGO_Bound",
 			"Enabled": true,
 			"Optional": true
@@ -73,12 +113,27 @@
 			"Optional": true
 		},
 		{
+			"Name": "FrenzyFarm_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Game_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
 		{
+			"Name": "Game_Playsets_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Halloween_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "HeroVillain_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -108,7 +163,27 @@
 			"Optional": true
 		},
 		{
+			"Name": "JunkJunction_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Kevin_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Lighthouse_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "LuckyLanding_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Mall_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -118,12 +193,27 @@
 			"Optional": true
 		},
 		{
+			"Name": "NeoTilted_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Obstacle_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
 		{
+			"Name": "Ocean_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "OilRig_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OilRig_Playsets_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -138,12 +228,132 @@
 			"Optional": true
 		},
 		{
+			"Name": "PowerPlant_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Prefabs_Playsets_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "PrincessCastle_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
 		{
 			"Name": "PropHunt_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "PropHunt_Playsets_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "RaceTrack_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Residential_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Retail_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "RetailRow_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "RetailRows_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "RuinedTilted_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Shark_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "SlurpySwamp_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "BlockParty_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Composed_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "CR_Legacy_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "CR_Legacy_Devices_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Empty_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "FlatGrid_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Fortilla_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Generic_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "GreasyGrove_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Loki_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "NoCollision_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Plane_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Razor_Island",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -227,6 +437,11 @@
 			"Optional": true
 		},
 		{
+			"Name": "Standalone_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "SWave_Beacon_Assets",
 			"Enabled": true,
 			"Optional": true
@@ -267,7 +482,47 @@
 			"Optional": true
 		},
 		{
+			"Name": "SweatySands_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Tilted_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Tilted_Playsets_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "TomatoTemple_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Tilted_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "TiltedTowers_Island",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ZPShards_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "Vikings_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "WVillage_Bound",
 			"Enabled": true,
 			"Optional": true
 		}

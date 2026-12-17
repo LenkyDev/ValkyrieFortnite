@@ -20,20 +20,20 @@ Simulation<public> := module:
         IsActive<native><public>()<decides><reads>:void
 
     @predicts_compatible
-    # This class is used for the per-player primitive data feature on mesh_components. Users can derive from it  and access this user data in callbacks subscribed to ComputePlayerPrimitiveDataEvent.
+    # This class is used for the per-player primitive data feature on mesh_components. Users can derive from it and add <predicts> fields  and access this user data in callbacks subscribed to ComputePlayerPrimitiveDataEvent.
     player_primitive_data_payload<native><epic_internal> := class:
-        PredictsTransport<epic_internal>():void = external {}
+        PredictsTransport<epic_internal>()<predicts>:void = external {}
 
         SubscribeToEvent<epic_internal>(Event:subscribable_event_intrnl(tuple()))<transacts>:cancelable = external {}
 
     @predicts_compatible
     player_primitive_data_context<native><epic_internal> := class:
-        Player<native><epic_internal>:player
+        Player<native><predicts><epic_internal>:player
 
-        Entity<native><epic_internal>:entity
+        Entity<native><predicts><epic_internal>:entity
 
-        UserData<native><epic_internal>:player_primitive_data_payload = external {}
+        UserData<native><predicts><epic_internal>:player_primitive_data_payload = external {}
 
-        WriteFloat<native><epic_internal>(Index:int, Value:float):void
+        WriteFloat<native><epic_internal>(Index:int, Value:float)<predicts>:void
 
-        WriteVector4<native><epic_internal>(Index:int, X:float, Y:float, Z:float, W:float):void
+        WriteVector4<native><epic_internal>(Index:int, X:float, Y:float, Z:float, W:float)<predicts>:void

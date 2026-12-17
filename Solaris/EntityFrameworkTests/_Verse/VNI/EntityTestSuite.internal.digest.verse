@@ -289,6 +289,12 @@ EntityTestSuite<public> := module:
     transient_test_type<native><epic_internal> := class:
         var TestValue<public>:int = external {}
 
+    @hide_in_editor
+    transform_intrinsic_test_component<native><epic_internal> := class<final_super>(component):
+        SetAndReadGlobalForward<native_callable><epic_internal>(Target:entity, Forward:float):float = external {}
+
+        SetGlobalAsVoidValue<native_callable><epic_internal>(Target:entity, Forward:float):float = external {}
+
     @experimental
     @hide_in_editor
     test_player_primitive_data_mesh_component<native><epic_internal> := class<final><epic_internal>(mesh_component):
@@ -298,22 +304,22 @@ EntityTestSuite<public> := module:
     @hide_in_editor
     @predicts_compatible
     test_player_primitive_data_payload<native><epic_internal> := class<final><concrete><epic_internal>(player_primitive_data_payload):
-        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Red<native><epic_internal>:float = external {}
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Red<native><predicts><epic_internal>:float = external {}
 
-        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Green<native><epic_internal>:float = external {}
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Green<native><predicts><epic_internal>:float = external {}
 
-        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Blue<native><epic_internal>:float = external {}
+        (/UnrealEngine.com/EntityTestSuite/test_player_primitive_data_payload:)Blue<native><predicts><epic_internal>:float = external {}
 
     @experimental
     @hide_in_editor
     test_player_primitive_data_component<native><epic_internal> := class<final_super><epic_internal>(component):
-        OnComputed<native><epic_internal>():void
+        OnComputed<native><epic_internal>()<predicts>:void
 
         SubscribeToComputeEvent<native_callable><epic_internal>():void = external {}
 
         Invalidate<native_callable><epic_internal>((local:)Red:float, (local:)Green:float, (local:)Blue:float):void = external {}
 
-        OnComputePlayerPrimitiveData<epic_internal>(Context:player_primitive_data_context):void = external {}
+        OnComputePlayerPrimitiveData<epic_internal>(Context:player_primitive_data_context)<predicts>:void = external {}
 
     test_rootobject_component<native><epic_internal> := class<final_super>(component):
         @editable {}
@@ -732,9 +738,9 @@ EntityTestSuite<public> := module:
 
         @hide_in_editor
         test_physics_predicts_component<native><epic_internal> := class<final_super><epic_internal>(component):
-            InvokedPredictsFunc<native><epic_internal>():void
+            InvokedPredictsFunc<native><epic_internal>()<predicts>:void
 
-            PredictsEvent<native><epic_internal>:listenable(tuple()) = external {}
+            PredictsEvent<native><predicts><epic_internal>:listenable(tuple()) = external {}
 
             Test_PredictsSetup<native_callable><epic_internal>():void = external {}
 
@@ -768,6 +774,12 @@ EntityTestSuite<public> := module:
     @hide_in_editor
     test_skeletal_animation_looping<native><epic_internal> := class<final><concrete><epic_internal>(test_skeletal_animation):
         IsLooping<override>:logic = external {}
+
+    @available {MinUploadedAtFNVersion := 4200}
+    @experimental
+    @hide_in_editor
+    test_uaf_system_animation<native><epic_internal> := class<final><concrete><epic_internal>(skeletal_animation):
+        InternalAsset<override>:animation_asset = external {}
 
     @available {MinUploadedAtFNVersion := 4200}
     @experimental

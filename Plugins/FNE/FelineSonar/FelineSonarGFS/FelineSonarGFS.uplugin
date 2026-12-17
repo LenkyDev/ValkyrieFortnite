@@ -46,7 +46,8 @@
 		{
 			"Name": "FelineSonarCosmetics",
 			"Enabled": true,
-			"Optional": true
+			"Optional": true,
+			"Activate": true
 		},
 		{
 			"Name": "FelineSonar_CharacterSpawner",

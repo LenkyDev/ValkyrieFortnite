@@ -31,7 +31,7 @@ slow_entity_array_copy_query_iterator<native><epic_internal> := class<epic_inter
 
 # Finds all components attached to descendant entities to and including `InEntity` of type `component_type`.
 # The order of the returned components is unspecified and subject to change.
-(InEntity:entity).FindDescendantComponents<native><public>(component_type:castable_subtype(component))<transacts>:generator(component_type)
+(InEntity:entity).FindDescendantComponents<native><public>(component_type:castable_subtype(component))<transacts><predicts>:generator(component_type)
 
 # Finds all ancestor entities to `InEntity` of type `entity_type`.
 # The order of the returned entities is unspecified and subject to change.
@@ -41,11 +41,11 @@ slow_entity_array_copy_query_iterator<native><epic_internal> := class<epic_inter
 # The order of the returned entities is unspecified and subject to change.
 (InEntity:entity).FindAncestorEntitiesWithComponent<native><public>(component_type:castable_subtype(component))<transacts>:generator(entity)
 
-(InEntity:entity).FindAncestorEntitiesWithComponentPredicts<native><epic_internal>(component_type:castable_subtype(component))<transacts>:generator(entity)
+(InEntity:entity).FindAncestorEntitiesWithComponentPredicts<native><epic_internal>(component_type:castable_subtype(component))<transacts><predicts>:generator(entity)
 
 # Finds all components attached to ancestor entities to `InEntity` of type `component_type`.
 # The order of the returned components is unspecified and subject to change.
-(InEntity:entity).FindAncestorComponents<native><public>(component_type:castable_subtype(component))<transacts>:generator(component_type)
+(InEntity:entity).FindAncestorComponents<native><public>(component_type:castable_subtype(component))<transacts><predicts>:generator(component_type)
 
 @hide_in_editor
 entity_registry_component<native><epic_internal> := class<final_super><epic_internal>(component):

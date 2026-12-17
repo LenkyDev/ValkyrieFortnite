@@ -434,6 +434,13 @@ fort_sprint_component<native><public> := class<final_super><epic_internal>(compo
     IsEnabled<native><override>()<transacts><decides>:void
 
 @available {MinUploadedAtFNVersion := 4400}
+@experimental
+# Module import path: /Fortnite.com/Characters/Debug
+Debug<epic_internal> := module:
+    using {/Verse.org/Simulation}
+    IsTacticalSprintEnabled<native><epic_internal>(Agent:agent)<decides><reads>:void
+
+@available {MinUploadedAtFNVersion := 4400}
 # Without this component, characters rotate toward their movement direction. When enabled, a possessed character faces its owner's camera direction, or a valid TargetLock when one is set.
 fort_strafe_component<native><public> := class<final_super><epic_internal>(component, enableable):
     @editable
@@ -485,6 +492,16 @@ fort_swim_component<native><public> := class<final_super><epic_internal>(compone
     Disable<native><override>():void
 
     IsEnabled<native><override>()<transacts><decides>:void
+
+@available {MinUploadedAtFNVersion := 4400}
+# Internal test support. Sets the island's character template for players and NPCs spawned after the call; existing pawns keep theirs.
+# Returns false if `Agent` has no controller, the island has no settings actor, or the island has physics enabled.
+SetIslandCharacterTemplate<native><epic_internal>(Agent:agent, Template:concrete_subtype(fort_player_character)):logic
+
+@available {MinUploadedAtFNVersion := 4400}
+# Internal test support. Clears the island's character template for players and NPCs spawned after the call; existing pawns keep theirs.
+# Returns false if `Agent` has no controller, the island has no settings actor, or the island has physics enabled.
+ClearIslandCharacterTemplate<native><epic_internal>(Agent:agent):logic
 
 @available {MinUploadedAtFNVersion := 4300}
 @preload

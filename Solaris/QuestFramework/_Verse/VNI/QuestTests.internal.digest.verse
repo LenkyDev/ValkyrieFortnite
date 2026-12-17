@@ -34,6 +34,20 @@ QuestFrameworkTests<public> := module:
         WireRewards<epic_internal>(InRewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:void = external {}
 
     @hide_in_editor
+    granted_test_quest<epic_internal> := class<concrete>(test_quest):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+    @hide_in_editor
     test_quest_no_display<native><epic_internal> := class((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
 
 
@@ -51,11 +65,33 @@ QuestFrameworkTests<public> := module:
 
     @hide_in_editor
     test_objective_basic<native><epic_internal> := class((/Verse.org:)Progression.objective, (/Verse.org:)Progression.has_objective_contributors, has_icon, has_description):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
         var CompletedFlag<native><epic_internal>:logic = external {}
 
         GetProgress<override><native>()<reads>:message
 
         MarkComplete<native><epic_internal>():void
+
+    @hide_in_editor
+    test_quest_bundle_entry<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
 
     @hide_in_editor
     test_reward<native><epic_internal> := class((/UnrealEngine.com:)Progression.quest_reward):
@@ -128,6 +164,48 @@ QuestFrameworkTests<public> := module:
         OnComplete<override><native>(Quest:(/Verse.org:)Progression.quest, Reason:(/Verse.org:)Progression.complete_objective_reason)<transacts>:void
 
     @hide_in_editor
+    bundle_tag_test_extension<native><epic_internal> := class<final_super><epic_internal>((/UnrealEngine.com:)Progression.quest_extension, (/Verse.org:)Progression.has_quest_bundle):
+
+
+    @hide_in_editor
+    bundle_member_test_quest<native><epic_internal> := class<abstract>((/UnrealEngine.com:)Progression.modular_quest):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+        var QuestExtensions<override>:[](/UnrealEngine.com:)Progression.quest_extension = external {}
+
+    @hide_in_editor
+    bundle_member_test_quest_a<native><epic_internal> := class<concrete>(bundle_member_test_quest):
+
+
+    @hide_in_editor
+    bundle_member_test_quest_b<native><epic_internal> := class<concrete>(bundle_member_test_quest):
+
+
+    @hide_in_editor
+    bundle_member_test_quest_c<native><epic_internal> := class<concrete>(bundle_member_test_quest):
+
+
+    BundledTestQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    BundledTrackingTestQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    BundledTestQuestEntryType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @hide_in_editor
+    test_quest_bundle<native><epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @hide_in_editor
     tracking_test_quest<native><epic_internal> := class((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
         var OnCompleteCalledFlag<native><epic_internal>:logic = external {}
 
@@ -196,7 +274,7 @@ QuestFrameworkTests<public> := module:
         OnComplete<override><native>(Quest:(/Verse.org:)Progression.quest, Info:(/Verse.org:)Progression.quest_participant_info, Reason:(/Verse.org:)Progression.complete_objective_reason)<transacts>:void
 
     @hide_in_editor
-    tracking_test_objective<native><epic_internal> := class(test_objective_basic, (/Verse.org:)Progression.has_objective_anchor):
+    tracking_test_objective<native><epic_internal> := class(test_objective_basic):
         var OnActivateCalledFlag<native><epic_internal>:logic = external {}
 
         var OnDeactivateCalledFlag<native><epic_internal>:logic = external {}
@@ -208,10 +286,6 @@ QuestFrameworkTests<public> := module:
         var OnActivateCallCount<native><epic_internal>:int = external {}
 
         var OnDeactivateCallCount<native><epic_internal>:int = external {}
-
-        var LastActivationContextWasSet<native><epic_internal>:logic = external {}
-
-        var LastActivationContext<native><epic_internal>:?entity = external {}
 
         var LastActivationAgentWasSet<native><epic_internal>:logic = external {}
 
@@ -260,8 +334,6 @@ QuestFrameworkTests<public> := module:
         AddContributor<override>(Agent:agent)<transacts>:void = external {}
 
         RemoveContributor<override>(Agent:agent)<transacts>:void = external {}
-
-        SetAnchor<override><final>(InAnchor:entity)<transacts>:void = external {}
 
     @hide_in_editor
     pure_verse_test_objective<epic_internal> := class(test_objective_basic):
@@ -350,14 +422,6 @@ QuestFrameworkTests<public> := module:
         CanReceive<override>(Membership:(/Verse.org:)Progression.quest_membership, Reward:(/UnrealEngine.com:)Progression.quest_reward)<reads>:result(void, [](/UnrealEngine.com:)Progression.quest_reward_error) = external {}
 
     @hide_in_editor
-    anchor_override_test_objective<epic_internal> := class(test_objective_basic, (/Verse.org:)Progression.has_objective_anchor):
-        var SetAnchorCount<epic_internal>:int = external {}
-
-        var AnchorSeenByOverride<epic_internal>:?entity = external {}
-
-        SetAnchor<override>(InAnchor:entity)<transacts>:void = external {}
-
-    @hide_in_editor
     throwing_guard_test_objective<epic_internal> := class(test_objective_basic):
         Agentless<epic_internal>:(/Verse.org:)Progression.agent_quest_participant
 
@@ -414,7 +478,19 @@ QuestFrameworkTests<public> := module:
         CanAbandon<override><native>(Quest:(/Verse.org:)Progression.quest)<reads>:result(void, [](/Verse.org:)Progression.quest_error)
 
     @hide_in_editor
-    veto_test_quest_add<native><epic_internal> := class((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
+    veto_test_quest_add<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
         CanAdd<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void
 
     @hide_in_editor
@@ -428,7 +504,19 @@ QuestFrameworkTests<public> := module:
         WireRewards<epic_internal>(InRewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:void = external {}
 
     @hide_in_editor
-    veto_deactivate_test_quest<native><epic_internal> := class((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
+    veto_deactivate_test_quest<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.basic_quest, has_icon, has_description):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
         var DeactivateAllowed<native><epic_internal>:logic = external {}
 
         CanDeactivate<override><native>()<reads>:result(void, [](/Verse.org:)Progression.objective_error)
@@ -658,7 +746,7 @@ QuestFrameworkTests<public> := module:
         CanGrant<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void
 
     @hide_in_editor
-    tracking_test_extension<native><epic_internal> := class<epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
+    tracking_test_extension<native><epic_internal> := class<final_super><epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
         var OnActivateCalledFlag<native><epic_internal>:logic = external {}
 
         var OnDeactivateCalledFlag<native><epic_internal>:logic = external {}
@@ -680,7 +768,7 @@ QuestFrameworkTests<public> := module:
         OnComplete<override><native>(Reason:(/Verse.org:)Progression.complete_objective_reason):void
 
     @hide_in_editor
-    ordered_tracking_extension<native><epic_internal> := class<epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
+    ordered_tracking_extension<native><epic_internal> := class<final_super><epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
         var OnActivateOrder<native><epic_internal>:int = external {}
 
         var OnDeactivateOrder<native><epic_internal>:int = external {}
@@ -698,13 +786,13 @@ QuestFrameworkTests<public> := module:
         OnAbandon<override><native>(QuestParticipant:(/Verse.org:)Progression.quest_participant):void
 
     @hide_in_editor
-    test_veto_join_extension<native><epic_internal> := class<epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
+    test_veto_join_extension<native><epic_internal> := class<final_super><epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
         var ShouldVeto<native><epic_internal>:logic = external {}
 
         CanJoin<override><native>(QuestParticipant:(/Verse.org:)Progression.quest_participant)<reads>:result(void, [](/Verse.org:)Progression.join_quest_error)
 
     @hide_in_editor
-    test_veto_abandon_extension<native><epic_internal> := class<epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
+    test_veto_abandon_extension<native><epic_internal> := class<final_super><epic_internal>((/UnrealEngine.com:)Progression.quest_extension):
         var ShouldVeto<native><epic_internal>:logic = external {}
 
         CanAbandon<override><native>(QuestParticipant:(/Verse.org:)Progression.quest_participant)<reads>:result(void, [](/Verse.org:)Progression.abandon_quest_error)
@@ -790,10 +878,6 @@ QuestFrameworkTests<public> := module:
 
         OnObjectiveDeactivateEventFired<epic_internal>(Obj:(/Verse.org:)Progression.objective)<transacts>:void = external {}
 
-        LastActivationContextIsOwningEntity<native><epic_internal>(Objective:tracking_test_objective)<transacts>:logic
-
-        AnchorObjective<epic_internal>(Objective:(/Verse.org:)Progression.objective, AnchorEntity:entity)<transacts>:void = external {}
-
         var<private> CollectionCompleteEventCount<native><epic_internal>:int = external {}
 
         var<private> GrantEventCount<native><epic_internal>:int = external {}
@@ -847,8 +931,6 @@ QuestFrameworkTests<public> := module:
         TEST_HasQuestRewards_DoorsFilterOnReceives<native_callable><epic_internal>():logic = external {}
 
         TEST_HasObjectiveContributors_DoorsRecordTheAgent<native_callable><epic_internal>():logic = external {}
-
-        TEST_HasObjectiveAnchor_OverrideOwnsTheRecordWrite<native_callable><epic_internal>():logic = external {}
 
         TEST_Quest_Complete_SetsComplete<native_callable><epic_internal>():logic = external {}
 
@@ -938,8 +1020,6 @@ QuestFrameworkTests<public> := module:
 
         TEST_Objective_Activate_ContributorReachesObjective<native_callable><epic_internal>():logic = external {}
 
-        TEST_Objective_ActivationAnchor_ReachesHook<native_callable><epic_internal>():logic = external {}
-
         TEST_Objective_AddContributor_PassesThroughWithoutDedup<native_callable><epic_internal>():logic = external {}
 
         TEST_Objective_DeactivateThenReactivate_PreservesContributors<native_callable><epic_internal>():logic = external {}
@@ -966,6 +1046,8 @@ QuestFrameworkTests<public> := module:
 
         TEST_ParticipantInfo_DefaultsAndCustomValues<native_callable><epic_internal>():logic = external {}
 
+        TEST_Bridge_TagWithBundle<native><epic_internal>(Quest:(/Verse.org:)Progression.quest, Bundle:subtype((/Verse.org:)Progression.quest_bundle))<transacts>:logic
+
         TEST_Bundle_CountProgressAndCompletion<native_callable><epic_internal>():logic = external {}
 
         TEST_Participant_Memberships_TrackJoinAndAbandon<native_callable><epic_internal>():logic = external {}
@@ -979,6 +1061,8 @@ QuestFrameworkTests<public> := module:
         TEST_Manager_GrantEvent_Fires<native_callable><epic_internal>():logic = external {}
 
         TEST_Manager_RevokeQuest_DeactivatesQuest<native_callable><epic_internal>():logic = external {}
+
+        TEST_Manager_RevokeQuest_RemovesQuestFromCollection<native_callable><epic_internal>():logic = external {}
 
         TEST_Manager_GrantQuest_NoRollbackWhenQuestCompletesDuringActivate<native_callable><epic_internal>():logic = external {}
 
@@ -1197,10 +1281,6 @@ QuestFrameworkTests<public> := module:
         TEST_Guard_AccessorBackedFieldsReadableFromResultGuard<native_callable><epic_internal>():logic = external {}
 
         FlipObservesThenReport<epic_internal>(Membership:(/Verse.org:)Progression.quest_membership, NewObserves:logic, ShouldSucceed:logic)<transacts><decides>:void = external {}
-
-        AnchorIsOwningEntity<native><epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:logic
-
-        AnchorEntityOf<native_callable><epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:?entity = external {}
 
         var ReplicationProbeQuest<native><epic_internal>:?(/Verse.org:)Progression.quest = external {}
 

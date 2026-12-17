@@ -84,7 +84,7 @@ CommonBridge<epic_internal> := module:
 
     SendTestEvent<native><epic_internal>(EventName:string, TargetAgents:[]agent, Params:[string]float)<transacts><decides>:void
 
-    IsCVarEnabled<native><epic_internal>(CVarName:string)<transacts><decides>:void
+    (/Fortnite.com/FeralCorgi/CommonBridge:)IsCVarEnabled<native><epic_internal>(CVarName:string)<transacts><decides>:void
 
 agent_team_balance_result<native><epic_internal> := struct:
     TeamOneAgents<native>:[]agent = external {}

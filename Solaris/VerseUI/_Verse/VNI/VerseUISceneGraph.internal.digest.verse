@@ -226,12 +226,12 @@ using {/Verse.org/Native}
         var Margin<public>:ui_margin = external {}
 
     @experimental
-    # Sets the size of the widget it is attached to, in centimeters: a preferred size, a smallest and a largest. Never exceeds the size the parent allows.
+    # Sets the size of the widget it is attached to, in centimeters: a preferred size, a smallest and a largest.
     size_constraint_component<native><epic_internal> := class<final_super>(component):
-        # Smallest width in centimeters, never exceeding the width the parent allows.
+        # Smallest width in centimeters. A container that shrinks its children horizontally stops at this width, even if the widget then overflows the container.
         var MinWidth<public>:float = external {}
 
-        # Smallest height in centimeters, never exceeding the height the parent allows.
+        # Smallest height in centimeters. A container that shrinks its children vertically stops at this height, even if the widget then overflows the container.
         var MinHeight<public>:float = external {}
 
         # Preferred width in centimeters, clamped by MinWidth and MaxWidth. If not set, the width comes from the content. Measured before any rotation.

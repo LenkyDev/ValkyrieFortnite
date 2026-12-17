@@ -23,4 +23,7 @@ NexusUtils<public> := module:
     # Returns true when running on the new Verse VM (VVM); false on legacy Blueprint VM (BPVM). Build-time decision; never changes at runtime.
     IsVVM<native><epic_internal>()<computes>:logic
 
+    # Returns how many calls to the Epic-authored function `Name` in `Qualifier` the Verse function report has counted. `Name` may omit the parameter list.
+    GetReportedFunctionCallCount<native><epic_internal>(Name:string, Qualifier:string)<transacts>:int
+
     StoreValueForAutomation<native><epic_internal>(Key:string, Value:string):void

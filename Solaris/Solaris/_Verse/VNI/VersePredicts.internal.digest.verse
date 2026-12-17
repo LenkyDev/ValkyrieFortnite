@@ -47,6 +47,8 @@ Predicts<public> := module:
 
     PredictsDebugSetClientExecutionLimits<native><epic_internal>(FrameBudgetSeconds:float, MaxLoopIterations:int)<transacts>:void
 
+    PredictsDebugSetClientHangThresholdSeconds<native><epic_internal>(Seconds:float)<transacts>:void
+
     PredictsDebugSetClientExecutionTimeOverride<native><epic_internal>(Seconds:float)<transacts>:void
 
     PredictsDebugSetCircuitBreakerParams<native><epic_internal>(Capacity:float, LeakRate:float)<transacts>:void

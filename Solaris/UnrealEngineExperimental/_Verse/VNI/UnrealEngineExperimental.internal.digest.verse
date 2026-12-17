@@ -11,6 +11,68 @@ Curves<public> := module:
     using {/UnrealEngine.com/Temporary/SpatialMath}
     using {/Verse.org/Colors}
     using {/Verse.org/SpatialMath}
+    # A bool console variable, found by its full `Name`. `Get` reads any bool cvar. `Register` creates one named `<Owner>.Verse.<Name>`, such as `MyGame.Verse.BoostEnabled`.
+    cvar_logic<native><epic_internal> := class<final>:
+        # The full console variable name, such as `MyGame.Verse.BoostEnabled`.
+        Name<native><epic_internal>:string
+
+        # Registers the cvar with normal flags, so the console, ini, -dpcvars and hotfixes can set it, including a value set before this call. Keeps the cvar and its current value when it already exists as a bool. Fails when `Name` is not `<Owner>.Verse.<Name>` or contains whitespace, '=', ',' or '@', or when the cvar exists with another type. A failing transaction never undoes the registration.
+        Register<native><epic_internal>(DefaultValue:logic, Help:string)<transacts><decides>:void
+
+        # Gets the value. Fails when the cvar does not exist, and fails with an error log when it is not a bool.
+        Get<native><epic_internal>()<decides><reads><predicts>:logic
+
+    # An int console variable, found by its full `Name`. `Get` reads any int cvar. `Register` creates one named `<Owner>.Verse.<Name>`, such as `MyGame.Verse.BallSpawnType`.
+    cvar_int<native><epic_internal> := class<final>:
+        # The full console variable name, such as `MyGame.Verse.BallSpawnType`.
+        Name<native><epic_internal>:string
+
+        # Registers the cvar with normal flags, so the console, ini, -dpcvars and hotfixes can set it, including a value set before this call. Keeps the cvar and its current value when it already exists as an int. Fails when `Name` is not `<Owner>.Verse.<Name>` or contains whitespace, '=', ',' or '@', when `DefaultValue` does not fit in 32 bits, or when the cvar exists with another type. A failing transaction never undoes the registration.
+        Register<native><epic_internal>(DefaultValue:int, Help:string)<transacts><decides>:void
+
+        # Gets the value. Fails when the cvar does not exist, and fails with an error log when it is not an int.
+        Get<native><epic_internal>()<decides><reads><predicts>:int
+
+    # A float console variable, found by its full `Name`. `Get` reads any float cvar. `Register` creates one named `<Owner>.Verse.<Name>`, such as `MyGame.Verse.BoostScale`.
+    cvar_float<native><epic_internal> := class<final>:
+        # The full console variable name, such as `MyGame.Verse.BoostScale`.
+        Name<native><epic_internal>:string
+
+        # Registers the cvar with normal flags, so the console, ini, -dpcvars and hotfixes can set it, including a value set before this call. Keeps the cvar and its current value when it already exists as a float. Fails when `Name` is not `<Owner>.Verse.<Name>` or contains whitespace, '=', ',' or '@', when `DefaultValue` is not a finite 32-bit float, or when the cvar exists with another type. A failing transaction never undoes the registration.
+        Register<native><epic_internal>(DefaultValue:float, Help:string)<transacts><decides>:void
+
+        # Gets the value. Fails when the cvar does not exist, and fails with an error log when it is not a float.
+        Get<native><epic_internal>()<decides><reads><predicts>:float
+
+    # A string console variable, found by its full `Name`. `Get` reads any string cvar. `Register` creates one named `<Owner>.Verse.<Name>`, such as `MyGame.Verse.ArenaName`.
+    cvar_string<native><epic_internal> := class<final>:
+        # The full console variable name, such as `MyGame.Verse.ArenaName`.
+        Name<native><epic_internal>:string
+
+        # Registers the cvar with normal flags, so the console, ini, -dpcvars and hotfixes can set it, including a value set before this call. Keeps the cvar and its current value when it already exists as a string. Fails when `Name` is not `<Owner>.Verse.<Name>` or contains whitespace, '=', ',' or '@', or when the cvar exists with another type. A failing transaction never undoes the registration.
+        Register<native><epic_internal>(DefaultValue:string, Help:string)<transacts><decides>:void
+
+        # Gets the value. Fails when the cvar does not exist, and fails with an error log when it is not a string.
+        Get<native><epic_internal>()<decides><reads><predicts>:string
+
+    # Module import path: /UnrealEngine.com/Temporary/Diagnostics/ConsoleVariables
+    # Reads console variables by name, with no cvar object: for a one-off read or a name built at runtime. A nested module so these names can't clash with the cvar helpers some game modules already define.
+    ConsoleVariables<epic_internal> := module:
+        # Succeeds when the cvar `Name` exists and is enabled: a true bool, a non-zero int or float, or a string such as "true" or "1". Fails when it is not enabled or does not exist.
+        IsCVarEnabled<native><epic_internal>(Name:string)<decides><reads><predicts>:void
+
+        # Gets the bool cvar `Name`. Fails when it does not exist, and fails with an error log when it is not a bool.
+        GetCVarAsLogic<native><epic_internal>(Name:string)<decides><reads><predicts>:logic
+
+        # Gets the int cvar `Name`. Fails when it does not exist, and fails with an error log when it is not an int.
+        GetCVarAsInt<native><epic_internal>(Name:string)<decides><reads><predicts>:int
+
+        # Gets the float cvar `Name`. Fails when it does not exist, and fails with an error log when it is not a float.
+        GetCVarAsFloat<native><epic_internal>(Name:string)<decides><reads><predicts>:float
+
+        # Gets the string cvar `Name`. Fails when it does not exist, and fails with an error log when it is not a string.
+        GetCVarAsString<native><epic_internal>(Name:string)<decides><reads><predicts>:string
+
     # Enumerated presets for policies describing a desired draw duration.
     debug_draw_duration_policy<native><public> := enum:
         SingleFrame
@@ -111,7 +173,7 @@ Curves<public> := module:
         Channel<native><public>:subtype(log_channel)
 
         # Sets the default log level of the displayed message. See log_level enum for more info on log levels. Defaults to log_level.Normal.
-        DefaultLevel<native><public>:log_level = external {}
+        DefaultLevel<native><predicts><public>:log_level = external {}
 
         @available {MinUploadedAtFNVersion := 4000}
         # Sets the current debug diagnostic display `Color` that will be applied to all future Print calls. By default, `Color` is `NamedColors.White`, Only used if Duration is greater than `0.0`.
@@ -122,7 +184,7 @@ Curves<public> := module:
         Duration<native><epic_internal>:float = external {}
 
         # Print `Message` using the given log level.
-        (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<public>(Message:string, ?Level:log_level = external {})<computes>:void = external {}
+        (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<public>(Message:string, ?Level:log_level = external {})<computes><predicts>:void = external {}
 
         # Print `Message` using the given log level.
         (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<epic_internal>(Message:message, ?Level:log_level = external {})<reads>:void = external {}

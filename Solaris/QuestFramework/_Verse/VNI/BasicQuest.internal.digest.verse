@@ -6,7 +6,6 @@ using {/Verse.org/Native}
     using {/Verse.org/Presentation}
     using {/Verse.org/Assets}
     using {/Verse.org/Simulation}
-    using {/Verse.org/SceneGraph}
     using {/Verse.org}
     # A quest that auto-completes when its `Objective` is or becomes `Complete`, and grants its `Rewards` once over the quest's live memberships on a succeeding completion.
     # Represents the "Do X, Get Y" paradigm for goal setting: for example, pick up 5 apples, where each apple picked up adds progress, and on completion a reward is distributed to the participants set to receive.
@@ -40,8 +39,6 @@ using {/Verse.org/Native}
 
         # Writes `Rewards` and refreshes what this quest shows in the quest UI.
         SetRewards<override><native><final>(InRewards:[]quest_reward)<transacts>:void
-
-        RouteSetAnchor<native_callable><epic_internal>(InObjective:(/Verse.org:)Progression.objective, InAnchor:entity)<transacts>:void = external {}
 
         RouteAddContributor<native_callable><epic_internal>(InObjective:(/Verse.org:)Progression.objective, Agent:agent)<transacts>:void = external {}
 

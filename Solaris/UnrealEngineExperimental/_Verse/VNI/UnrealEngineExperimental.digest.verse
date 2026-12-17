@@ -110,10 +110,10 @@ Curves<public> := module:
         Channel<native><public>:subtype(log_channel)
 
         # Sets the default log level of the displayed message. See log_level enum for more info on log levels. Defaults to log_level.Normal.
-        DefaultLevel<native><public>:log_level = external {}
+        DefaultLevel<native><predicts><public>:log_level = external {}
 
         # Print `Message` using the given log level.
-        (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<public>(Message:string, ?Level:log_level = external {})<computes>:void = external {}
+        (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<public>(Message:string, ?Level:log_level = external {})<computes><predicts>:void = external {}
 
         # Print `Message` diagnostic using the given log level.
         (/UnrealEngine.com/Temporary/Diagnostics/log:)Print<public>(Message:diagnostic, ?Level:log_level = external {})<computes>:void = external {}

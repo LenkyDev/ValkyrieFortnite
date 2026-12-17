@@ -33,6 +33,10 @@
 		{
 			"Name": "EpicGamesTemporary",
 			"Enabled": true
+		},
+		{
+			"Name": "VerseDevices",
+			"Enabled": true
 		}
 	]
 }

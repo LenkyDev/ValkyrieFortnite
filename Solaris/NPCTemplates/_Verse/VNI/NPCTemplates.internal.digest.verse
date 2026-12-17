@@ -102,12 +102,21 @@ wildlife_cosmetic_template<native><epic_internal> := class<concrete>(entity):
     @field("Components")
     MeshComponent<native><epic_internal>:mesh_component = external {}
 
+@available {MinUploadedAtFNVersion := 4400}
+@experimental
+# The saddle entity prefab that lets a character ride a creator customizable wildlife
+wildlife_saddle_template<native><epic_internal> := class<concrete>(entity):
+    @field("Components")
+    RideableComponent<native><epic_internal>:fort_rideable_component = external {}
+
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
 # The entity prefab for a creator customizable wildlife
 wildlife_template<native><epic_internal> := class<concrete>(npc_template):
-    @field("Components")
-    RideableComponent<native><epic_internal>:?fort_rideable_component = external {}
+    @field("OwnedEntities")
+    @available {MinUploadedAtFNVersion := 4400}
+    # Set to make this wildlife rideable.
+    Saddle<native><epic_internal>:?wildlife_saddle_template = external {}
 
     @field("Components")
     TameableComponent<native><epic_internal>:?fort_tameable_component = external {}

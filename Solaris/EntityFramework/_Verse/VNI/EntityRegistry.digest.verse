@@ -9,7 +9,7 @@
 
 # Finds all components attached to descendant entities to and including `InEntity` of type `component_type`.
 # The order of the returned components is unspecified and subject to change.
-(InEntity:entity).FindDescendantComponents<native><public>(component_type:castable_subtype(component))<transacts>:generator(component_type)
+(InEntity:entity).FindDescendantComponents<native><public>(component_type:castable_subtype(component))<transacts><predicts>:generator(component_type)
 
 # Finds all ancestor entities to `InEntity` of type `entity_type`.
 # The order of the returned entities is unspecified and subject to change.
@@ -21,4 +21,4 @@
 
 # Finds all components attached to ancestor entities to `InEntity` of type `component_type`.
 # The order of the returned components is unspecified and subject to change.
-(InEntity:entity).FindAncestorComponents<native><public>(component_type:castable_subtype(component))<transacts>:generator(component_type)
+(InEntity:entity).FindAncestorComponents<native><public>(component_type:castable_subtype(component))<transacts><predicts>:generator(component_type)

@@ -722,6 +722,20 @@ Playspaces<public> := module:
     # Returns an associated `fort_playspace` for this entity.  * Fails if this entity is not in the scene, and therefore not associated with a playspace.
     (InEntity:entity).GetPlayspaceForEntity<native><public>()<transacts><decides>:fort_playspace
 
+    # How the current island's publisher relates to Epic. Open so new publisher categories can be added later; callers must handle unrecognized values.
+    island_publishing_party<native><epic_internal> := enum<open>:
+        # No link data is available, e.g. editor/PIE sessions, sessions without a matchmaking assignment, or on clients before the game state's session info replicates.
+        Unknown
+        # Created by Epic or an Epic first-party publishing account.
+        FirstParty
+        # Not Epic-created, but flagged as a second-party partner experience.
+        SecondParty
+        # Not Epic-created and not flagged as second-party.
+        ThirdParty
+
+    # Returns the `island_publishing_party` of the island `InEntity` is in.
+    (InEntity:entity).GetIslandPublishingParty<native><epic_internal>()<reads>:island_publishing_party
+
 # Module import path: /Fortnite.com/FortSafeZone
 FortSafeZone<public> := module:
     using {/Verse.org/Native}

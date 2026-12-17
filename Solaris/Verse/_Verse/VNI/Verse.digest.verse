@@ -128,7 +128,7 @@ Verse<public> := module:
     operator'+'<public>(Lhs:string, Rhs:diagnostic)<computes>:diagnostic = external {}
 
     # Converts any Verse value into an opaque diagnostic message.
-    ToDiagnostic<native><public>(Value:any)<reads>:diagnostic
+    ToDiagnostic<native><public>(Value:any)<reads><predicts>:diagnostic
 
     # Implemented by classes whose instances have limited lifetimes.
     disposable<native><public> := interface:
@@ -147,7 +147,7 @@ Verse<public> := module:
         @available {MinUploadedAtFNVersion := 4100}
         @experimental
         # Linear interpolation function. `Linear` animations move at a constant speed.
-        Linear<native_callable><public>(Value:float)<reads>:float = external {}
+        Linear<native_callable><public>(Value:float)<reads><predicts>:float = external {}
 
         @available {MinUploadedAtFNVersion := 4100}
         @experimental
@@ -181,7 +181,7 @@ Verse<public> := module:
         IsEnabled<public>()<transacts><decides>:void
 
     # Halts the Verse runtime with error `Message`.
-    Err<native><public>(Message:string)<computes>:false
+    Err<native><public>(Message:string)<computes><predicts>:false
 
     # A *recurring*, successively signaled parametric `event` with a `payload` allowing a simple mechanism to coordinate between concurrent tasks.
     event<native><public>(t:type) := class(signalable(t), awaitable(t), @available {MinUploadedAtFNVersion := 4300} listenable(t)):
@@ -209,28 +209,28 @@ Verse<public> := module:
 
     # Returns the smallest `int` that is greater than or equal to `Val`.
     # Fails if `not IsFinite(Val)`.
-    Ceil<native><public>(Val:float)<decides><reads>:int
+    Ceil<native><public>(Val:float)<decides><reads><predicts>:int
 
     # Returns the largest `int` that is less than or equal to `Val`.
     # Fails if `not IsFinite(Val)`.
-    Floor<native><public>(Val:float)<decides><reads>:int
+    Floor<native><public>(Val:float)<decides><reads><predicts>:int
 
     # Returns `Val` rounded to the nearest `int`. When the fractional part of `Val` is `0.5`, rounds to the nearest *even* `int` (per the IEEE-754 default rounding mode).
     # Fails if `not IsFinite(Val)`.
-    Round<native><public>(Val:float)<decides><reads>:int
+    Round<native><public>(Val:float)<decides><reads><predicts>:int
 
     # Returns the `int` that equals `Val` without the fractional part.
     # Fails if `not IsFinite(val)`.
-    Int<native><public>(Val:float)<decides><reads>:int
+    Int<native><public>(Val:float)<decides><reads><predicts>:int
 
     # Makes a `string` representation of `Val`.
-    ToString<native><public>(Val:float)<reads>:string
+    ToString<native><public>(Val:float)<reads><predicts>:string
 
     # Returns the number of seconds since January 1, 1970 UTC, ignoring leap seconds. I.e, this function implements Unix time. This function always returns the same value within the same transaction.
     GetSecondsSinceEpoch<native><public>()<reads>:float
 
     # Makes a printable `string` representation of `Val`.
-    ToString<native><public>(Val:int)<computes>:string
+    ToString<native><public>(Val:int)<computes><predicts>:string
 
     # Implemented by classes whose instances can become invalid at runtime.
     invalidatable<native><public> := interface(disposable):
@@ -293,113 +293,113 @@ Verse<public> := module:
 
     # Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings.
     # Returns the median of `Val`, `A`, and `B`, such that comparisons with `NaN` operate as if `NaN > +Inf`.
-    Clamp<public>(Val:float, A:float, B:float)<computes>:float = external {}
+    Clamp<public>(Val:float, A:float, B:float)<computes><predicts>:float = external {}
 
     @rtfm_always_open
     # Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings.
     # Returns the median of `Val`, `A`, and `B`.
-    Clamp<native><public>(Val:int, A:int, B:int)<computes>:int
+    Clamp<native><public>(Val:int, A:int, B:int)<computes><predicts>:int
 
     # Returns the minimum of `X` and `Y`.
-    Min<public>(X:int, Y:int)<computes>:int = external {}
+    Min<public>(X:int, Y:int)<computes><predicts>:int = external {}
 
     # Returns the maximum of `X` and `Y`.
-    Max<public>(X:int, Y:int)<computes>:int = external {}
+    Max<public>(X:int, Y:int)<computes><predicts>:int = external {}
 
     # Returns the minimum of `X` and `Y` unless either are `NaN`.
     # Returns `NaN` if either `X` or `Y` are `NaN`.
-    Min<public>(X:float, Y:float)<computes>:float = external {}
+    Min<public>(X:float, Y:float)<computes><predicts>:float = external {}
 
     # Returns the maximum of `X` and `Y` unless either are `NaN`.
     # Returns `NaN` if either `X` or `Y` are `NaN`.
-    Max<public>(X:float, Y:float)<computes>:float = external {}
+    Max<public>(X:float, Y:float)<computes><predicts>:float = external {}
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the square root of `X` if `X >= 0.0`.
     # Returns `NaN` if `X < 0.0`.
-    Sqrt<native><public>(X:float)<reads>:float
+    Sqrt<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the sine of `X`, where `X` is interpreted as a value in radians, if `IsFinite[X]`.
     # Returns `NaN` if `not IsFinite[X]`.
-    Sin<native><public>(X:float)<reads>:float
+    Sin<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the cosine of `X`, where `X` is interpreted as a value in radians, if `IsFinite[X]`.
     # Returns `NaN` if `not IsFinite[X]`.
-    Cos<native><public>(X:float)<reads>:float
+    Cos<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the tangent of `X`, where `X` is interpreted as a value in radians, if `IsFinite[X]`.
     # Returns `NaN` if `not IsFinite[X]`.
-    Tan<native><public>(X:float)<reads>:float
+    Tan<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse sine (arcsine) of `X` as a value in radians if `-1.0 <= X <= 1.0`.
-    ArcSin<native><public>(X:float)<reads>:float
+    ArcSin<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse cosine (arccosine) of `X` as a value in radians if `-1.0 <= X <= 1.0`.
-    ArcCos<native><public>(X:float)<reads>:float
+    ArcCos<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse tangent (arctangent) of `X` as a value in radians such that:`-PiFloat/2.0 <= ArcTan(x) <= PiFloat/2.0`.
-    ArcTan<native><public>(X:float)<reads>:float
+    ArcTan<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the angle in radians at the origin between a ray pointing to `(X, Y)` and the positive `X` axis such that `-PiFloat < ArcTan(Y, X) <= PiFloat`.
     # Returns `0.0` if `X=0.0 and Y=0.0`.
-    ArcTan<native><public>(Y:float, X:float)<reads>:float
+    ArcTan<native><public>(Y:float, X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the hyperbolic sine of `X`.
-    Sinh<native><public>(X:float)<reads>:float
+    Sinh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the hyperbolic cosine of `X`.
-    Cosh<native><public>(X:float)<reads>:float
+    Cosh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the hyperbolic tangent of `X`.
-    Tanh<native><public>(X:float)<reads>:float
+    Tanh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse hyperbolic sine of `X` if `IsFinite(X)`.
-    ArSinh<native><public>(X:float)<reads>:float
+    ArSinh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse hyperbolic cosine of `X` if `1.0 <= X`.
-    ArCosh<native><public>(X:float)<reads>:float
+    ArCosh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the inverse hyperbolic tangent of `X` if `IsFinite(X)`.
-    ArTanh<native><public>(X:float)<reads>:float
+    ArTanh<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns `A` to the power of `B`.
-    Pow<native><public>(A:float, B:float)<reads>:float
+    Pow<native><public>(A:float, B:float)<reads><predicts>:float
 
     # Returns `X` if `X` is finite.
     # Fails if `X` is one of:`
     #  * `+Inf`
     #  * `-Inf`
     #  * `NaN`
-    (X:float).IsFinite<public>()<computes><decides>:float = external {}
+    (X:float).IsFinite<public>()<computes><decides><predicts>:float = external {}
 
     @rtfm_always_open
     # Returns the quotient `X/Y` as defined by Euclidean division, i.e.:
@@ -407,52 +407,52 @@ Verse<public> := module:
     #  * `Quotient[X/Y] = Ceil[X/Y]` when `Y < 0`
     #  * `Quotient[X/Y] * Y + Mod[X,Y] = X`
     # Fails if `Y = 0`.
-    Quotient<native><public>(X:int, Y:int)<computes><decides>:int
+    Quotient<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 
     @rtfm_always_open
     # Returns the remainder of `X/Y` as defined by Euclidean division, i.e.:
     #  * `Mod[X,Y] = X - Quotient(X/Y)*Y`
     #  * `0 <= Mod[X,Y] < Abs(Y)`
     # Fails if `Y=0`.
-    Mod<native><public>(X:int, Y:int)<computes><decides>:int
+    Mod<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the natural exponent of `X`.
-    Exp<native><public>(X:float)<reads>:float
+    Exp<native><public>(X:float)<reads><predicts>:float
 
     @vm_no_effect_token
     @rtfm_always_open
     # Returns the natural logarithm of `X`.
-    Ln<native><public>(X:float)<reads>:float
+    Ln<native><public>(X:float)<reads><predicts>:float
 
     # Returns the base `B` logarithm of `X`.
-    Log<public>(B:float, X:float)<reads>:float = external {}
+    Log<public>(B:float, X:float)<reads><predicts>:float = external {}
 
     @vm_no_effect_token
     @rtfm_always_open
     # Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite.
     # Returns `From*(1 - Parameter) + To*Parameter`.
-    Lerp<native><public>(From:float, To:float, Parameter:float)<reads>:float
+    Lerp<native><public>(From:float, To:float, Parameter:float)<reads><predicts>:float
 
     # Returns the sign of `Val`:
     #   * `1` if `Val > 0`
     #  * `0` if `Val = 0`
     #  * `-1` if `Val < 0`
-    Sgn<public>(Val:int)<computes>:int = external {}
+    Sgn<public>(Val:int)<computes><predicts>:int = external {}
 
     # Returns the sign of `Val`:
     #  * `1.0` if `Val > 0.0`
     #  * `0.0` if `Val = 0.0`
     #  * `-1.0` if `Val < 0.0`
     #  * `NaN` if `Val = NaN`
-    Sgn<public>(Val:float)<computes>:float = external {}
+    Sgn<public>(Val:float)<computes><predicts>:float = external {}
 
     # Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`.
-    (Val:float).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}
+    (Val:float).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides><predicts>:void = external {}
 
     # Succeeds if `Val1` and `Val2` are within `AbsoluteTolerance` of each other.
-    IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<computes><decides>:void = external {}
+    IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<computes><decides><predicts>:void = external {}
 
     @available {MinUploadedAtFNVersion := 3800}
     # Implemented by classes that provide a result for an operation, which can fail or be successful
@@ -485,13 +485,13 @@ Verse<public> := module:
         Signal<native_callable><public>(Val:payload):void
 
     # Makes a `string` by concatenating `Separator` between the elements of `Strings`.
-    Join<native><public>(Strings:[]string, Separator:string)<computes>:string
+    Join<native><public>(Strings:[]string, Separator:string)<computes><predicts>:string
 
     # Returns `String` without modification.
-    ToString<public>(String:string)<computes>:string = external {}
+    ToString<public>(String:string)<computes><predicts>:string = external {}
 
     # Makes a `string` from `Character`.
-    ToString<native><public>(Character:char)<computes>:string
+    ToString<native><public>(Character:char)<computes><predicts>:string
 
     # A parametric interface implemented by events with a `payload` that can be subscribed to.
     # Matched with `signalable.`

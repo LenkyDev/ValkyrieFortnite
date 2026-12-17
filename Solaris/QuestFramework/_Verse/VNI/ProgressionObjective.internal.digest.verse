@@ -3,7 +3,6 @@ using {/Verse.org/Native}
 @available {MinUploadedAtFNVersion := 4300}
 # Module import path: /Verse.org/Progression
 Progression<public> := module:
-    using {/Verse.org/SceneGraph}
     using {/Verse.org/Simulation}
     # Implemented by types that hold an `objective`.
     has_objective<native><public> := interface:
@@ -37,14 +36,6 @@ Progression<public> := module:
         # Contributing agents, one record per `AddContributor` call.
         # Write them through `AddContributor` / `RemoveContributor`.
         var<protected> Contributors<native><public>:[]agent = external {}
-
-    # Implement on an objective whose activation-scoped registrations belong to a scene entity; container objectives implement it as a pass-through to their children.
-    has_objective_anchor<native><epic_internal> := interface:
-        # Records 'InAnchor' as the entity this objective's activation-scoped registrations belong to; a later call re-anchors the next activation. An override replaces this body, so it must write Anchor itself.
-        SetAnchor<native_callable><epic_internal>(InAnchor:entity)<transacts>:void = external {}
-
-        # The anchor recorded by SetAnchor, or false when none has been set. Write it with SetAnchor.
-        var<protected> Anchor<native><epic_internal>:?entity = external {}
 
     # Returned when an objective lifecycle call cannot be honored.
     objective_error<native><public> := class<abstract><computes><castable>:

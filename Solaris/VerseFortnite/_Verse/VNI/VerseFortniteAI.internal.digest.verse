@@ -150,14 +150,14 @@ AI<public> := module:
 
     # Bridge between a Scene Graph entity and the Fortnite AI pawn that simulates it.
     fort_npc_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface):
-        @editable
+        @editable {EpicOnly := true}
         # AI spawner data to spawn the interop actor
         SpawnerData<native><epic_internal>:?ai_spawner_data = external {}
 
-        @editable
+        @editable {EpicOnly := true}
         HasCosmetic<native><epic_internal>:logic = external {}
 
-        @editable
+        @editable {EpicOnly := true}
         # Anim instance class to apply to the interop pawn alongside the avatar mesh. Leave unset to keep the animation blueprint the pawn was authored with.
         CosmeticAnimClass<native><epic_internal>:?anim_instance_class = external {}
 
@@ -165,6 +165,7 @@ AI<public> := module:
         # Behavior to run while the character is possessed by an agent
         var<private> NPCBehavior<native><public>:?npc_behavior = external {}
 
+        # Update the current behavior of the character.
         SetNPCBehavior<native><public>(NewNPCBehavior:npc_behavior)<transacts>:void
 
         HandlePawnLinked<override><native>(Info:pawn_linked_info):void
@@ -173,26 +174,28 @@ AI<public> := module:
 
         OnEndSimulation<override><final>():void = external {}
 
-    @available {MinUploadedAtFNVersion := 4300}
+    @available {MinUploadedAtFNVersion := 4400}
     @experimental
-    # Controls whether a wildlife can be ridden. Enable or disable this component to allow or block riding.
-    fort_rideable_component<native><epic_internal> := class<final_super><epic_internal>(component, pawn_interop_interface, enableable):
-        HandlePawnLinked<override><native>(Info:pawn_linked_info):void
+    # Lets a character ride a wildlife. Place it on a saddle entity under the wildlife entity.
+    #  The rider is the occupant: OccupiedEvent fires when a character starts riding and VacatedEvent when it stops.
+    #  Enable or disable this component to allow or block riding.
+    fort_rideable_component<native><epic_internal> := class<final_super><epic_internal>(occupancy_component):
+        OnBeginSimulation<override><native>():void
 
-        # Allows this creature to be ridden if its skeleton supports it.
-        Enable<override><native>():void
+        OnEndSimulation<override><native>():void
 
-        # Prevents this creature from being ridden.
-        Disable<override><native>():void
+        DrivePossessOnRide<native_callable><epic_internal>(InAgent:agent):void = external {}
 
-        # Succeeds if this creature can be ridden, fails otherwise.
-        IsEnabled<override><native>()<transacts><decides>:void
+        DrivePossessOnDismount<native_callable><epic_internal>():void = external {}
 
-        # Signaled when a character starts riding this creature. Sends the ridden entity and the rider entity.
-        RideEvent<native><epic_internal>:listenable(tuple(entity, entity)) = external {}
+        # Makes NewOccupant's pawn ride this wildlife as the primary rider. Server-only.
+        #  Fails on clients, if the riding game feature is not loaded, or if the riding system refuses the ride.
+        #  Occupant and OccupiedEvent follow when the riding system reports the new rider, for players and bots.
+        CommitOccupy<native><override>(NewOccupant:entity)<transacts><decides>:void
 
-        # Signaled when a character stops riding this creature. Sends the rider entity.
-        DismountEvent<native><epic_internal>:listenable(entity) = external {}
+        # Makes FormerOccupant's pawn dismount. Server-only, like CommitOccupy.
+        #  Occupant clears and VacatedEvent fires when the riding system reports the dismount.
+        CommitVacate<native><override>(FormerOccupant:entity)<transacts>:void
 
     @available {MinUploadedAtFNVersion := 4300}
     @experimental

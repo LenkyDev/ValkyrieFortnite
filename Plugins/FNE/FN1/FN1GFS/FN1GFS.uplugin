@@ -10,7 +10,7 @@
 	"BuiltInAutoLoad": false,
 	"BuiltInAutoActivate": false,
 	"EditorCustomVirtualPath": "FNE/FN1",
-	"FortReleaseVersion": "44.00",
+	"FortReleaseVersion": "44.10",
 	"VerseVersion": 0,
 	"IsGameFeatureSet": true,
 	"InstallItem": {
@@ -71,6 +71,11 @@
 			"Optional": true
 		},
 		{
+			"Name": "ClawsyL_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "CosmeticShoes",
 			"Enabled": true,
 			"Optional": true
@@ -98,6 +103,11 @@
 		},
 		{
 			"Name": "Drome_Assets",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Dvoyager_Bound",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -170,6 +180,16 @@
 			"Optional": true
 		},
 		{
+			"Name": "Hera_SharedRefs_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Hera_TestMaps_Bound",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "IceC_Bound",
 			"Enabled": true,
 			"Optional": true
@@ -195,7 +215,27 @@
 			"Optional": true
 		},
 		{
+			"Name": "LodeSwanObjectiveGameplay",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
 			"Name": "MatchMistMapContent",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OmegaEntrustArmoryGameplay",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OmegaEntrustMapContent",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "OutageFog",
 			"Enabled": true,
 			"Optional": true
 		},
@@ -262,6 +302,11 @@
 		},
 		{
 			"Name": "RReels_Assets",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "SecretB_Bound",
 			"Enabled": true,
 			"Optional": true
 		},

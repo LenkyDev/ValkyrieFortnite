@@ -4,170 +4,14 @@ using {/Verse.org/Native}
 # Module import path: /UnrealEngine.com/ProgressionCoreTests
 ProgressionCoreTests<public> := module:
     using {/Verse.org/StateMachine}
+    using {/Verse.org/SceneGraph}
+    using {/Verse.org/Simulation}
     using {/Verse.org/Presentation}
     using {/Verse.org/Assets}
-    using {/Verse.org/SceneGraph}
     using {/Verse.org}
-    using {/Verse.org/Simulation}
     using {/UnrealEngine.com}
-    BasicLevelTestReason<localizes><epic_internal>:message = external {}
-
-    @experimental
     @hide_in_editor
-    test_basic_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
-
-
-    @experimental
-    @hide_in_editor
-    test_repeating_default_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
-        Level<override>:(/Verse.org:)Progression.progression_level = external {}
-
-    @experimental
-    @hide_in_editor
-    test_other_basic_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
-
-
-    @experimental
-    @hide_in_editor
-    test_level_broadcast_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
-        TargetLevel<override>:int = external {}
-
-    @experimental
-    @hide_in_editor
-    test_level_requirement<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level_requirement):
-        var Passes<epic_internal>:logic = external {}
-
-        Evaluate<override>()<decides><reads>:void = external {}
-
-        GetReason<override>()<reads>:message = external {}
-
-    @experimental
-    @hide_in_editor
-    test_level_reward<epic_internal> := class((/UnrealEngine.com:)Progression.quest_reward):
-        var GrantCallCount<epic_internal>:int = external {}
-
-        var LastRecipientCount<epic_internal>:int = external {}
-
-        OnGrant<override>(Memberships:[](/Verse.org:)Progression.quest_membership)<transacts>:void = external {}
-
-    @experimental
-    @hide_in_editor
-    test_xp_conditional<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional):
-        OnInitialization<override>(ContextAnchor:entity):void = external {}
-
-        OnInvalidation<override>():void = external {}
-
-        OnParticipantAdded<override>(Participant:entity):void = external {}
-
-        OnParticipantRemoved<override>(Participant:entity):void = external {}
-
-        OnForceExecute<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
-
-    @experimental
-    @hide_in_editor
-    test_xp_message<epic_internal> := class(scene_event, (/UnrealEngine.com:)Progression.has_xp_amount):
-        XPAmount<epic_internal>:int = external {}
-
-        GetXPAmount<override>()<reads>:int = external {}
-
-    @experimental
-    @hide_in_editor
-    test_xp_message_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional_verbs):
-        VerbMessageTypes<override>:[]subtype(scene_event) = external {}
-
-    @experimental
-    @hide_in_editor
-    basic_level_test_component<native><epic_internal> := class<final_super>(component):
-        TestPlayer<native><epic_internal>:player
-
-        ForceXPExecution<epic_internal>:subscribable_event_intrnl((/UnrealEngine.com:)Progression.gameplay_conditional_context) = external {}
-
-        var MaybeTickReward<epic_internal>:?test_level_reward = external {}
-
-        var MaybeObservedBundle<epic_internal>:?test_basic_level = external {}
-
-        var MaybeObservedParticipant<epic_internal>:?(/Verse.org:)Progression.agent_quest_participant = external {}
-
-        var CapturedGrantSourceIsPlayer<epic_internal>:[]logic = external {}
-
-        var MaybeBroadcastHandle<epic_internal>:?(/UnrealEngine.com:)Progression.gameplay_conditional_listener_handle = external {}
-
-        var LevelBroadcastCount<epic_internal>:int = external {}
-
-        OnLevelBroadcast<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
-
-        OnXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
-
-        GetObservedLevel<native_callable><epic_internal>():?(/Verse.org:)Progression.progression_level = external {}
-
-        GetObservedBundle<native_callable><epic_internal>():?(/UnrealEngine.com:)Progression.Levels.basic_level = external {}
-
-        MakeTestReward<epic_internal>()<transacts>:test_level_reward = external {}
-
-        MakeLevel<epic_internal>(Steps:[]int)<transacts>:(/Verse.org:)Progression.progression_level = external {}
-
-        TEST_BasicLevel_XPSourceFeedsLevel<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_GatesPushCap<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RewardWatermarkPaysOncePerLevel<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupLevelEventPayout<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_VerifyLevelEventPayout<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_ParticipantEnrollsOnceAndLeaves<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_MessageAmountOverridesRowXP<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_VerifyGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_VerifyLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_VerbMessagePaysEnrolledAuthorOnly<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RestoreDoesNotRePayRewards<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RestoreStaleWatermarkPaysMissedRewards<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RestoreThenGateKeepsPaidRewardsPaid<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RestoreProgressPolicy<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RestoreProgressChecksClass<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupRegisteredBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupObservedBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_GrantObservedXP<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RemoveObservedParticipant<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_DeactivateObservedBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_ReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_ReAddObservedParticipant<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_DeactivateThenReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_SetupControllerlessBundle<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_ExcessRoundTripsThroughRecord<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_RepeatingLevelRewardsPayPastTheMap<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_DelayedApplyPaysWatermarkOnce<native_callable><epic_internal>():logic = external {}
-
-        TEST_BasicLevel_FieldDefaultRepeatingLevelDerivesPastCurve<native_callable><epic_internal>():logic = external {}
-
-    @hide_in_editor
-    manager_less_probe_objective<native><epic_internal> := class((/UnrealEngine.com:)Progression.progress_objective, (/Verse.org:)Progression.has_objective_contributors, (/Verse.org:)Progression.has_objective_anchor, has_icon, has_description):
+    manager_less_probe_objective<native><epic_internal> := class((/UnrealEngine.com:)Progression.progress_objective, (/Verse.org:)Progression.has_objective_contributors, has_icon, has_description):
         var OnActivateCallCount<native><epic_internal>:int = external {}
 
         var LastActivationContextWasSet<native><epic_internal>:logic = external {}
@@ -236,8 +80,6 @@ ProgressionCoreTests<public> := module:
 
         MakeProbeObjective<epic_internal>(RequiredProgress:float)<transacts>:manager_less_probe_objective = external {}
 
-        MakeQuestWithReward<epic_internal>(Objective:(/Verse.org:)Progression.objective, Reward:(/UnrealEngine.com:)Progression.quest_reward)<transacts>:progression_test_quest = external {}
-
         TEST_E2E_ManagerLess_InternalFlow_ProgressToGrant<native_callable><epic_internal>():logic = external {}
 
         TEST_E2E_ManagerLess_NoContext_ConditionalRegistersOnJoinedContributor<native_callable><epic_internal>():logic = external {}
@@ -251,6 +93,144 @@ ProgressionCoreTests<public> := module:
         OnParticipantCompleted<epic_internal>(Data:(/Verse.org:)Progression.quest_membership_complete_event_data)<transacts>:void = external {}
 
     @hide_in_editor
+    test_reward_cheat_other_recipient<epic_internal> := class((/Verse.org:)Progression.entity_progression_reward_recipient):
+
+
+    @hide_in_editor
+    progression_core_reward_cheat_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybePlayerTrack<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeOtherTrack<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeOtherClassTrack<epic_internal>:?test_other_progression_level_track = external {}
+
+        var MaybePlayerCollection<epic_internal>:?test_reward_unlock_collection = external {}
+
+        var MaybeOtherCollection<epic_internal>:?test_reward_unlock_collection = external {}
+
+        var MaybePlayerUnlock<epic_internal>:?test_reward_unlock = external {}
+
+        var MaybeOtherUnlock<epic_internal>:?test_reward_unlock = external {}
+
+        var MaybeLevelReward<epic_internal>:?test_counting_progression_reward = external {}
+
+        var MaybeRefusingLevelReward<epic_internal>:?test_counting_progression_reward = external {}
+
+        OtherClassTrackXP<epic_internal>()<reads>:int = external {}
+
+        ReceivedGrantCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        TEST_ProgressionCoreRewardCheat_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_EnrollPlayer<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_AddSecondTrack<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_ReachLevelTwo<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyXPPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyOtherPlayerXPPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyNothingPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyUnlockOpened<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyUnlockLocked<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyLevelRewardPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyLevelRewardPaidToOtherPlayerAlone<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionCoreRewardCheat_VerifyLevelPaidByCheatAndByCrossing<native_callable><epic_internal>():logic = external {}
+
+    RewardGrantViewDisplayLevelName<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayLevelDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayLevelShortDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockName<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockShortDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayXPRewardName<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayXPRewardDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayXPRewardShortDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockRewardName<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockRewardDescription<localizes><epic_internal>:message = external {}
+
+    RewardGrantViewDisplayUnlockRewardShortDescription<localizes><epic_internal>:message = external {}
+
+    @hide_in_editor
+    test_grant_view_display_progression_level<epic_internal> := class((/Verse.org:)Progression.progression_level, has_description):
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+    @hide_in_editor
+    test_grant_view_display_unlock<epic_internal> := class((/Verse.org:)Progression.unlock, has_description):
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+    @hide_in_editor
+    test_grant_view_display_xp_progression_reward<epic_internal> := class((/UnrealEngine.com:)Progression.xp_progression_reward, has_description):
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+    @hide_in_editor
+    test_grant_view_display_unlock_progression_reward<epic_internal> := class((/UnrealEngine.com:)Progression.Unlocks.unlock_progression_reward, has_description):
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+    @hide_in_editor
+    progression_core_reward_grant_view_display_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        GrantToPlayer<epic_internal>(Reward:(/Verse.org:)Progression.progression_reward):logic = external {}
+
+        TEST_RewardGrantViewDisplay_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_RewardGrantViewDisplay_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_RewardGrantViewDisplay_GrantXPIntoDisplayLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_RewardGrantViewDisplay_GrantXPIntoPlainLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_RewardGrantViewDisplay_GrantUnlockOfDisplayUnlock<native_callable><epic_internal>():logic = external {}
+
+        TEST_RewardGrantViewDisplay_GrantUnlockOfPlainUnlock<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
     test_ecosystem_entitlement<native><epic_internal> := class((/UnrealEngine.com:)Progression.ecosystem_entitlement):
 
 
@@ -261,6 +241,38 @@ ProgressionCoreTests<public> := module:
         WireRewards<epic_internal>(InRewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:void = external {}
 
         WireObjective<epic_internal>(InObjective:(/Verse.org:)Progression.objective)<transacts>:void = external {}
+
+    MakeTestQuestWithRewards<epic_internal>(Objective:(/Verse.org:)Progression.objective, Rewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:progression_test_quest = external {}
+
+    MakeTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:progression_test_quest = external {}
+
+    @hide_in_editor
+    granted_progression_test_quest<epic_internal> := class<concrete>(progression_test_quest):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+    @hide_in_editor
+    archetype_conditional_test_quest<epic_internal> := class<concrete>(progression_test_quest):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
 
     @hide_in_editor
     progression_bare_quest<native><epic_internal> := class((/Verse.org:)Progression.quest):
@@ -281,10 +293,12 @@ ProgressionCoreTests<public> := module:
         OnParticipantRemoved<override>(Participant:entity):void = external {}
 
     @hide_in_editor
-    test_progression_verb_filter<epic_internal> := class((/UnrealEngine.com:)Progression.verb_filter):
-        Evaluate<override>(SceneEvent:scene_event)<decides>:void = external {}
+    test_progression_verb_filter<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.verb_filter(scene_event)):
+        GetEventType<override>()<computes>:subtype(scene_event) = external {}
 
-        GetDelta<override>(SceneEvent:scene_event):float = external {}
+        Evaluate<override>(Event:scene_event)<decides><reads>:void = external {}
+
+        GetDelta<override>(Event:scene_event)<reads>:float = external {}
 
     @hide_in_editor
     test_progression_scene_event<native><epic_internal> := class(scene_event):
@@ -309,7 +323,7 @@ ProgressionCoreTests<public> := module:
         SetProgressAllowed<epic_internal>(InAllowed:logic)<transacts>:void = external {}
 
     @hide_in_editor
-    nested_lifecycle_recorder<native><epic_internal> := class((/Verse.org:)Progression.objective, (/Verse.org:)Progression.has_objective_contributors, (/Verse.org:)Progression.has_objective_anchor, has_icon, has_description):
+    nested_lifecycle_recorder<native><epic_internal> := class((/Verse.org:)Progression.objective, (/Verse.org:)Progression.has_objective_contributors, has_icon, has_description):
         var CompletedFlag<native><epic_internal>:logic = external {}
 
         var OnActivateCalledFlag<native><epic_internal>:logic = external {}
@@ -341,7 +355,7 @@ ProgressionCoreTests<public> := module:
         RemoveContributor<override>(Agent:agent)<transacts>:void = external {}
 
     @hide_in_editor
-    context_recording_progress_objective<native><epic_internal> := class((/UnrealEngine.com:)Progression.progress_objective, (/Verse.org:)Progression.has_objective_contributors, (/Verse.org:)Progression.has_objective_anchor, has_icon, has_description):
+    context_recording_progress_objective<native><epic_internal> := class((/UnrealEngine.com:)Progression.progress_objective, (/Verse.org:)Progression.has_objective_contributors, has_icon, has_description):
         var OnActivateCallCount<native><epic_internal>:int = external {}
 
         var LastActivationContextWasSet<native><epic_internal>:logic = external {}
@@ -505,10 +519,6 @@ ProgressionCoreTests<public> := module:
         MakeVerseOnlyContributorObjective<epic_internal>()<transacts>:(/UnrealEngine.com/ProgressionCoreTests:)verse_only_contributor_objective = external {}
 
         MakeRecordingReward<epic_internal>()<transacts>:recording_reward = external {}
-
-        MakeTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:progression_test_quest = external {}
-
-        AnchorObjective<epic_internal>(Objective:(/Verse.org:)Progression.objective, AnchorEntity:entity)<transacts>:void = external {}
 
         MakeAgentParticipant<native><epic_internal>()<transacts>:(/Verse.org:)Progression.agent_quest_participant
 
@@ -714,7 +724,7 @@ ProgressionCoreTests<public> := module:
 
         TEST_Sequential_DoubleActivate_PropagatesOnce<native_callable><epic_internal>():logic = external {}
 
-        TEST_Conditional_SetAnchor_GuardsAgainstEarlyAndDoubleRegistration<native_callable><epic_internal>():logic = external {}
+        TEST_Conditional_OuterContext_RegistersOnceOnActivation<native_callable><epic_internal>():logic = external {}
 
         TEST_Conditional_DoubleActivate_RegistersOnce<native_callable><epic_internal>():logic = external {}
 
@@ -837,6 +847,8 @@ ProgressionCoreTests<public> := module:
         TEST_Persistence_VetoingGuardsRestoreCompleted_NoHooks<native_callable><epic_internal>():logic = external {}
 
         TEST_Persistence_ActiveSnapshot_LandsInactive<native_callable><epic_internal>():logic = external {}
+
+        TEST_Persistence_RestoredArchetypeConditionalUnderManager_Registers<native_callable><epic_internal>():logic = external {}
 
         TEST_Persistence_MembershipReceivesFlip_RoundTrips<native_callable><epic_internal>():logic = external {}
 
@@ -1088,24 +1100,424 @@ ProgressionCoreTests<public> := module:
 
         RunProbeB16CompleteThenUncomplete<native_callable><epic_internal>():logic = external {}
 
-    @experimental
+    ProgressionLevelTrackTestReason<localizes><epic_internal>:message = external {}
+
+    @hide_in_editor
+    test_progression_level_track<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+
+
+    @hide_in_editor
+    test_legacy_level_requirement<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level_requirement):
+        Evaluate<override>()<decides><reads>:void = external {}
+
+        GetReason<override>()<reads>:message = external {}
+
+    @hide_in_editor
+    test_legacy_basic_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.basic_level):
+        LevelGates<override>:[int][](/UnrealEngine.com:)Progression.Levels.basic_level_requirement = external {}
+
+    @hide_in_editor
+    test_repeating_default_level<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+        Level<override>:(/Verse.org:)Progression.progression_level = external {}
+
+    @hide_in_editor
+    test_other_progression_level_track<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+
+
+    @hide_in_editor
+    test_level_broadcast_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        TargetLevel<override>:int = external {}
+
+    @hide_in_editor
+    test_level_requirement<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track_requirement):
+        var Passes<epic_internal>:logic = external {}
+
+        Evaluate<override>()<decides><reads>:void = external {}
+
+        GetReason<override>()<reads>:message = external {}
+
+    @hide_in_editor
+    test_level_reward<epic_internal> := class((/Verse.org:)Progression.progression_reward):
+        Refuses<epic_internal>:logic = external {}
+
+        CanGrant<override>()<reads>:result(void, [](/Verse.org:)Progression.progression_reward_error) = external {}
+
+        var GrantCallCount<epic_internal>:int = external {}
+
+        var LastRecipientCount<epic_internal>:int = external {}
+
+        var LastRewardLevel<epic_internal>:int = external {}
+
+        var LastSourceId<epic_internal>:string = external {}
+
+        var LastSourceEntity<epic_internal>:?entity = external {}
+
+        OnGrant<override>(Context:(/Verse.org:)Progression.progression_reward_grant_context)<transacts>:void = external {}
+
+        OnPreview<override>(Context:(/Verse.org:)Progression.progression_reward_grant_context)<transacts>:void = external {}
+
+    @hide_in_editor
+    test_level_reward_grant<epic_internal> := class((/Verse.org:)Progression.progression_reward_grant):
+
+
+    @hide_in_editor
+    test_xp_conditional<native><epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional):
+        OnInitialization<override>(ContextAnchor:entity):void = external {}
+
+        OnInvalidation<override>():void = external {}
+
+        OnParticipantAdded<override>(Participant:entity):void = external {}
+
+        OnParticipantRemoved<override>(Participant:entity):void = external {}
+
+        OnForceExecute<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+    @hide_in_editor
+    test_xp_message<epic_internal> := class(scene_event, (/UnrealEngine.com:)Progression.has_xp_amount):
+        XPAmount<epic_internal>:int = external {}
+
+        GetXPAmount<override>()<reads>:int = external {}
+
+    @hide_in_editor
+    test_xp_message_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.gameplay_conditional_verbs):
+        VerbMessageTypes<override>:[]subtype(scene_event) = external {}
+
+    @hide_in_editor
+    progression_level_track_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        ForceXPExecution<epic_internal>:subscribable_event_intrnl((/UnrealEngine.com:)Progression.gameplay_conditional_context) = external {}
+
+        var MaybeTickReward<epic_internal>:?test_level_reward = external {}
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeEntityRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeObservedBundle<epic_internal>:?test_progression_level_track = external {}
+
+        var CapturedGrantSourceIsPlayer<epic_internal>:[]logic = external {}
+
+        var MaybeBroadcastHandle<epic_internal>:?(/UnrealEngine.com:)Progression.gameplay_conditional_listener_handle = external {}
+
+        var LevelBroadcastCount<epic_internal>:int = external {}
+
+        OnLevelBroadcast<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+        OnXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+
+        GetObservedLevel<native_callable><epic_internal>():?(/Verse.org:)Progression.progression_level = external {}
+
+        GetObservedBundle<native_callable><epic_internal>():?(/UnrealEngine.com:)Progression.Levels.progression_level_track = external {}
+
+        ReEnrollPlayer<epic_internal>(Track:(/UnrealEngine.com:)Progression.Levels.progression_level_track):void = external {}
+
+        PlayerReceivedCount<epic_internal>()<reads>:int = external {}
+
+        MakeLevel<epic_internal>(Steps:[]int)<transacts>:(/Verse.org:)Progression.progression_level = external {}
+
+        TEST_ProgressionLevelTrack_XPSourceFeedsLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_GatesPushCap<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RegisterPlayerRecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_UnregisterRecipients<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RewardWatermarkPaysOncePerLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyWatermarkGrantsReceived<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupLevelEventPayout<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyLevelEventPayout<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_ParticipantEnrollsOnceAndLeaves<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RegisterEntityRecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupWatermarkWaitsForARecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyHeldThenEnrollPlayer<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyPaidWithoutThenRegisterEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyMissedLevelStaysMissed<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupOnlyALevelWithARewardWaits<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyOnlyTheRewardLevelWaitedThenRegisterEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyHeldLevelPaysOnTheNextEnrollment<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_PaysEveryRecipientInOnePayout<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RefusingRewardDoesNotStopTheLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RepeatingLevelRewardPaysFromLevelOneWithNoKeys<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupHookRaisesOwnLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyHookRaisedLevelIsPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_WatermarkFollowsLevelWithoutRewards<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_UnpayableRewardLevelWarnsAtActivation<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_UnreachableRewardLevelStillPaysTheRest<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RegisterAndEnrollInOneStep<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyRegisterAndEnrollInOneStep<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_QuestParticipantFormEnrollsTheAgent<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_MessageAmountOverridesRowXP<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyGrantsCarryInstigator<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyLevelChangeBroadcast<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerbMessagePaysEnrolledAuthorOnly<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreDoesNotRePayRewards<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreStaleWatermarkPaysMissedRewards<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreThenGateKeepsPaidRewardsPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreProgressPolicy<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreProgressChecksClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_AdoptProgressMovesARecordBetweenClasses<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RestoreRefusedWhileActive<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_DelayedXPRoundTripsWhenPersisted<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupRegisteredBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupPlayerOwnedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_GrantObservedXP<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RemoveObservedParticipant<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_DeactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_ReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_ReAddObservedParticipant<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_DeactivateThenReactivateObservedBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupControllerlessBundle<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_ExcessRoundTripsThroughRecord<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_RepeatingLevelRewardPaysPastTheMap<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_SetupJumpPastTheLimitOnLevelsPaidPerCall<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_VerifyLimitPaidThenEnrollAgain<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_DelayedApplyPaysWatermarkOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_FieldDefaultRepeatingLevelDerivesPastCurve<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_LegacyNameIsATrack<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionLevelTrack_InterfaceReturnsOwnedLevel<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    progression_reward_quest_reward_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeQuestReward<epic_internal>:?(/UnrealEngine.com:)Progression.progression_reward_quest_reward = external {}
+
+        var MaybeInnerReward<epic_internal>:?test_counting_progression_reward = external {}
+
+        var GrantSucceeded<epic_internal>:logic = external {}
+
+        var ReturnedMemberships<epic_internal>:[](/Verse.org:)Progression.quest_membership = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        ReturnedThePlayerAlone<epic_internal>()<decides><reads>:void = external {}
+
+        EndsWith<epic_internal>(Text:string, Suffix:string)<decides><reads>:void = external {}
+
+        JoinAll<epic_internal>(MyQuest:progression_test_quest, Participants:[](/Verse.org:)Progression.quest_participant)<transacts>:?[](/Verse.org:)Progression.quest_membership = external {}
+
+        MakeQuestReward<epic_internal>(Inner:(/Verse.org:)Progression.progression_reward)<transacts>:(/UnrealEngine.com:)Progression.progression_reward_quest_reward = external {}
+
+        BuildQuest<epic_internal>(Inner:test_counting_progression_reward, Participants:[](/Verse.org:)Progression.quest_participant):?[](/Verse.org:)Progression.quest_membership = external {}
+
+        GrantThrough<epic_internal>(Inner:test_counting_progression_reward, Participants:[](/Verse.org:)Progression.quest_participant):logic = external {}
+
+        TEST_ProgressionRewardQuestReward_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_UnregisterOtherRecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_GrantToPlayer<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyPlayerPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyQuestSource<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_GrantToBothPlayers<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyBothPlayersPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_GrantToPlayerAndNoAgent<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyOnlyThePlayerPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_PreviewForEveryone<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyPreviewNamesThePlayerAlone<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_GrantWithRefusingReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyGrantRefused<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_GrantWithRewardRefusingRecipients<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardQuestReward_VerifyGrantReachedNobody<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    progression_reward_reaction_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeInnerReward<epic_internal>:?test_counting_progression_reward = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        ExecuteWith<epic_internal>(Inner:test_counting_progression_reward, Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context):logic = external {}
+
+        TEST_ProgressionRewardReaction_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_ExecuteForBothPlayers<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_VerifyOnePayoutForBoth<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_VerifySourceIsContextSource<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_ExecuteWithAnEntityWithNoRecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_ExecutePlainContext<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_VerifyTargetAlonePaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_ExecuteWithRefusingReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_ProgressionRewardReaction_VerifyRefusedRewardPaidNothing<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    test_bare_reward_recipient<epic_internal> := class((/Verse.org:)Progression.progression_reward_recipient):
+
+
+    @hide_in_editor
+    test_bare_reward_source<epic_internal> := class((/Verse.org:)Progression.progression_reward_source):
+        GetSourceId<override>()<reads>:string = external {}
+
+    @hide_in_editor
+    test_counting_progression_reward<epic_internal> := class((/Verse.org:)Progression.progression_reward):
+        Refuses<epic_internal>:logic = external {}
+
+        RefusesRecipients<epic_internal>:logic = external {}
+
+        var GrantCallCount<epic_internal>:int = external {}
+
+        var LastRecipientCount<epic_internal>:int = external {}
+
+        var LastSource<epic_internal>:?(/Verse.org:)Progression.progression_reward_source = external {}
+
+        CanGrant<override>()<reads>:result(void, [](/Verse.org:)Progression.progression_reward_error) = external {}
+
+        CanReceive<override>(Recipient:(/Verse.org:)Progression.progression_reward_recipient)<reads>:result(void, [](/Verse.org:)Progression.progression_reward_error) = external {}
+
+        OnGrant<override>(Context:(/Verse.org:)Progression.progression_reward_grant_context)<transacts>:void = external {}
+
+        OnPreview<override>(Context:(/Verse.org:)Progression.progression_reward_grant_context)<transacts>:void = external {}
+
+    @hide_in_editor
+    test_counting_progression_reward_grant<epic_internal> := class((/Verse.org:)Progression.progression_reward_grant):
+
+
     @hide_in_editor
     test_level_reached_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
         TargetLevel<override>:int = external {}
 
-    @experimental
     @hide_in_editor
     test_level_exact_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
         ConditionType<override>:(/UnrealEngine.com:)Progression.progression_level_condition_type = external {}
 
         TargetLevel<override>:int = external {}
 
-    @experimental
     @hide_in_editor
     test_level_any_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
         ConditionType<override>:(/UnrealEngine.com:)Progression.progression_level_condition_type = external {}
 
-    @experimental
+    @hide_in_editor
+    test_level_holder<epic_internal> := class((/Verse.org:)Progression.has_progression_level):
+        Level<epic_internal>:(/Verse.org:)Progression.progression_level
+
+        GetLevel<override>()<reads>:(/Verse.org:)Progression.progression_level = external {}
+
+    @hide_in_editor
+    test_level_class_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        TargetLevel<override>:int = external {}
+
+        LevelClass<override>:?subtype((/Verse.org:)Progression.has_progression_level) = external {}
+
+    @hide_in_editor
+    test_xp_lifetime_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.xp_changed_verb_conditional):
+
+
+    @hide_in_editor
+    test_xp_pool_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.xp_changed_verb_conditional):
+        Mode<override>:(/UnrealEngine.com:)Progression.xp_changed_mode = external {}
+
+    @hide_in_editor
+    test_xp_class_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.xp_changed_verb_conditional):
+        LevelClass<override>:?subtype((/Verse.org:)Progression.has_progression_level) = external {}
+
+    @hide_in_editor
+    test_levels_gained_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.progression_level_changed_verb_conditional):
+        ConditionType<override>:(/UnrealEngine.com:)Progression.progression_level_condition_type = external {}
+
+        Mode<override>:(/UnrealEngine.com:)Progression.progression_level_changed_mode = external {}
+
+    @hide_in_editor
+    test_self_feeding_level_track<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+        XPSources<override>:[](/UnrealEngine.com:)Progression.Levels.xp_source = external {}
+
     @hide_in_editor
     quest_level_test_component<native><epic_internal> := class<final_super>(component):
         TestPlayer<native><epic_internal>:player
@@ -1116,11 +1528,7 @@ ProgressionCoreTests<public> := module:
 
         OnLevelConditionalFired<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
 
-        var CapturedRewardSourceIsPlayer<epic_internal>:[]logic = external {}
-
-        var MaybeRewardTrack<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
-
-        var MaybeDrivenBundle<epic_internal>:?test_basic_level = external {}
+        var MaybeDrivenBundle<epic_internal>:?test_progression_level_track = external {}
 
         var MaybeDrivenQuest<epic_internal>:?progression_test_quest = external {}
 
@@ -1130,15 +1538,59 @@ ProgressionCoreTests<public> := module:
 
         var MaybePayoutTrack<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
 
-        OnRewardLevelXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+        var MaybeOwnedTrackA<epic_internal>:?test_progression_level_track = external {}
 
-        MakeTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective)<transacts>:progression_test_quest = external {}
+        var MaybeOwnedTrackB<epic_internal>:?test_progression_level_track = external {}
 
-        MakeRewardingTestQuest<epic_internal>(Objective:(/Verse.org:)Progression.objective, Rewards:[](/UnrealEngine.com:)Progression.quest_reward)<transacts>:progression_test_quest = external {}
+        var MaybeOtherClassTrack<epic_internal>:?test_other_progression_level_track = external {}
+
+        var MaybeUnownedTrack<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeClassQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeClassObjective<epic_internal>:?(/UnrealEngine.com:)Progression.progression_level_quest_objective = external {}
+
+        var CapturedDeltas<epic_internal>:[]float = external {}
+
+        var RoutedXPAuthorIsPlayer<epic_internal>:[]logic = external {}
+
+        var RoutedXPDeltas<epic_internal>:[]tuple(int, int) = external {}
+
+        var MaybeRoutedTrack<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeRoutedHandle<epic_internal>:?(/UnrealEngine.com:)Progression.verb_listener_handle = external {}
+
+        var MaybeXPObjectiveTrack<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeSharedXPLevel<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybeSharedXPQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeSharedXPObjective<epic_internal>:?(/UnrealEngine.com:)Progression.xp_quest_objective = external {}
+
+        var MaybeSharedXPParticipant<epic_internal>:?(/Verse.org:)Progression.agent_quest_participant = external {}
+
+        var MaybeSelfFeedingTrack<epic_internal>:?test_self_feeding_level_track = external {}
+
+        var MaybeXPQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeXPObjective<epic_internal>:?(/UnrealEngine.com:)Progression.xp_quest_objective = external {}
+
+        OnDeltaConditionalFired<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+        OnDeltaFilterPassed<epic_internal>(Author:entity, SceneEvent:scene_event, Delta:float):void = external {}
+
+        OnRoutedXPMessage<epic_internal>(Author:entity, SceneEvent:scene_event):void = external {}
+
+        MakeXPChangedEvent<epic_internal>(Level:(/Verse.org:)Progression.progression_level, XPDelta:int, LifetimeXPDelta:int)<transacts>:(/Verse.org:)Progression.xp_changed_event = external {}
+
+        MakeXPObjective<epic_internal>(Level:(/Verse.org:)Progression.progression_level, RequiredXP:int)<transacts>:(/UnrealEngine.com:)Progression.xp_quest_objective = external {}
 
         MakeLevelChangedEvent<epic_internal>(Level:(/Verse.org:)Progression.progression_level, OldLevel:int, NewLevel:int)<transacts>:(/Verse.org:)Progression.progression_level_changed_event = external {}
 
         MakeLevelObjective<epic_internal>(Level:(/Verse.org:)Progression.progression_level, TargetLevel:int)<transacts>:(/UnrealEngine.com:)Progression.progression_level_quest_objective = external {}
+
+        MakeTrackObjective<epic_internal>(Track:(/Verse.org:)Progression.has_progression_level, TargetLevel:int)<transacts>:(/UnrealEngine.com:)Progression.progression_level_quest_objective = external {}
 
         MakeXPReward<epic_internal>(Level:?(/Verse.org:)Progression.progression_level, Amount:int)<transacts>:(/UnrealEngine.com:)Progression.xp_quest_reward = external {}
 
@@ -1168,6 +1620,1482 @@ ProgressionCoreTests<public> := module:
 
         TEST_LevelObjective_CompletesOnActivation<native_callable><epic_internal>():logic = external {}
 
-        TEST_XPQuestReward_SetupSharedLevelPaysOnce<native_callable><epic_internal>():logic = external {}
+        TEST_ClassTargets_SetupTracks<native_callable><epic_internal>():logic = external {}
 
-        TEST_XPQuestReward_VerifyGrantSource<native_callable><epic_internal>():logic = external {}
+        TEST_ClassTargets_TeardownTracks<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_ActivateByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_VerifyClassProgress<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_VerifyClassStillActive<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_VerifyClassCompletion<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_LevelWinsOverClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelVerbConditional_ClassFiltersByOwnership<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_ZeroTargetCompletesOnActivationWithoutAHandle<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelObjective_AlreadyAtTargetCompletesOnActivationWithoutAHandle<native_callable><epic_internal>():logic = external {}
+
+        TEST_TrackRoutesXP_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_TrackRoutesXP_VerifyRouted<native_callable><epic_internal>():logic = external {}
+
+        TEST_TrackRoutesXP_VerifyCapAndLossRouted<native_callable><epic_internal>():logic = external {}
+
+        TEST_TrackRoutesXP_VerifyStoppedAfterDeactivate<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPVerbFilter_CountsAndTargets<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPVerbConditional_ClassFiltersByOwnership<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPVerbConditional_RecomputesDelta<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelVerbFilter_LevelsGained<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_SetupSharedLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifySharedSummed<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifySharedLossIgnored<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifySharedCompleted<native_callable><epic_internal>():logic = external {}
+
+        TeardownSharedLevel<epic_internal>():void = external {}
+
+        TEST_XPObjective_SetupSharedAbandon<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifySharedAbandonCounted<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifySharedAbandonKeptCounting<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_CountsByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_SetupLevelWinsOverClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifyLevelWinsOverClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_UnsetTargetStaysInert<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_ZeroRequirementCompletesOnActivationWithoutAHandle<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_SetupTrackDrivenCompletion<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifyTrackDrivenCompletion<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_SetupPoolMode<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifyPoolMode<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_SetupReactivate<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPObjective_VerifyReactivated<native_callable><epic_internal>():logic = external {}
+
+        TEST_SelfFeedingSource_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_SelfFeedingSource_Verify<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPGainVerbFilter_PassesEitherGain<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    test_fixed_quest_progression_reward<epic_internal> := class((/UnrealEngine.com:)Progression.quest_progression_reward):
+        FixedQuest<epic_internal>:(/Verse.org:)Progression.quest
+
+        var GrantQuestToCallCount<epic_internal>:int = external {}
+
+        GrantQuestTo<override>(Owner:entity)<transacts>:?(/Verse.org:)Progression.quest = external {}
+
+    QuestProgressionRewardTestNamedQuestName<localizes><epic_internal>:message = external {}
+
+    @hide_in_editor
+    test_named_granted_quest<epic_internal> := class<concrete>(granted_progression_test_quest):
+        var Name<override>:message = external {}
+
+    @hide_in_editor
+    test_join_refusing_quest<epic_internal> := class<concrete>(granted_progression_test_quest):
+        CanJoin<override>(Participant:(/Verse.org:)Progression.quest_participant, Info:(/Verse.org:)Progression.quest_participant_info)<reads>:result(void, [](/Verse.org:)Progression.quest_error) = external {}
+
+    @hide_in_editor
+    test_join_and_remove_refusing_quest<epic_internal> := class<concrete>(test_join_refusing_quest):
+        CanRemove<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @hide_in_editor
+    test_add_refusing_quest<epic_internal> := class<concrete>(granted_progression_test_quest):
+        CanAdd<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @hide_in_editor
+    quest_progression_reward_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeEntityRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var GrantedQuests<epic_internal>:[](/Verse.org:)Progression.quest = external {}
+
+        MakeSource<epic_internal>()<transacts>:(/Verse.org:)Progression.progression_reward_source = external {}
+
+        MakeReward<epic_internal>()<transacts>:(/UnrealEngine.com:)Progression.quest_progression_reward = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        PlayerQuestCount<epic_internal>()<reads>:int = external {}
+
+        EntityQuestCount<epic_internal>()<reads>:int = external {}
+
+        IsHeldAndJoined<epic_internal>(Granted:(/Verse.org:)Progression.quest)<decides><reads>:void = external {}
+
+        IsJoinedThroughThePlayersParticipant<epic_internal>(Granted:(/Verse.org:)Progression.quest)<decides><reads>:void = external {}
+
+        TEST_QuestProgressionReward_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_Grant<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantNamedQuest<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyGranted<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyGrantedThroughThePlayersParticipant<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyGrantedTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantToTheTestEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantWithRefusedJoin<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantWithRefusedJoinAndRevoke<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyQuestLeftOnTheManager<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantWithRefusedQuest<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_Preview<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantWithNoEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyNothingGranted<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyNothingGrantedOnTheTestEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_GrantThroughOverride<native_callable><epic_internal>():logic = external {}
+
+        TEST_QuestProgressionReward_VerifyOverrideGranted<native_callable><epic_internal>():logic = external {}
+
+    @experimental
+    untrusted_expiration_test_extension<native><epic_internal> := class<epic_internal>((/UnrealEngine.com:)Progression.expiration_quest_extension):
+
+
+    @hide_in_editor
+    quest_test_unlock_a<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    quest_test_unlock_b<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    quest_test_collection<epic_internal> := class((/Verse.org:)Progression.unlock_collection):
+
+
+    @hide_in_editor
+    test_unlocked_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.Unlocks.unlock_changed_verb_conditional):
+
+
+    @hide_in_editor
+    test_locked_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.Unlocks.unlock_changed_verb_conditional):
+        ConditionType<override>:(/UnrealEngine.com:)Progression.Unlocks.unlock_condition_type = external {}
+
+    @hide_in_editor
+    test_unlock_class_conditional<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.Unlocks.unlock_changed_verb_conditional):
+        UnlockClass<override>:?subtype((/Verse.org:)Progression.unlock) = external {}
+
+    @hide_in_editor
+    test_unlock_paid_level_track<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+        XPSources<override>:[](/UnrealEngine.com:)Progression.Levels.xp_source = external {}
+
+    @hide_in_editor
+    test_vendor_event<epic_internal> := class:
+        StartTimeSeconds<epic_internal>:int = external {}
+
+        EndTimeSeconds<epic_internal>:int = external {}
+
+    @hide_in_editor
+    test_vendor_next_event<epic_internal> := class(test_vendor_event):
+        StartTimeSeconds<override>:int = external {}
+
+        EndTimeSeconds<override>:int = external {}
+
+    @hide_in_editor
+    pumpkin_hat_purchased_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    haunted_mask_purchased_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    limited_cloak_purchased_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    contest_entered_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    halloween_vendor_collection<epic_internal> := class((/Verse.org:)Progression.unlock_collection):
+
+
+    @hide_in_editor
+    quest_unlock_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        TestManagerComponent<native><epic_internal>:(/Verse.org:)Progression.quest_manager_component
+
+        var ConditionalFireCount<epic_internal>:int = external {}
+
+        var CapturedDeltas<epic_internal>:[]float = external {}
+
+        var RoutedAuthorCodes<epic_internal>:[]int = external {}
+
+        var RoutedUnlocks<epic_internal>:[](/Verse.org:)Progression.unlock = external {}
+
+        var CapturedChangeUnlocks<epic_internal>:[](/Verse.org:)Progression.unlock = external {}
+
+        var CapturedChangeSourceCodes<epic_internal>:[]int = external {}
+
+        var CapturedChangeOpened<epic_internal>:[]logic = external {}
+
+        var MaybePlayerCollection<epic_internal>:?quest_test_collection = external {}
+
+        var MaybeOtherCollection<epic_internal>:?quest_test_collection = external {}
+
+        var MaybeEntityCollection<epic_internal>:?quest_test_collection = external {}
+
+        var MaybeSecondPlayerCollection<epic_internal>:?quest_test_collection = external {}
+
+        var MaybePlayerUnlockA<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybePlayerUnlockB<epic_internal>:?quest_test_unlock_b = external {}
+
+        var MaybeOtherUnlockA<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybeEntityUnlockA<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybeSecondPlayerUnlockA<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybeBareUnlock<epic_internal>:?quest_test_unlock_b = external {}
+
+        var MaybeUnregisteredCollection<epic_internal>:?quest_test_collection = external {}
+
+        var MaybeUnregisteredUnlock<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybeSharedUnlock<epic_internal>:?quest_test_unlock_a = external {}
+
+        var MaybePayoutUnlock<epic_internal>:?quest_test_unlock_b = external {}
+
+        var MaybeSecondPayoutUnlock<epic_internal>:?quest_test_unlock_b = external {}
+
+        var MaybeHandle<epic_internal>:?(/UnrealEngine.com:)Progression.verb_listener_handle = external {}
+
+        var MaybeSubscription<epic_internal>:?cancelable = external {}
+
+        var MaybeTrack<epic_internal>:?test_unlock_paid_level_track = external {}
+
+        var MaybeQuest<epic_internal>:?progression_test_quest = external {}
+
+        var MaybeObjective<epic_internal>:?(/UnrealEngine.com:)Progression.Unlocks.unlock_quest_objective = external {}
+
+        var MaybeVendor<epic_internal>:?halloween_vendor_collection = external {}
+
+        var MaybeVendorRecord<epic_internal>:?(/UnrealEngine.com:)Progression.Unlocks.unlock_collection_progress_data = external {}
+
+        EntityCode<epic_internal>(MaybeEntity:?entity)<reads>:int = external {}
+
+        OnConditionalFired<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_conditional_context):void = external {}
+
+        OnDeltaFilterPassed<epic_internal>(Author:entity, SceneEvent:scene_event, Delta:float):void = external {}
+
+        OnRoutedUnlockMessage<epic_internal>(Author:entity, SceneEvent:scene_event):void = external {}
+
+        OnUnlockChanged<epic_internal>(Event:(/Verse.org:)Progression.unlock_changed_event):void = external {}
+
+        ResetCaptures<epic_internal>():void = external {}
+
+        MakeChangedEvent<epic_internal>(Target:(/Verse.org:)Progression.unlock, OldTime:int, NewTime:int)<transacts>:(/Verse.org:)Progression.unlock_changed_event = external {}
+
+        MakeObjective<epic_internal>(Target:?(/Verse.org:)Progression.unlock, Class:?subtype((/Verse.org:)Progression.unlock))<transacts>:(/UnrealEngine.com:)Progression.Unlocks.unlock_quest_objective = external {}
+
+        MakeUnlockReward<epic_internal>(Target:?(/Verse.org:)Progression.unlock, Class:?subtype((/Verse.org:)Progression.unlock))<transacts>:(/UnrealEngine.com:)Progression.Unlocks.unlock_quest_reward = external {}
+
+        MakeRewardContext<epic_internal>(Source:entity, Recipients:[]entity)<transacts>:(/UnrealEngine.com:)Progression.reward_gameplay_reaction_context = external {}
+
+        JoinPlayer<epic_internal>(MyQuest:progression_test_quest)<transacts>:logic = external {}
+
+        BoughtThisEvent<epic_internal>(PlayerEntity:entity, PurchaseClass:subtype((/Verse.org:)Progression.unlock), Event:test_vendor_event)<decides><reads>:void = external {}
+
+        TEST_ClassTargets_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_ClassTargets_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TeardownClassTargets<epic_internal>():void = external {}
+
+        TEST_Relay_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_Write<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_Verify<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_ReregisterSetup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_ReregisterWrite<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_ReregisterVerify<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_UnregisterAndReownSetup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_UnregisterAndReownWrite<native_callable><epic_internal>():logic = external {}
+
+        TEST_Relay_UnregisterAndReownVerify<native_callable><epic_internal>():logic = external {}
+
+        TEST_Filter_Modes<native_callable><epic_internal>():logic = external {}
+
+        TEST_Conditional_Types<native_callable><epic_internal>():logic = external {}
+
+        TEST_Conditional_ClassFiltersByOwnership<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelXP_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelXP_Write<native_callable><epic_internal>():logic = external {}
+
+        TEST_LevelXP_Verify<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_CompletesOnActivation<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_CompletesOnJoin<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_CompletesOnRoutedChange<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_LockAfterCompletionChangesNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_UnsetTargetStaysInert<native_callable><epic_internal>():logic = external {}
+
+        TEST_TwoInstances_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_TwoInstancesResolveNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_UnlockTakesPrecedenceOverClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_SetupJoinFirstPaysReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_VerifyJoinFirstPaysReward<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_SetupActivateFirstPaysNobody<native_callable><epic_internal>():logic = external {}
+
+        TEST_Quest_VerifyActivateFirstPaysNobody<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_ReactivateReEnrolls<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_AbandonStopsProgress<native_callable><epic_internal>():logic = external {}
+
+        TEST_Objective_DeactivateStopsProgress<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteShared<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyShared<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_SetupSharedLock<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteSharedLock<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifySharedLock<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_SetupRegisteredForAbort<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteAbortedAndUnregistered<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyAbortedAndUnregistered<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reward_BuildsOneReaction<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reward_GrantWithNeitherTarget<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reward_VerifyNeitherTargetWroteNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reward_Grant<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reward_VerifyGrants<native_callable><epic_internal>():logic = external {}
+
+        TEST_Vendor_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Vendor_Purchase<native_callable><epic_internal>():logic = external {}
+
+        TEST_Vendor_VerifyContestAndRestock<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    reaction_reward_test_recording_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.reward_gameplay_reaction):
+        TestComponent<epic_internal>:reaction_progression_reward_test_component
+
+        OnGrant<override>(Context:(/UnrealEngine.com:)Progression.reward_gameplay_reaction_context)<transacts>:void = external {}
+
+    @hide_in_editor
+    reaction_reward_test_plain_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.gameplay_reaction):
+        TestComponent<epic_internal>:reaction_progression_reward_test_component
+
+        Execute<override>(Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context)<transacts>:result(void, [](/UnrealEngine.com:)Progression.execute_gameplay_reaction_error) = external {}
+
+    @hide_in_editor
+    reaction_progression_reward_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var RewardReactionCounts<epic_internal>:[]int = external {}
+
+        var PlainTargetCodes<epic_internal>:[]int = external {}
+
+        var PlainSourceIsTarget<epic_internal>:[]logic = external {}
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybePaidReward<epic_internal>:?(/UnrealEngine.com:)Progression.reaction_progression_reward = external {}
+
+        var ReturnedRoots<epic_internal>:[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        EntityCode<epic_internal>(Target:entity)<reads>:int = external {}
+
+        RecordRewardReaction<epic_internal>(RecipientCount:int)<transacts>:void = external {}
+
+        RecordPlainReaction<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context)<transacts>:void = external {}
+
+        MakeSource<epic_internal>()<transacts>:(/Verse.org:)Progression.progression_reward_source = external {}
+
+        MakeReward<epic_internal>()<transacts>:(/UnrealEngine.com:)Progression.reaction_progression_reward = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        GrantToBoth<epic_internal>(Reward:(/UnrealEngine.com:)Progression.reaction_progression_reward):logic = external {}
+
+        TEST_ReactionProgressionReward_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_GrantToBoth<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyRewardReactionFiredOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyPlainReactionFiredPerOwner<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyGrantForEach<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_GrantWithFailingReaction<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyReactionsAfterFailureFired<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_Preview<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyPreviewFiredNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_GrantWithNoReactionsTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionProgressionReward_VerifyNothingReceived<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    persistence_test_unlock_a<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    persistence_test_unlock_b<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    persistence_test_unlock_c<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    persistence_test_collection<epic_internal> := class((/Verse.org:)Progression.unlock_collection):
+
+
+    @hide_in_editor
+    unlock_persistence_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        var MaybeCollection<epic_internal>:?persistence_test_collection = external {}
+
+        var MaybeUnlockA<epic_internal>:?persistence_test_unlock_a = external {}
+
+        var MaybeUnlockB<epic_internal>:?persistence_test_unlock_b = external {}
+
+        var MaybeSubscription<epic_internal>:?cancelable = external {}
+
+        var MaybeHandle<epic_internal>:?(/UnrealEngine.com:)Progression.verb_listener_handle = external {}
+
+        var ChangedEventCount<epic_internal>:int = external {}
+
+        var RoutedMessageCount<epic_internal>:int = external {}
+
+        OnCollectionChanged<epic_internal>(Event:(/Verse.org:)Progression.unlock_changed_event):void = external {}
+
+        OnRoutedMessage<epic_internal>(Author:entity, SceneEvent:scene_event):void = external {}
+
+        MakeCollection<epic_internal>():tuple(persistence_test_collection, persistence_test_unlock_a, persistence_test_unlock_b, persistence_test_unlock_c) = external {}
+
+        MakeRecord<epic_internal>(Times:[string]int)<transacts>:(/UnrealEngine.com:)Progression.Unlocks.unlock_collection_progress_data = external {}
+
+        TEST_Snapshot_HoldsOpenUnlocksOnly<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_Apply<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_VerifySilent<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_VerifyControl<native_callable><epic_internal>():logic = external {}
+
+        TeardownRestore<epic_internal>():void = external {}
+
+        TEST_Restore_IdempotentAndLateAdd<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_DropsSavedClassWithNoEntry<native_callable><epic_internal>():logic = external {}
+
+        TEST_Snapshot_LockDropsEntry<native_callable><epic_internal>():logic = external {}
+
+        TEST_Restore_NegativeSecondRestoresLocked<native_callable><epic_internal>():logic = external {}
+
+        TEST_RoundTrip_IsExact<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    test_reward_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    test_reward_source_unlock<epic_internal> := class((/Verse.org:)Progression.unlock):
+
+
+    @hide_in_editor
+    test_reward_unlock_collection<epic_internal> := class((/Verse.org:)Progression.unlock_collection):
+
+
+    @hide_in_editor
+    unlock_progression_reward_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeEntityRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybePlayerCollection<epic_internal>:?test_reward_unlock_collection = external {}
+
+        var MaybeOtherCollection<epic_internal>:?test_reward_unlock_collection = external {}
+
+        var MaybePlayerUnlock<epic_internal>:?test_reward_unlock = external {}
+
+        var MaybeOtherUnlock<epic_internal>:?test_reward_unlock = external {}
+
+        var MaybeEntityCollection<epic_internal>:?test_reward_unlock_collection = external {}
+
+        var MaybeEntityUnlock<epic_internal>:?test_reward_source_unlock = external {}
+
+        var MaybeSharedUnlock<epic_internal>:?test_reward_unlock = external {}
+
+        var Subscriptions<epic_internal>:[]cancelable = external {}
+
+        var MaybePaidReward<epic_internal>:?(/UnrealEngine.com:)Progression.Unlocks.unlock_progression_reward = external {}
+
+        var ReturnedRoots<epic_internal>:[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        var CapturedChangeUnlocks<epic_internal>:[](/Verse.org:)Progression.unlock = external {}
+
+        var CapturedChangeSourceCodes<epic_internal>:[]int = external {}
+
+        var CapturedChangeOpened<epic_internal>:[]logic = external {}
+
+        EntityCode<epic_internal>(MaybeEntity:?entity)<reads>:int = external {}
+
+        OnUnlockChanged<epic_internal>(Event:(/Verse.org:)Progression.unlock_changed_event):void = external {}
+
+        ResetCaptures<epic_internal>():void = external {}
+
+        MakeSource<epic_internal>()<transacts>:(/Verse.org:)Progression.progression_reward_source = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        IsUnlockGrant<epic_internal>(Root:(/Verse.org:)Progression.progression_reward_grant, ExpectedRecipient:(/Verse.org:)Progression.progression_reward_recipient, ExpectedUnlock:(/Verse.org:)Progression.unlock, ExpectedOperation:(/UnrealEngine.com:)Progression.Unlocks.unlock_operation)<decides><reads>:void = external {}
+
+        IsEmptyRoot<epic_internal>(Root:(/Verse.org:)Progression.progression_reward_grant)<decides><reads>:void = external {}
+
+        TEST_UnlockProgressionReward_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantSharedToBoth<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifySharedOpenedOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifySharedGrantForEach<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyOwnUnlocksOpened<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantToOwnerOfNoUnlock<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyOwnerOfNoUnlockUnpaid<native_callable><epic_internal>():logic = external {}
+
+        PayBothTargets<epic_internal>(Payouts:int):?[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        TEST_UnlockProgressionReward_GrantWithBothTargets<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantWithBothTargetsTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyUnlockWrittenOverClass<native_callable><epic_internal>():logic = external {}
+
+        PayNoTarget<epic_internal>(Payouts:int):?[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        TEST_UnlockProgressionReward_GrantWithNoTarget<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantWithNoTargetTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyNothingWritten<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_Preview<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyPreviewWroteNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantThroughSourceEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifySourceEntityUnlockOpened<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantWithNoSourceEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyOtherRecipientIsNoSecondOwner<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_OpenPlayerUnlock<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantLock<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyLocked<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_GrantWithNoEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_UnlockProgressionReward_VerifyNoEntity<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    test_xp_reward_progression_level_track<epic_internal> := class((/UnrealEngine.com:)Progression.Levels.progression_level_track):
+
+
+    @hide_in_editor
+    xp_progression_reward_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var MaybePlayerRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeOtherRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeEntityRecipient<epic_internal>:?(/Verse.org:)Progression.entity_progression_reward_recipient = external {}
+
+        var MaybeSharedLevel<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybePlayerTrack<epic_internal>:?test_xp_reward_progression_level_track = external {}
+
+        var MaybeOtherTrack<epic_internal>:?test_xp_reward_progression_level_track = external {}
+
+        var Subscriptions<epic_internal>:[]cancelable = external {}
+
+        var MaybePaidReward<epic_internal>:?(/UnrealEngine.com:)Progression.xp_progression_reward = external {}
+
+        var ReturnedRoots<epic_internal>:[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        var CapturedSourceCodes<epic_internal>:[]int = external {}
+
+        EntityCode<epic_internal>(MaybeEntity:?entity)<reads>:int = external {}
+
+        OnXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+
+        MakeSource<epic_internal>()<transacts>:(/Verse.org:)Progression.progression_reward_source = external {}
+
+        MakeClassReward<epic_internal>()<transacts>:(/UnrealEngine.com:)Progression.xp_progression_reward = external {}
+
+        ReceivedCount<epic_internal>(MaybeRecipient:?(/Verse.org:)Progression.entity_progression_reward_recipient)<reads>:int = external {}
+
+        IsXPGrant<epic_internal>(Root:(/Verse.org:)Progression.progression_reward_grant, ExpectedRecipient:(/Verse.org:)Progression.progression_reward_recipient, ExpectedLevel:(/Verse.org:)Progression.progression_level, ExpectedAmount:int)<decides><reads>:void = external {}
+
+        IsEmptyRoot<epic_internal>(Root:(/Verse.org:)Progression.progression_reward_grant)<decides><reads>:void = external {}
+
+        TEST_XPProgressionReward_Setup<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_Teardown<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantSharedToBoth<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifySharedPaidOnce<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifySharedGrantForEach<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantSharedToEach<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifySharedPaidPerGrant<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyOwnLevelsPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantToOwnerOfNoLevel<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyOwnerOfNoLevelUnpaid<native_callable><epic_internal>():logic = external {}
+
+        PayBothTargets<epic_internal>(Payouts:int):?[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        TEST_XPProgressionReward_GrantWithBothTargets<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantWithBothTargetsTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyLevelPaidOverClass<native_callable><epic_internal>():logic = external {}
+
+        PayNoTarget<epic_internal>(Payouts:int):?[](/Verse.org:)Progression.progression_reward_grant = external {}
+
+        TEST_XPProgressionReward_GrantWithNoTarget<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantWithNoTargetTwice<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyNothingPaid<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_PreviewByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyPreviewPaidNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantAmountBelowOne<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyRefusalPaidNothing<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_GrantWithNoEntity<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPProgressionReward_VerifyNoEntity<native_callable><epic_internal>():logic = external {}
+
+    @hide_in_editor
+    test_recording_reward_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.reward_gameplay_reaction):
+        TestComponent<epic_internal>:xp_reaction_test_component
+
+        OnGrant<override>(Context:(/UnrealEngine.com:)Progression.reward_gameplay_reaction_context)<transacts>:void = external {}
+
+    @hide_in_editor
+    test_failing_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.gameplay_reaction):
+        Execute<override>(Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context)<transacts>:result(void, [](/UnrealEngine.com:)Progression.execute_gameplay_reaction_error) = external {}
+
+    @hide_in_editor
+    test_plain_recording_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.gameplay_reaction):
+        TestComponent<epic_internal>:xp_reaction_test_component
+
+        Execute<override>(Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context)<transacts>:result(void, [](/UnrealEngine.com:)Progression.execute_gameplay_reaction_error) = external {}
+
+    @hide_in_editor
+    test_fixed_level_xp_reaction<epic_internal> := class((/UnrealEngine.com:)Progression.xp_reaction):
+        FixedLevel<epic_internal>:(/Verse.org:)Progression.progression_level
+
+        OnGrant<override>(Context:(/UnrealEngine.com:)Progression.reward_gameplay_reaction_context)<transacts>:void = external {}
+
+    @hide_in_editor
+    xp_reaction_test_component<native><epic_internal> := class<final_super>(component):
+        TestPlayer<native><epic_internal>:player
+
+        OtherPlayer<native><epic_internal>:player
+
+        var CapturedSourceCodes<epic_internal>:[]int = external {}
+
+        var RewardRecipientCodes<epic_internal>:[]int = external {}
+
+        var RewardRecipientCounts<epic_internal>:[]int = external {}
+
+        var PlainTargetCodes<epic_internal>:[]int = external {}
+
+        var PlainSourceIsTarget<epic_internal>:[]logic = external {}
+
+        var MaybeSharedLevel<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybeAllowingLevel<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybeRefusingLevel<epic_internal>:?(/Verse.org:)Progression.progression_level = external {}
+
+        var MaybeOwnedTrackA<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeOwnedTrackB<epic_internal>:?test_progression_level_track = external {}
+
+        var MaybeOtherClassTrack<epic_internal>:?test_other_progression_level_track = external {}
+
+        var MaybeOtherPlayerTrack<epic_internal>:?test_progression_level_track = external {}
+
+        EntityCode<epic_internal>(MaybeEntity:?entity)<reads>:int = external {}
+
+        OnXPChanged<epic_internal>(Event:(/Verse.org:)Progression.xp_changed_event):void = external {}
+
+        RecordRewardGrant<epic_internal>(Recipients:[]entity)<transacts>:void = external {}
+
+        RecordPlainExecution<epic_internal>(Context:(/UnrealEngine.com:)Progression.gameplay_reaction_context)<transacts>:void = external {}
+
+        MakeContext<epic_internal>(Target:entity)<transacts>:(/UnrealEngine.com:)Progression.gameplay_reaction_context = external {}
+
+        MakeXPReward<epic_internal>(Level:?(/Verse.org:)Progression.has_progression_level, LevelClass:?subtype((/Verse.org:)Progression.has_progression_level), Amount:int)<transacts>:(/UnrealEngine.com:)Progression.xp_quest_reward = external {}
+
+        JoinEveryone<epic_internal>(MyQuest:progression_test_quest)<transacts>:?tuple([](/Verse.org:)Progression.quest_membership, [](/Verse.org:)Progression.quest_membership) = external {}
+
+        TEST_ClassTracks_Setup<native_callable><epic_internal>():logic = external {}
+
+        TeardownClassTracks<epic_internal>():void = external {}
+
+        TEST_Reaction_ExecuteByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteShared<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyShared<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_ExecuteLoss<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_VerifyLoss<native_callable><epic_internal>():logic = external {}
+
+        TEST_Reaction_UntargetedSucceeds<native_callable><epic_internal>():logic = external {}
+
+        TEST_ReactionReward_RewardOncePlainPerRecipient<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPReward_BuildsOneReaction<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPReward_GrantSharedOncePerGrant<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPReward_VerifySharedOncePerGrant<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPReward_GrantByClass<native_callable><epic_internal>():logic = external {}
+
+        TEST_XPReward_VerifyClassPerRecipient<native_callable><epic_internal>():logic = external {}
+
+@available {MinUploadedAtFNVersion := 4300}
+# Module import path: /UnrealEngine.com/QuestSchedulingFeatureTests
+QuestSchedulingFeatureTests<public> := module:
+    using {/Verse.org/SceneGraph}
+    using {/Verse.org/Assets}
+    using {/Verse.org/Simulation}
+    using {/Verse.org}
+    using {/UnrealEngine.com}
+    @experimental
+    @hide_in_editor
+    sched_test_observing_quest_base<native><epic_internal> := class<abstract>((/UnrealEngine.com:)Progression.modular_quest):
+        CanAdd<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void
+
+        OnRemove<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component):void
+
+    @experimental
+    @hide_in_editor
+    sched_test_observing_quest<epic_internal> := class<concrete>(sched_test_observing_quest_base):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+        var QuestExtensions<override>:[](/UnrealEngine.com:)Progression.quest_extension = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_no_expiration_quest<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.modular_quest):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+        var QuestExtensions<override>:[](/UnrealEngine.com:)Progression.quest_extension = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_self_bundled_quest_base<native><epic_internal> := class<abstract>((/UnrealEngine.com:)Progression.modular_quest, (/Verse.org:)Progression.has_quest_bundle):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_self_bundled_quest<epic_internal> := class<concrete>(sched_test_self_bundled_quest_base):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+        var QuestExtensions<override>:[](/UnrealEngine.com:)Progression.quest_extension = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_basic_expiring_quest_base<native><epic_internal> := class<abstract>((/UnrealEngine.com:)Progression.basic_quest, (/Verse.org:)Progression.has_quest_expiration):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_basic_expiring_quest<epic_internal> := class<concrete>(sched_test_basic_expiring_quest_base):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_sticky_quest<epic_internal> := class<concrete>((/UnrealEngine.com:)QuestSchedulingTests.sched_test_quest):
+        CanRemove<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_remove_throwing_quest<epic_internal> := class<concrete>((/UnrealEngine.com:)QuestSchedulingTests.sched_test_quest):
+        CanRemove<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @experimental
+    SchedTestObservingQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestNoExpirationQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestSelfBundledQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestBasicExpiringQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestStickyQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestRemoveThrowingQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_daily_event<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.daily_calendar_event):
+        ResetTimeOfDaySeconds<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_window_event<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.calendar_event):
+        StartTimeSeconds<override>:int = external {}
+
+        EndTimeSeconds<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_override_event<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.calendar_event):
+        GetStartTime<override>()<reads>:int = external {}
+
+        GetEndTime<override>()<reads>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_side_bundle_a<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_side_bundle_b<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_window_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_override_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_surface_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestSideBundleAType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    SchedTestSideBundleBType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_side_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_window_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_override_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_surface_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    SchedTestSideScheduleType<epic_internal>:concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    SchedTestWindowScheduleType<epic_internal>:concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    SchedTestOverrideScheduleType<epic_internal>:concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_observing_granter<native><epic_internal> := class<final_super>((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        OnGrant<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component, Quest:(/Verse.org:)Progression.quest):void
+
+    @experimental
+    @hide_in_editor
+    sched_test_resolution_granter<epic_internal> := class(sched_test_observing_granter):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_window_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_surface_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    quest_scheduling_feature_test_component<native><epic_internal> := class<final_super>(component):
+        AddResolutionGranter<native_callable><epic_internal>():sched_test_observing_granter = external {}
+
+        AddWindowGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        AddSurfaceGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        var GrantEventCount<epic_internal>:int = external {}
+
+        var RevokeEventCount<epic_internal>:int = external {}
+
+        WatchEvents<native_callable><epic_internal>(Granter:(/UnrealEngine.com:)Progression.scheduled_quest_granter_component, Manager:(/Verse.org:)Progression.quest_manager_component):logic = external {}
+
+        CountGrantEvent<epic_internal>(Quest:(/Verse.org:)Progression.quest):void = external {}
+
+        CountRevokeEvent<epic_internal>(Quest:(/Verse.org:)Progression.quest):void = external {}
+
+        GetGrantEventCount<native_callable><epic_internal>()<transacts>:int = external {}
+
+        GetRevokeEventCount<native_callable><epic_internal>()<transacts>:int = external {}
+
+@available {MinUploadedAtFNVersion := 4300}
+# Module import path: /UnrealEngine.com/QuestSchedulingTests
+QuestSchedulingTests<public> := module:
+    using {/Verse.org/SceneGraph}
+    using {/Verse.org/Assets}
+    using {/Verse.org/Simulation}
+    using {/Verse.org}
+    using {/UnrealEngine.com}
+    @experimental
+    @hide_in_editor
+    sched_test_quest<epic_internal> := class<abstract>((/UnrealEngine.com:)Progression.modular_quest):
+        var Objective<override>:(/Verse.org:)Progression.objective = external {}
+
+        var Collection<override>:(/Verse.org:)Progression.quest_collection = external {}
+
+        var QuestExtensions<override>:[](/UnrealEngine.com:)Progression.quest_extension = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_01<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_02<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_03<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_04<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_05<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_06<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_07<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_08<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_09<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_10<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_11<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_12<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_13<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_14<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_15<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_16<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_17<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_18<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_19<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_quest_20<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_refusing_quest<epic_internal> := class<concrete>(sched_test_quest):
+        CanAdd<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_throwing_quest<epic_internal> := class<concrete>(sched_test_quest):
+        CanAdd<override>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_flat_quest_a<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    @hide_in_editor
+    sched_test_flat_quest_b<epic_internal> := class<concrete>(sched_test_quest):
+
+
+    @experimental
+    SchedTestQuest01Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest02Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest03Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest04Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest05Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest06Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest07Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest08Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest09Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest10Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest11Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest12Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest13Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest14Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest15Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest16Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest17Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest18Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest19Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestQuest20Type<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestRefusingQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestThrowingQuestType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestFlatQuestAType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    SchedTestFlatQuestBType<epic_internal>:concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_event<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.calendar_event):
+        StartTimeSeconds<override>:int = external {}
+
+        EndTimeSeconds<override>:int = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_twenty_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_refusal_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_throwing_bundle<epic_internal> := class<concrete>((/Verse.org:)Progression.quest_bundle):
+        var Icon<override>:texture = external {}
+
+        var Name<override>:message = external {}
+
+        var Description<override>:message = external {}
+
+        var ShortDescription<override>:message = external {}
+
+        Quests<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_twenty_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_refusal_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_throwing_schedule<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.quest_schedule):
+        Event<override>:concrete_subtype((/UnrealEngine.com:)Progression.calendar_event) = external {}
+
+        Bundles<override>:[]concrete_subtype((/Verse.org:)Progression.quest_bundle) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_twenty_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_refusal_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_throwing_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_counting_granter<native><epic_internal> := class<final_super>((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        CanGrant<override><native>(Manager:(/Verse.org:)Progression.quest_manager_component)<decides><reads>:void
+
+    @experimental
+    @hide_in_editor
+    sched_test_mixed_granter<epic_internal> := class(sched_test_counting_granter):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+    @experimental
+    @hide_in_editor
+    sched_test_flat_chain_granter<epic_internal> := class((/UnrealEngine.com:)Progression.scheduled_quest_granter_component):
+        QuestsToGrant<override>:[]concrete_subtype((/Verse.org:)Progression.quest) = external {}
+
+        SchedulesToGrant<override>:[]concrete_subtype((/UnrealEngine.com:)Progression.quest_schedule) = external {}
+
+        var GrantedChainedQuest<epic_internal>:logic = external {}
+
+        OnGrant<override>(Manager:(/Verse.org:)Progression.quest_manager_component, Quest:(/Verse.org:)Progression.quest):void = external {}
+
+    @experimental
+    @hide_in_editor
+    quest_scheduling_test_component<native><epic_internal> := class<final_super>(component):
+        AddTwentyTypeGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        AddRefusalGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        AddThrowingGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        AddMixedGranter<native_callable><epic_internal>():sched_test_counting_granter = external {}
+
+        AddFlatChainGranter<native_callable><epic_internal>():(/UnrealEngine.com:)Progression.scheduled_quest_granter_component = external {}
+
+        ClassifyScheduleResult<native_callable><epic_internal>(Result:result([](/Verse.org:)Progression.quest, [](/UnrealEngine.com:)Progression.schedule_quest_error))<transacts>:int = external {}
+
+        var LastScheduleOutcome<epic_internal>:int = external {}
+
+        var LastScheduleQuests<epic_internal>:[](/Verse.org:)Progression.quest = external {}
+
+        SpawnScheduleQuests<native_callable><epic_internal>(Granter:(/UnrealEngine.com:)Progression.scheduled_quest_granter_component, Manager:(/Verse.org:)Progression.quest_manager_component):logic = external {}
+
+        AwaitScheduleQuests<epic_internal>(Granter:(/UnrealEngine.com:)Progression.scheduled_quest_granter_component, Manager:(/Verse.org:)Progression.quest_manager_component)<suspends>:void = external {}
+
+        CallScheduleQuests<native_callable><epic_internal>(Granter:(/UnrealEngine.com:)Progression.scheduled_quest_granter_component, Manager:(/Verse.org:)Progression.quest_manager_component)<transacts>:int = external {}
+
+        GetLastScheduleOutcome<native_callable><epic_internal>()<transacts>:int = external {}
+
+        GetLastScheduleQuests<native_callable><epic_internal>()<transacts>:[](/Verse.org:)Progression.quest = external {}

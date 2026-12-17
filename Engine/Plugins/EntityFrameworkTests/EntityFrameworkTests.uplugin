@@ -115,6 +115,10 @@
 		{
 			"Name": "RigVM",
 			"Enabled": true
+		},
+		{
+			"Name": "ACLPlugin",
+			"Enabled": true
 		}
 	],
 	"IsExperimentalVersion": false

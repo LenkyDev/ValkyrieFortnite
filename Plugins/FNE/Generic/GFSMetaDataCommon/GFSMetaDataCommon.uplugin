@@ -20,5 +20,11 @@
 	"SupportURL": "",
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
-	"Installed": false
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "FortUILibrary",
+			"Enabled": true
+		}
+	]
 }

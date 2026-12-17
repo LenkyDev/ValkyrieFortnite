@@ -6,29 +6,28 @@ ProgressionLevelFrameworkTests<epic_internal> := module:
     using {/Verse.org/SceneGraph}
     using {/Verse.org/Simulation}
     using {/Verse.org}
-    @experimental
     @hide_in_editor
     progression_level_extension_test_holder<epic_internal> := class:
         Level<epic_internal>:(/Verse.org:)Progression.progression_level = external {}
 
-    @experimental
     @hide_in_editor
     progression_level_extension_test_default_level<epic_internal> := class((/Verse.org:)Progression.modular_progression_level):
         LevelSteps<override>:[]int = external {}
 
         Extensions<override>:[](/Verse.org:)Progression.progression_level_extension = external {}
 
-    @experimental
     @hide_in_editor
     progression_level_extension_test_second_store<epic_internal> := class((/Verse.org:)Progression.excess_xp_extension):
 
 
-    @experimental
     @hide_in_editor
     progression_level_extension_test_second_curve<epic_internal> := class((/Verse.org:)Progression.repeating_levels_extension):
 
 
-    @experimental
+    @hide_in_editor
+    progression_level_extension_test_negating_filter<native><epic_internal> := class((/Verse.org:)Progression.progression_level_extension):
+
+
     @hide_in_editor
     progression_level_extension_test_component<native><epic_internal> := class<final_super>(component):
         var CapturedXPDeltas<epic_internal>:[]int = external {}
@@ -81,7 +80,6 @@ ProgressionLevelFrameworkTests<epic_internal> := module:
 
         TEST_Composition_VerifySettle<native_callable><epic_internal>():logic = external {}
 
-    @experimental
     @hide_in_editor
     progression_level_test_component<native><epic_internal> := class<final_super>(component):
         var CapturedXPDeltas<epic_internal>:[]int = external {}
@@ -126,7 +124,7 @@ ProgressionLevelFrameworkTests<epic_internal> := module:
 
         TEST_RestoreStateSanitized_Policy<native_callable><epic_internal>():logic = external {}
 
-        TEST_GetLevelProgress_Fraction<native_callable><epic_internal>():logic = external {}
+        TEST_GetCurrentLevelProgress_Fraction<native_callable><epic_internal>():logic = external {}
 
         TEST_Events_SetupLevelCrossing<native_callable><epic_internal>():logic = external {}
 

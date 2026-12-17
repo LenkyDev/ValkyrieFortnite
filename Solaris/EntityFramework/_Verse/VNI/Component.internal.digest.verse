@@ -9,7 +9,7 @@ using {/Verse.org/Temporary/EpicGamesRestricted/Network}
 using {/Verse.org/SpatialMath}
 # A `capsule_light_component` emits light in all directions into the scene from a capsule shaped source with a specified radius and length. A radius and length of 0 makes it a point light. You can use these
 # to simulate any kind of light sources that emit in all directions and need an elongated source shape, such as a long light bulb.
-capsule_light_component<native><public> := class<final>(light_component):
+capsule_light_component<native><public> := class<final>(light_component, bounded):
     # Set the visible light intensity emitted in SI unit Candela.
     # Specified before ColorFilter (which multiplies each color component after the intensity calculation and can change the effective intensity of the light).
     var Intensity<public>:float = external {}
@@ -24,6 +24,12 @@ capsule_light_component<native><public> := class<final>(light_component):
 
     # Length of the source capsule shape in centimeters along the local Z axis. Note that light shapes which intersect shadow casting geometry can cause shadowing artifacts.
     var SourceLength<public>:float = external {}
+
+    # Returns the bounded box of this component, in world space.
+    GetBoundedGlobalBox<override><native>()<reads>:bounded_box
+
+    # Returns the bounded box of this component, in local space.
+    GetBoundedLocalBox<override><native>()<reads>:bounded_box
 
 @experimental
 # Procedural capsule geometry.
@@ -571,7 +577,7 @@ ue_phys_sleep_type<native><epic_internal> := enum<open>:
 
 @available {MinUploadedAtFNVersion := 4100}
 @replicatable
-ue_collision_material<native><epic_internal> := struct<epic_internal>:
+ue_collision_material<native><epic_internal> := struct<predicts><epic_internal>:
     StaticFriction<native>:float = external {}
 
     DynamicFriction<native>:float = external {}
@@ -593,7 +599,8 @@ ue_collision_material<native><epic_internal> := struct<epic_internal>:
 has_ue_physics_properties<native><epic_internal> := interface<epic_internal>:
     GetGravityEnabled<native_callable><epic_internal>()<reads>:logic = external {}
 
-    SetGravityEnabled<native_callable><epic_internal>(In:logic):void = external {}
+    # Enables or disables gravity on the physics body and records the change in the resim buffer. Safe to call from a <predicts> context
+    SetGravityEnabled<native_callable><epic_internal>(In:logic)<transacts><predicts>:void = external {}
 
     GetGravityGroupIndex<native_callable><epic_internal>()<reads>:int = external {}
 
@@ -637,14 +644,14 @@ has_ue_physics_properties<native><epic_internal> := interface<epic_internal>:
 
     UpdateMassProperties<native_callable><epic_internal>():void = external {}
 
-    # Teleports the physics body to InTranslation/InRotation and records the change in the resim buffer. Resets linear and angular velocity
-    SetPhysicsTransform<native_callable><epic_internal>(InTranslation:(/Verse.org/SpatialMath:)vector3, InRotation:(/Verse.org/SpatialMath:)rotation)<transacts>:void = external {}
+    # Teleports the physics body to InTranslation/InRotation and records the change in the resim buffer. Safe to call from a <predicts> context. Resets linear and angular velocity
+    SetPhysicsTransform<native_callable><epic_internal>(InTranslation:(/Verse.org/SpatialMath:)vector3, InRotation:(/Verse.org/SpatialMath:)rotation)<transacts><predicts>:void = external {}
 
 @available {MinUploadedAtFNVersion := 4100}
-has_ue_physics_properties_impl<native><epic_internal> := class<final>:
+has_ue_physics_properties_impl<native><epic_internal> := class<final><predicts>:
     GetGravityEnabledImpl<native><epic_internal>()<reads>:logic
 
-    SetGravityEnabledImpl<native><epic_internal>(In:logic):void
+    SetGravityEnabledImpl<native><epic_internal>(In:logic)<transacts><predicts>:void
 
     GetGravityGroupIndexImpl<native><epic_internal>()<reads>:int
 
@@ -688,7 +695,7 @@ has_ue_physics_properties_impl<native><epic_internal> := class<final>:
 
     UpdateMassPropertiesImpl<native><epic_internal>():void
 
-    SetPhysicsTransformImpl<native><epic_internal>(InTranslation:(/Verse.org/SpatialMath:)vector3, InRotation:(/Verse.org/SpatialMath:)rotation)<transacts>:void
+    SetPhysicsTransformImpl<native><epic_internal>(InTranslation:(/Verse.org/SpatialMath:)vector3, InRotation:(/Verse.org/SpatialMath:)rotation)<transacts><predicts>:void
 
 @available {MinUploadedAtFNVersion := 4100}
 ue_phys_mat_combine_mode<native><epic_internal> := enum<open>:
@@ -1141,7 +1148,7 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 
     @available {MinUploadedAtFNVersion := 4110}
     @experimental
-    GetMeshPartsPredicts<native><epic_internal>()<transacts>:[]mesh_part
+    GetMeshPartsPredicts<native><epic_internal>()<transacts><predicts>:[]mesh_part
 
     OnPropertyChangedFromVerse<native><override>(PropertyName:string)<transacts>:void
 
@@ -1252,12 +1259,12 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
     # Returns the bounded box of this component, in world space.
     GetBoundedGlobalBox<override><native>()<reads>:bounded_box
 
-    GetBoundedGlobalBoxPredicts<native><epic_internal>()<reads>:bounded_box
+    GetBoundedGlobalBoxPredicts<native><epic_internal>()<reads><predicts>:bounded_box
 
     # Returns the bounded box of this component, in local space.
     GetBoundedLocalBox<override><native>()<reads>:bounded_box
 
-    GetBoundedLocalBoxPredicts<native><epic_internal>()<reads>:bounded_box
+    GetBoundedLocalBoxPredicts<native><epic_internal>()<reads><predicts>:bounded_box
 
     @experimental
     @experimental_always_overridden
@@ -1274,7 +1281,7 @@ mesh_part<native><epic_internal> := class<abstract><unique><epic_internal>(diagn
 
     HasDynamicsImpl<native><epic_internal>:has_dynamics_impl = external {}
 
-    HasUEPhysicsPropertiesImpl<native><epic_internal>:has_ue_physics_properties_impl = external {}
+    HasUEPhysicsPropertiesImpl<native><predicts><epic_internal>:has_ue_physics_properties_impl = external {}
 
     @available {MinUploadedAtFNVersion := 4200}
     HasOriginImpl<native><epic_internal>:has_origin_impl = external {}
@@ -1405,9 +1412,9 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
     # Controls if the `particle_system_component` should start enabled.
     var<private> Enabled<native><public>:logic = external {}
 
-    Play<native><public>():void
+    Play<native><public>()<predicts>:void
 
-    Stop<native><public>():void
+    Stop<native><public>()<predicts>:void
 
     @editable
     @replicated("")
@@ -1561,11 +1568,17 @@ physics_replication_component<native><epic_internal> := class<final_super><epic_
     @replicated("RepNotify")
     var VerseReplicatedMovement<native><epic_internal>:VerseRepMovement = external {}
 
-GetPhysicsSceneForEntity<native><epic_internal>(Entity:entity)<transacts><decides>:physics_scene_component
+    @replicated("RepNotify")
+    var ReplicatedScale<native><epic_internal>:(/Verse.org/SpatialMath:)vector3 = external {}
 
-EmptyOverlapHitsGenerator<native><epic_internal>()<transacts>:generator(overlap_hit)
+    @replicated("RepNotify")
+    var bReplicatedScaleValid<native><epic_internal>:logic = external {}
 
-EmptySweepHitsGenerator<native><epic_internal>()<transacts>:generator(sweep_hit)
+GetPhysicsSceneForEntity<native><epic_internal>(Entity:entity)<transacts><decides><predicts>:physics_scene_component
+
+EmptyOverlapHitsGenerator<native><epic_internal>()<transacts><predicts>:generator(overlap_hit)
+
+EmptySweepHitsGenerator<native><epic_internal>()<transacts><predicts>:generator(sweep_hit)
 
 # Find all objects in the scene that currently overlap this entity.
 (Entity:entity).FindOverlapHits<public>()<transacts>:generator(overlap_hit) = external {}
@@ -1576,6 +1589,8 @@ EmptySweepHitsGenerator<native><epic_internal>()<transacts>:generator(sweep_hit)
 # Find all objects in the scene that would overlap Volume if they were placed at GlobalTransform. NOTE: This entity defines the context(scene) for the query but does not otherwise take part in the sweep.
 (Entity:entity).FindOverlapHits<public>(GlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts>:generator(overlap_hit) = external {}
 
+(Entity:entity).FindOverlapHitsPredicts<epic_internal>(GlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts><predicts>:generator(overlap_hit) = external {}
+
 # Find objects in the scene that would intersect this entity if it were swept from its location along the Displacement vector. Returns the first object interacting as collision_interaction.Block, and all objects interacting as collision_interaction.Overlap encountered before the first block. Hits are sorted by hit distance, so the blocking hit will be last.
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3)<transacts>:generator(sweep_hit) = external {}
 
@@ -1585,7 +1600,7 @@ EmptySweepHitsGenerator<native><epic_internal>()<transacts>:generator(sweep_hit)
 # Find all objects in the scene that would intersect Volume if they were swept from GlobalTransform along the Displacement vector Hits are sorted by hit distance. NOTE: This entity defines the context(scene) for the query but does not otherwise take part in the sweep.
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts>:generator(sweep_hit) = external {}
 
-(Entity:entity).FindSweepHitsPredicts<epic_internal>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts>:generator(sweep_hit) = external {}
+(Entity:entity).FindSweepHitsPredicts<epic_internal>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts><predicts>:generator(sweep_hit) = external {}
 
 physics_scene_component<native><epic_internal> := class<final><final_super><epic_internal>(component):
     OnInitializedInternal<native><override>():void
@@ -1598,9 +1613,11 @@ physics_scene_component<native><epic_internal> := class<final><final_super><epic
 
     FindShapeOverlaps<native><public>(QueryShape:collision_volume, QueryTransform:(/Verse.org/SpatialMath:)transform)<transacts>:generator(overlap_hit)
 
+    FindShapeOverlapsPredicts<native><epic_internal>(QueryShape:collision_volume, QueryTransform:(/Verse.org/SpatialMath:)transform)<transacts><predicts>:generator(overlap_hit)
+
     FindShapeSweepHits<native><public>(QueryShape:collision_volume, QueryTransform:(/Verse.org/SpatialMath:)transform, QueryTraceVector:(/Verse.org/SpatialMath:)vector3)<transacts>:generator(sweep_hit)
 
-    FindShapeSweepHitsPredicts<native><epic_internal>(QueryShape:collision_volume, QueryTransform:(/Verse.org/SpatialMath:)transform, QueryTraceVector:(/Verse.org/SpatialMath:)vector3)<transacts>:generator(sweep_hit)
+    FindShapeSweepHitsPredicts<native><epic_internal>(QueryShape:collision_volume, QueryTransform:(/Verse.org/SpatialMath:)transform, QueryTraceVector:(/Verse.org/SpatialMath:)vector3)<transacts><predicts>:generator(sweep_hit)
 
     FindEntityOverlaps<native><public>(QueryEntity:entity, QueryTransform:(/Verse.org/SpatialMath:)transform)<transacts>:generator(overlap_hit)
 
@@ -1613,7 +1630,7 @@ player_primitive_data_component<native><epic_internal> := class<final_super>(com
 
     @transient
     # Subscribe to set the sibling mesh's custom primitive data per local player. The server triggers it with InvalidatePlayerPrimitiveData.
-    ComputePlayerPrimitiveDataEvent<native><epic_internal>:listenable(player_primitive_data_context) = external {}
+    ComputePlayerPrimitiveDataEvent<native><predicts><epic_internal>:listenable(player_primitive_data_context) = external {}
 
 # Payload of the AgentChangeEvent. Contains the previous and the current possessing agent.
 agent_changed_result<native><epic_internal> := struct:
@@ -1805,10 +1822,10 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
     var<private> AutoPlay<native><public>:logic = external {}
 
     # Play the sound asset
-    Play<native><public>():void
+    Play<native><public>()<predicts>:void
 
     # Stop the sound asset
-    Stop<native><public>():void
+    Stop<native><public>()<predicts>:void
 
     # Enable the sound component.
     Enable<override><native>():void
@@ -1831,6 +1848,18 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
     LoopsInternal<native><epic_internal>:logic = external {}
 
     OnPropertyChangedFromVerse<native><override>(PropertyName:string)<transacts>:void
+
+@experimental
+# Set a float MetaSound parameter by name. Client-predicted; the server authoritatively writes and replicates the value.
+(Component:sound_component).SetPredicts<native><epic_internal>(PropertyName:string, NewValue:float)<transacts><predicts>:void
+
+@experimental
+# Set an int MetaSound parameter by name. Client-predicted; the server authoritatively writes and replicates the value.
+(Component:sound_component).SetPredicts<native><epic_internal>(PropertyName:string, NewValue:int)<transacts><predicts>:void
+
+@experimental
+# Set a logic MetaSound parameter by name. Client-predicted; the server authoritatively writes and replicates the value.
+(Component:sound_component).SetPredicts<native><epic_internal>(PropertyName:string, NewValue:logic)<transacts><predicts>:void
 
 # A `sphere_light_component` emits light in all directions into the scene from a spherical source shape with a specified radius. A radius of 0 makes it a point light. You can use these
 # to simulate any kind of light sources that emit in all directions, such as a light bulb.

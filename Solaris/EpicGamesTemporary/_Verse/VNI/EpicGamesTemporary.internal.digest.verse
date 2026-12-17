@@ -309,13 +309,13 @@
     # 3-dimensional vector with `float` components.
     (/UnrealEngine.com/Temporary/SpatialMath:)vector3<native><public> := struct<concrete><computes><persistable>:
         @editable
-        X<native><public>:float = external {}
+        X<native><predicts><public>:float = external {}
 
         @editable
-        Y<native><public>:float = external {}
+        Y<native><predicts><public>:float = external {}
 
         @editable
-        Z<native><public>:float = external {}
+        Z<native><predicts><public>:float = external {}
 
     # Makes a unit `vector3` pointing in the positive X axis (forward)
     XAxis<epic_internal>()<computes>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
@@ -365,7 +365,7 @@
     (V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)Length<public>()<reads>:float = external {}
 
     # Returns the squared length of `V`.
-    (V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)LengthSquared<public>()<computes>:float = external {}
+    (V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)LengthSquared<public>()<computes><predicts>:float = external {}
 
     # Returns the length of `V` as if `V.Z = 0.0`.
     (V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).LengthXY<public>()<reads>:float = external {}
@@ -434,12 +434,12 @@ UI<public> := module:
     using {/Verse.org/Simulation}
     @replicatable
     # 2-dimensional vector with `float` components.
-    (/UnrealEngine.com/Temporary/UI:)vector2<native><public> := struct<concrete><computes><persistable>:
+    (/UnrealEngine.com/Temporary/UI:)vector2<native><public> := struct<concrete><computes><persistable><predicts>:
         @editable
-        X<native><public>:float = external {}
+        X<native><predicts><public>:float = external {}
 
         @editable
-        Y<native><public>:float = external {}
+        Y<native><predicts><public>:float = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by inverting the `SurfaceNormal` component of `Direction`.
@@ -482,31 +482,31 @@ UI<public> := module:
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by inverting the signs of `Operand`.
-    (/UnrealEngine.com/Temporary/UI:)prefix'-'<public>(Operand:(/UnrealEngine.com/Temporary/UI:)vector2)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)prefix'-'<public>(Operand:(/UnrealEngine.com/Temporary/UI:)vector2)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by component-wise addition of `Left` and `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'+'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'+'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by component-wise subtraction of `Right` from `Left`.
-    (/UnrealEngine.com/Temporary/UI:)operator'-'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'-'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by component-wise multiplication of `Left` and `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:float)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:float)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by multiplying the components of `Right` by `Left`.
-    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:float, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:float, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by dividing the components of `Left` by `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'/'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:float)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'/'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:float)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by component-wise division of `Left` by `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'/'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'/'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2, Right:(/UnrealEngine.com/Temporary/UI:)vector2)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2` by converting the components of `V` to `float`s.
@@ -526,25 +526,25 @@ UI<public> := module:
     (/UnrealEngine.com/Temporary/UI:)IsAlmostEqual<public>(V1:(/UnrealEngine.com/Temporary/UI:)vector2, V2:(/UnrealEngine.com/Temporary/UI:)vector2, AbsoluteTolerance:float)<computes><decides>:void = external {}
 
     # 2-dimensional vector with `int` components.
-    (/UnrealEngine.com/Temporary/UI:)vector2i<native><public> := struct<concrete><computes><persistable>:
+    (/UnrealEngine.com/Temporary/UI:)vector2i<native><public> := struct<concrete><computes><persistable><predicts>:
         @editable
-        X<native><public>:int = external {}
+        X<native><predicts><public>:int = external {}
 
         @editable
-        Y<native><public>:int = external {}
+        Y<native><predicts><public>:int = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Returns the dot product of `V1` and `V2`.
-    (/UnrealEngine.com/Temporary/UI:)DotProduct<public>(V1:(/UnrealEngine.com/Temporary/UI:)vector2i, V2:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:int = external {}
+    (/UnrealEngine.com/Temporary/UI:)DotProduct<public>(V1:(/UnrealEngine.com/Temporary/UI:)vector2i, V2:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:int = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` that is component-wise equal to `V1` and `V2`.
     # Fails if any component of `V1` does not equal the corresponding component of `V2`.
-    (/UnrealEngine.com/Temporary/UI:)Equals<public>(V1:(/UnrealEngine.com/Temporary/UI:)vector2i, V2:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><decides>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)Equals<public>(V1:(/UnrealEngine.com/Temporary/UI:)vector2i, V2:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><decides><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `string` representation of `V`.
-    (/UnrealEngine.com/Temporary/UI:)ToString<public>(V:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:string = external {}
+    (/UnrealEngine.com/Temporary/UI:)ToString<public>(V:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:string = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by component-wise truncation of `V` to `ints`s.
@@ -552,20 +552,20 @@ UI<public> := module:
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by inverting the signs of `Operand`.
-    (/UnrealEngine.com/Temporary/UI:)prefix'-'<public>(Operand:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)prefix'-'<public>(Operand:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by component-wise addition of `Left` and `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'+'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'+'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by component-wise subtraction of `Right` from `Left`.
-    (/UnrealEngine.com/Temporary/UI:)operator'-'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'-'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by multiplying the components of `Left` by `Right`.
-    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:int)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:(/UnrealEngine.com/Temporary/UI:)vector2i, Right:int)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
 
     @available {MinUploadedAtFNVersion := 4400}
     # Makes a `vector2i` by multiplying the components of `Right` by `Left`.
-    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:int, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}
+    (/UnrealEngine.com/Temporary/UI:)operator'*'<public>(Left:int, Right:(/UnrealEngine.com/Temporary/UI:)vector2i)<computes><predicts>:(/UnrealEngine.com/Temporary/UI:)vector2i = external {}

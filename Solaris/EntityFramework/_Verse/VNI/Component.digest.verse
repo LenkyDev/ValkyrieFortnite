@@ -527,9 +527,9 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
     # Controls if the `particle_system_component` should start enabled.
     var<private> Enabled<native><public>:logic = external {}
 
-    Play<native><public>():void
+    Play<native><public>()<predicts>:void
 
-    Stop<native><public>():void
+    Stop<native><public>()<predicts>:void
 
     @editable
     # Controls if the `particle_system_component` should play the simulation automatically when added to the scene, or when enabled from a disabled state.
@@ -604,10 +604,10 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
     var<private> AutoPlay<native><public>:logic = external {}
 
     # Play the sound asset
-    Play<native><public>():void
+    Play<native><public>()<predicts>:void
 
     # Stop the sound asset
-    Stop<native><public>():void
+    Stop<native><public>()<predicts>:void
 
     # Enable the sound component.
     Enable<override><native>():void

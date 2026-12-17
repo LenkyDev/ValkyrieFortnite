@@ -7,16 +7,18 @@ VerbFrameworkTests<public> := module:
     using {/Verse.org/SceneGraph}
     using {/UnrealEngine.com}
     @hide_in_editor
-    test_verb_filter<epic_internal> := class((/UnrealEngine.com:)Progression.verb_filter):
+    test_verb_filter<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.verb_filter(scene_event)):
+        GetEventType<override>()<computes>:subtype(scene_event) = external {}
+
         var ShouldFailEvaluation<epic_internal>:logic = external {}
 
-        Evaluate<override>(SceneEvent:scene_event)<decides>:void = external {}
+        Evaluate<override>(Event:scene_event)<decides><reads>:void = external {}
 
-        GetDelta<override>(SceneEvent:scene_event):float = external {}
+        GetDelta<override>(Event:scene_event)<reads>:float = external {}
 
     @hide_in_editor
-    test_verb_filter_failing<epic_internal> := class(test_verb_filter):
-        Evaluate<override>(SceneEvent:scene_event)<decides>:void = external {}
+    test_verb_filter_failing<epic_internal> := class<concrete>(test_verb_filter):
+        Evaluate<override>(Event:scene_event)<decides><reads>:void = external {}
 
     @hide_in_editor
     test_scene_event<native><epic_internal> := class(scene_event):
@@ -27,6 +29,12 @@ VerbFrameworkTests<public> := module:
     @hide_in_editor
     basic_scene_event<epic_internal> := class(scene_event):
         var Received<epic_internal>:logic = external {}
+
+    @hide_in_editor
+    test_typed_verb_filter<epic_internal> := class<concrete>((/UnrealEngine.com:)Progression.verb_filter(test_scene_event)):
+        GetEventType<override>()<computes>:subtype(scene_event) = external {}
+
+        Evaluate<override>(Event:test_scene_event)<decides><reads>:void = external {}
 
     @hide_in_editor
     verb_test_component<native><epic_internal> := class<final_super>(component):
@@ -50,6 +58,10 @@ VerbFrameworkTests<public> := module:
 
         TEST_Shared_BroadcastMessage_Evaluation<native_callable><epic_internal>():logic = external {}
 
+        TEST_Shared_BroadcastMessage_Mutation<native_callable><epic_internal>():logic = external {}
+
+        TEST_Shared_BroadcastMessage_TypeGate<native_callable><epic_internal>():logic = external {}
+
         TEST_Shared_BroadcastMessage_Interop<native_callable><epic_internal>():logic = external {}
 
         TEST_Static_RegisterAndUnregister_VerbFilter<native_callable><epic_internal>():logic = external {}
@@ -60,17 +72,9 @@ VerbFrameworkTests<public> := module:
 
         TEST_Static_BroadcastMessage_Evaluation<native_callable><epic_internal>():logic = external {}
 
+        TEST_Static_BroadcastMessage_TypeGate<native_callable><epic_internal>():logic = external {}
+
         TEST_Static_BroadcastMessage_Interop<native_callable><epic_internal>():logic = external {}
-
-        TEST_Instanced_RegisterAndUnregister_VerbFilter<native_callable><epic_internal>():logic = external {}
-
-        TEST_Instanced_RegisterAndUnregister_Participant<native_callable><epic_internal>():logic = external {}
-
-        TEST_Instanced_BroadcastMessage_Participant<native_callable><epic_internal>():logic = external {}
-
-        TEST_Instanced_BroadcastMessage_Evaluation<native_callable><epic_internal>():logic = external {}
-
-        TEST_Instanced_BroadcastMessage_Interop<native_callable><epic_internal>():logic = external {}
 
         TEST_VerbMessageType_RegisterAndUnregister<native_callable><epic_internal>():logic = external {}
 

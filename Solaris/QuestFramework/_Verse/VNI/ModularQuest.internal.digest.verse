@@ -27,11 +27,13 @@ using {/Verse.org/Native}
 
         OnComplete<override><native><native_callable>(Reason:(/Verse.org:)Progression.complete_objective_reason)<transacts>:void
 
+        SetQuestExtensions<override><native><final>(InExtensions:[]quest_extension)<transacts>:void
+
         CanGrantRewards<override>(Memberships:[](/Verse.org:)Progression.quest_membership)<reads>:result(void, []quest_reward_error) = external {}
 
         ExtensionGrantRefusals<epic_internal>(Memberships:[](/Verse.org:)Progression.quest_membership)<reads>:[][]quest_reward_error = external {}
 
-    quest_extension<native><epic_internal> := class<abstract><castable><epic_internal>:
+    quest_extension<native><epic_internal> := class<abstract><castable><final_super_base><epic_internal>:
         OnActivate<native><native_callable><epic_internal>():void
 
         OnDeactivate<native><native_callable><epic_internal>():void

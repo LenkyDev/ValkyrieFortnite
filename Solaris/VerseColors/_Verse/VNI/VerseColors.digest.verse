@@ -9,15 +9,15 @@ Colors<public> := module:
     color<native><public> := struct<concrete><computes><persistable><uht_comparable>:
         @editable
         # Red component of this `color`.
-        R<native><public>:float = external {}
+        R<native><predicts><public>:float = external {}
 
         @editable
         # Green component of this `color`.
-        G<native><public>:float = external {}
+        G<native><predicts><public>:float = external {}
 
         @editable
         # Blue component of this `color`.
-        B<native><public>:float = external {}
+        B<native><predicts><public>:float = external {}
 
     # Makes an ACES 2065-1 `color` from the component-wise sum of `c0` and `c1`.
     (/Verse.org/Colors:)operator'+'<native><public>(c0:color, c1:color)<converges>:color
@@ -389,11 +389,11 @@ Colors<public> := module:
     color_alpha<native><public> := struct<concrete><computes><persistable><uht_comparable>:
         @editable
         # `Color` component of this `color_alpha`.
-        Color<native><public>:color = external {}
+        Color<native><predicts><public>:color = external {}
 
         @editable
         # Alpha component of this `color_alpha`.
-        A<native><public>:float = external {}
+        A<native><predicts><public>:float = external {}
 
     @available {MinUploadedAtFNVersion := 3800}
     # Makes a new `color_alpha` from individual `R`, `G`, `B`, `A` component values.

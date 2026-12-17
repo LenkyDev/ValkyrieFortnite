@@ -22,8 +22,8 @@ AgentUtils<epic_internal> := module:
 
 # Module import path: /Fortnite.com/Framework/Competitive
 Competitive<epic_internal> := module:
-    using {/Verse.org/SceneGraph}
     using {/Verse.org/Simulation}
+    using {/Verse.org/SceneGraph}
     ranked_leaderboard_params<native><epic_internal> := struct:
         GameIdOverride<native><public>:?string = external {}
 
@@ -67,7 +67,8 @@ Competitive<epic_internal> := module:
 
         Value<native><public>:int = external {}
 
-    competitive_manager<native><epic_internal> := class<internal>:
+    @hide_in_editor
+    competitive_manager<native><epic_internal> := class<final_super><internal>(component):
         # Sends tournaments stats for this team to the Events Service
         SendTournamentStatsForTeam<native><epic_internal>(InTeam:team, StatsMap:[string]int, ?GameIdOverride:string = external {}):void
 
@@ -84,13 +85,13 @@ Competitive<epic_internal> := module:
 
 # Module import path: /Fortnite.com/Framework/CVarUtils
 CVarUtils<epic_internal> := module:
-    IsCVarEnabled<native><epic_internal>(CVarName:string)<transacts><decides>:void
+    (/Fortnite.com/Framework/CVarUtils:)IsCVarEnabled<native><epic_internal>(CVarName:string)<transacts><decides>:void
 
-    GetCVarAsLogic<native><epic_internal>(CVarName:string)<transacts><decides>:logic
+    (/Fortnite.com/Framework/CVarUtils:)GetCVarAsLogic<native><epic_internal>(CVarName:string)<transacts><decides>:logic
 
-    GetCVarAsFloat<native><epic_internal>(CVarName:string)<transacts><decides>:float
+    (/Fortnite.com/Framework/CVarUtils:)GetCVarAsFloat<native><epic_internal>(CVarName:string)<transacts><decides>:float
 
-    GetCVarAsInt<native><epic_internal>(CVarName:string)<transacts><decides>:int
+    (/Fortnite.com/Framework/CVarUtils:)GetCVarAsInt<native><epic_internal>(CVarName:string)<transacts><decides>:int
 
 # Module import path: /Fortnite.com/Framework/Analytics
 Analytics<epic_internal> := module:
@@ -163,6 +164,18 @@ Matchmaking<epic_internal> := module:
 
         bSkippedRequestDueToTTL<native><public>:logic = external {}
 
+    # The struct of match sizing resolved from the matchmaking assignment.
+    match_settings<native><epic_internal> := struct<concrete>:
+        PlayersPerSquad<native><public>:int = external {}
+
+        PlayersPerTeam<native><public>:int = external {}
+
+        PlayersPerMatch<native><public>:int = external {}
+
+        MaxPartySize<native><public>:int = external {}
+
+        TeamsPerMatch<native><public>:int = external {}
+
     # A player agent method to play again.
     (InAgent:agent).PlayAgain<native><epic_internal>():void
 
@@ -183,6 +196,9 @@ Matchmaking<epic_internal> := module:
 
     # Get a matchmaking attribute from the session as a string
     (InSimulationEntity:simulation_entity).GetMatchmakingAttributeAsString<native><epic_internal>(AttributeKey:string)<transacts><decides>:string
+
+    # Get the match settings the matchmaking service sized this match
+    (InSimulationEntity:simulation_entity).GetMatchSettings<native><epic_internal>()<transacts><decides>:match_settings
 
     # Method to check if the match being played is ranked or not.
     IsMatchRanked<native><epic_internal>(Playspace:fort_playspace)<transacts><decides>:void

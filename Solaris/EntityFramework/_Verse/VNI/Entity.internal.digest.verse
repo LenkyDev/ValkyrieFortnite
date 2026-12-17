@@ -85,10 +85,11 @@ bounded<native><epic_internal> := interface:
 component<native><public> := class<abstract><unique><castable><final_super_base>(diagnosable):
     @allow_self_reference
     @experimental_always_overridden
+    @predicts_extern
     # The parent entity of this component.
     #   * Components must have a parent entity pointer provided when being constructed.
     #   * Components cannot be moved between parents.
-    Entity<native><public>:entity
+    Entity<native><predicts><public>:entity
 
     # Called when the component is added to an entity using `entity.AddComponents`.
     #   * Components can check for dependent sibling components at this stage through `entity.GetComponents`.
@@ -139,7 +140,7 @@ component<native><public> := class<abstract><unique><castable><final_super_base>
     # Succeeds if the component is currently in the scene.
     #   * After `OnAddedToScene` is called this call succeeds.
     #   * After `OnRemovingFromScene` is called this call fails.
-    IsInScene<native><final><public>()<decides><reads>:void
+    IsInScene<native><final><public>()<decides><reads><predicts>:void
 
     # Succeeds if the component is currently simulating.
     #   * After `OnBeginSimulation` is called this call succeeds.
@@ -225,10 +226,10 @@ entity<native><public> := class<concrete><unique><transacts><castable>(diagnosab
     # Succeeds and returns the child component of type `component_type` if it exists and is accessible from the calling context.
     #   Note: When called during the AddedToScene or BeginSimulation phase, it will make sure the returned component has achieved the corresponding phase.
     #   Fails if no component of `component_type` exists or can be accessed.
-    GetComponent<native><final><public>(component_type:castable_subtype(component))<decides><reads>:component_type
+    GetComponent<native><final><public>(component_type:castable_subtype(component))<decides><reads><predicts>:component_type
 
     # Returns the child components belonging to this entity which are accessible from the calling context.
-    GetComponents<native><final><public>()<reads>:[]component
+    GetComponents<native><final><public>()<reads><predicts>:[]component
 
     # Adds the provided components to the entity.
     #   * A component should only be added to the entity it was constructed with. Adding it to a different entity is not supported and should not be relied upon.
@@ -283,7 +284,7 @@ entity<native><public> := class<concrete><unique><transacts><castable>(diagnosab
 #   * Succeeds once the entity is added under the simulation entity or under another entity already in the scene.
 #   * Fails once the entity, or an entity above it, is removed from the scene with `RemoveFromParent`.
 #   * Callable from <predicts> code: code that keeps a reference to an entity can check it before it reads the entity.
-(InEntity:entity).IsInScene<native><public>()<decides><reads>:void
+(InEntity:entity).IsInScene<native><public>()<decides><reads><predicts>:void
 
 @predicts_compatible
 # Reference type to editor defined prefab. Only generated digest code should reference this type.
@@ -601,10 +602,10 @@ transform_component<native><public> := class<final><final_super>(component):
     var Origin<public>:?origin = external {}
 
 # Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform. From <predicts> code on a client, a transform that follows an origin other than an entity, itself or through an ancestor, refuses the read: a resimulation never rewinds what such an origin follows.
-(InEntity:entity).GetGlobalTransform<native><public>()<transacts>:(/Verse.org/SpatialMath:)transform
+(InEntity:entity).GetGlobalTransform<native><public>()<transacts><predicts>:(/Verse.org/SpatialMath:)transform
 
-@deprecated {Message := "Use GetGlobalTransform."}
-(InEntity:entity).GetGlobalTransformPredicts<epic_internal>()<transacts>:(/Verse.org/SpatialMath:)transform = external {}
+@deprecated {Message := "Use GetGlobalTransform, which carries \<predicts\>."}
+(InEntity:entity).GetGlobalTransformPredicts<epic_internal>()<transacts><predicts>:(/Verse.org/SpatialMath:)transform = external {}
 
 # Returns the local transform of this entity, in the case the entity does not have a transform_component it will return identity
 (InEntity:entity).GetLocalTransform<native><public>()<transacts>:(/Verse.org/SpatialMath:)transform
@@ -613,10 +614,10 @@ transform_component<native><public> := class<final><final_super>(component):
 (InEntity:entity).GetOrigin<native><public>()<transacts><decides>:origin
 
 # Sets the global transform of this entity, in the case the entity does not have a transform_component it will create one and set its global transform, except from <predicts> code on a client, which can't add one: give the entity its transform_component outside <predicts>. From <predicts> code on a client it moves the local copy, which the replicated transform later confirms or corrects, unless something outside Scene Graph drives that transform, such as a character's movement, or it follows an origin, itself or through an ancestor, where the write is refused.
-(InEntity:entity).SetGlobalTransform<native><public>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
+(InEntity:entity).SetGlobalTransform<native><public>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts><predicts>:void
 
-@deprecated {Message := "Use SetGlobalTransform."}
-(InEntity:entity).SetGlobalTransformPredicts<epic_internal>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void = external {}
+@deprecated {Message := "Use SetGlobalTransform, which carries \<predicts\>."}
+(InEntity:entity).SetGlobalTransformPredicts<epic_internal>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts><predicts>:void = external {}
 
 # Sets the local transform of this entity, in the case the entity does not have a transform_component it will create one and set its local transform
 (InEntity:entity).SetLocalTransform<native><public>(NewLocalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void

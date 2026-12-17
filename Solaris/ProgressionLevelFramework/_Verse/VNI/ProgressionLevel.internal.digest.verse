@@ -4,7 +4,6 @@ using {/Verse.org/Native}
 # Module import path: /Verse.org/Progression
 Progression<public> := module:
     using {/Verse.org/SceneGraph}
-    @experimental
     delayed_xp_extension<native><epic_internal> := class(progression_level_extension, has_delayed_xp):
         FilterIncomingXP<override><native>(Amount:int, Source:?entity):int
 
@@ -14,7 +13,16 @@ Progression<public> := module:
 
         DiscardDelayedXP<override><native>():void
 
-    @experimental
+        bPersistProgress<native><epic_internal>:logic = external {}
+
+        SnapshotProgress<override>()<reads>:progression_level_extension_progress_data = external {}
+
+        RestoreProgress<override>(Data:progression_level_extension_progress_data):progression_level_extension_progress_data = external {}
+
+        GetDelayedLifetimeXP<native><epic_internal>()<reads>:int
+
+        RestoreHeldXP<native><epic_internal>(DelayedXP:int, DelayedLifetimeXP:int):void
+
     excess_xp_extension<native><epic_internal> := class(progression_level_extension, has_excess_xp):
         FilterXPPastCap<override><native>(Amount:int, Source:?entity):int
 
@@ -24,7 +32,10 @@ Progression<public> := module:
 
         RestoreExcessXP<native><epic_internal>(Amount:int):void
 
-    @experimental
+        SnapshotProgress<override>()<reads>:progression_level_extension_progress_data = external {}
+
+        RestoreProgress<override>(Data:progression_level_extension_progress_data):progression_level_extension_progress_data = external {}
+
     has_delayed_xp<epic_internal> := interface(progression_level_policy):
         GetDelayedXP<epic_internal>()<reads>:int
 
@@ -32,15 +43,12 @@ Progression<public> := module:
 
         DiscardDelayedXP<epic_internal>():void
 
-    @experimental
     has_excess_xp<epic_internal> := interface(progression_level_policy):
         GetExcessXP<epic_internal>()<reads>:int
 
-    @experimental
-    has_progression_level<epic_internal> := interface:
+    has_progression_level<native><epic_internal> := interface:
         GetLevel<epic_internal>()<reads>:progression_level
 
-    @experimental
     has_repeating_levels<epic_internal> := interface(progression_level_policy):
         RepeatedStepInflation<epic_internal>:float = external {}
 
@@ -48,18 +56,15 @@ Progression<public> := module:
 
         GetRepeatDepth<epic_internal>()<reads>:int
 
-    @experimental
     modular_progression_level<native><epic_internal> := class(progression_level):
         Extensions<native><epic_internal>:[]progression_level_extension = external {}
 
         FindExtension<epic_internal>(ExtensionType:castable_subtype(progression_level_policy))<decides><reads>:ExtensionType = external {}
 
-    @experimental
     progression_level_sanitize_policy<native><epic_internal> := enum:
         KeepLevel
         KeepXP
 
-    @experimental
     progression_level<native><epic_internal> := class<unique>:
         LevelSteps<native><epic_internal>:[]int = external {}
 
@@ -75,7 +80,7 @@ Progression<public> := module:
 
         GetLevel<native><final><epic_internal>()<reads>:int
 
-        GetLevelProgress<native><final><epic_internal>()<reads>:float
+        GetCurrentLevelProgress<native><final><epic_internal>()<reads>:float
 
         GetXPIntoCurrentLevel<native><final><epic_internal>()<reads>:int
 
@@ -99,7 +104,6 @@ Progression<public> := module:
 
         GetFractionalLevel<native><final><epic_internal>()<reads>:float
 
-    @experimental
     progression_level_changed_event<native><epic_internal> := class(scene_event):
         ProgressionLevel<native><epic_internal>:?progression_level = external {}
 
@@ -109,11 +113,23 @@ Progression<public> := module:
 
         Source<native><epic_internal>:?entity = external {}
 
-    @experimental
     progression_level_policy<epic_internal> := interface<castable>:
 
 
-    @experimental
+    progression_level_extension_progress_data<epic_internal> := class<final><persistable><computes>:
+        ExcessXP<epic_internal>:?int = external {}
+
+        DelayedXP<epic_internal>:?delayed_xp_progress_data = external {}
+
+    delayed_xp_progress_data<epic_internal> := class<final><persistable><computes>:
+        DelayedXP<epic_internal>:int = external {}
+
+        DelayedLifetimeXP<epic_internal>:int = external {}
+
+    MergeExtensionProgress<epic_internal>(Data:progression_level_extension_progress_data, Added:progression_level_extension_progress_data)<computes>:progression_level_extension_progress_data = external {}
+
+    RemoveExtensionProgress<epic_internal>(Data:progression_level_extension_progress_data, Claimed:progression_level_extension_progress_data)<computes>:progression_level_extension_progress_data = external {}
+
     progression_level_extension<native><epic_internal> := class<abstract><castable>(progression_level_policy):
         FilterIncomingXP<native><protected>(Amount:int, Source:?entity):int
 
@@ -131,7 +147,12 @@ Progression<public> := module:
 
         GetOwningLevel<native><final><epic_internal>()<decides><reads>:progression_level
 
-    @experimental
+        SnapshotProgress<epic_internal>()<reads>:progression_level_extension_progress_data = external {}
+
+        RestoreProgress<epic_internal>(Data:progression_level_extension_progress_data):progression_level_extension_progress_data = external {}
+
+    GetLevelsOwnedBy<native><epic_internal>(Owner:entity, HostClass:subtype(has_progression_level))<reads>:[]progression_level
+
     repeating_levels_extension<native><epic_internal> := class(progression_level_extension, has_repeating_levels):
         RepeatedStepInflation<override><native>:float = external {}
 
@@ -149,7 +170,6 @@ Progression<public> := module:
 
         CumulativeXPForLevel<override><native>(Level:int)<reads>:int
 
-    @experimental
     xp_changed_event<native><epic_internal> := class(scene_event):
         ProgressionLevel<native><epic_internal>:?progression_level = external {}
 

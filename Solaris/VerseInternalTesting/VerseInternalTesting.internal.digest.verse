@@ -279,6 +279,122 @@ VerseFramework<public> := module:
 
     PublishPlayerCountSamplesWithHold<epic_internal>(Playspace:fort_playspace, Token:string, HoldSeconds:float)<suspends>:void = external {}
 
+    # Module import path: /Fortnite.com/VerseInternalTesting/VerseFramework/PredictsTrace
+    PredictsTrace<epic_internal> := module:
+        using {/Fortnite.com/Characters}
+        using {/Verse.org/Simulation}
+        using {/UnrealEngine.com/Temporary/Diagnostics}
+        PredictsTestMarkerPrefix<epic_internal>:string = external {}
+
+        PredictsTestExpectSegment<epic_internal>:string = external {}
+
+        predicts_trace_log_channel<epic_internal> := class(log_channel):
+
+
+        predicts_trace_node<epic_internal> := enum:
+            Client
+            Server
+
+        predicts_trace_step<epic_internal> := struct:
+            Step<public>:string
+
+            Node<public>:predicts_trace_node
+
+            MustFollow<public>:?string = external {}
+
+            CounterAfter<public>:?string = external {}
+
+        predicts_trace_context<epic_internal> := struct:
+            Event<public>:any
+
+            FuncCount<public>:int = external {}
+
+        predicts_trace_case<epic_internal> := struct:
+            Name<public>:string
+
+            Func<public>:type {_()<suspends>:void}
+
+            Trace<public>:[]predicts_trace_step
+
+            Category<public>:[]string = external {}
+
+            TimeoutOverride<public>:?float = external {}
+
+            Dependencies<public>:[]string = external {}
+
+        predicts_trace_device<epic_internal> := class(test_device):
+            Logger<predicts><epic_internal>:log = external {}
+
+            PlainLog<epic_internal>:log = external {}
+
+            var OptionalAgent<epic_internal>:?agent = external {}
+
+            var TraceCounter<predicts><epic_internal>:int = external {}
+
+            TraceCases<epic_internal>()<transacts>:[]predicts_trace_case = external {}
+
+            SubscribeAll<epic_internal>()<suspends>:void = external {}
+
+            var SubscribedPredictsContexts<epic_internal>:[]predicts_trace_context = external {}
+
+            var ObservedServerSteps<epic_internal>:[]string = external {}
+
+            NotePredictsContext<epic_internal>(Event:any, FuncCount:int):void = external {}
+
+            var Subscriptions<epic_internal>:[]cancelable = external {}
+
+            NoteSubscription<epic_internal>(Subscription:cancelable):void = external {}
+
+            RegisterTests<override>():void = external {}
+
+            BeforeAll<override>()<suspends>:void = external {}
+
+            var HaveSubscribed<epic_internal>:logic = external {}
+
+            var SetupFailure<epic_internal>:?string = external {}
+
+            ReportSetupFailure<epic_internal>(Reason:string):void = external {}
+
+            SubscribeOnce<epic_internal>()<suspends>:void = external {}
+
+            AfterAll<override>()<suspends>:void = external {}
+
+            PublishDeclaredTraces<epic_internal>()<suspends>:void = external {}
+
+            ReportPredictsNotRunnable<epic_internal>(Context:string):void = external {}
+
+            StartClientRegistrationReporting<epic_internal>():void = external {}
+
+            var HaveClientsSubscriptionsSettled<epic_internal>:logic = external {}
+
+            AwaitClientRegistration<epic_internal>()<suspends>:void = external {}
+
+            AreHandlersRegisteredOnClients<epic_internal>()<transacts><decides>:void = external {}
+
+            AwaitAuthorityReplication<epic_internal>()<suspends>:void = external {}
+
+            HaveClientsAppliedFields<epic_internal>()<transacts><decides>:void = external {}
+
+            var AwaitedCheckpoint<epic_internal>:string = external {}
+
+            AwaitClientCheckpoint<epic_internal>(Name:string, TimeoutSeconds:float)<suspends>:logic = external {}
+
+            HasPredictingClientReachedAwaitedCheckpoint<epic_internal>()<transacts><decides>:void = external {}
+
+            LogMarker<epic_internal>(CaseAndStep:string)<predicts>:void = external {}
+
+            EmitMarker<epic_internal>(Counter:int, CaseAndStep:string)<computes><predicts>:void = external {}
+
+            LogServerMarker<epic_internal>(CaseAndStep:string):void = external {}
+
+            IsPawnReady<epic_internal>()<transacts><decides>:void = external {}
+
+            BeginCase<epic_internal>(CaseName:string)<suspends>:?fort_character = external {}
+
+            EndCase<epic_internal>(CaseName:string):void = external {}
+
+            AwaitFortCharacter<epic_internal>(CaseName:string)<suspends>:?fort_character = external {}
+
     test_device<epic_internal> := class(creative_device):
         var TestRunner<public>:test_runner = external {}
 
@@ -668,6 +784,8 @@ VerseFramework<public> := module:
 
         var RandomizeTestCaseOrder<public>:logic = external {}
 
+        var RandomizeTestSuiteOrder<public>:logic = external {}
+
         var FlakeyAsWarning<public>:logic = external {}
 
         DefaultSetupFunctionTimeoutInSeconds<public>:float = external {}
@@ -822,3 +940,11 @@ VerseFramework<public> := module:
         var Status<public>:test_runner_status = external {}
 
         OnBegin<override>()<suspends>:void = external {}
+
+    # Module import path: /Fortnite.com/VerseInternalTesting/VerseFramework/TestWait
+    TestWait<epic_internal> := module:
+        ConditionPollSeconds<epic_internal>:float = external {}
+
+        UntilCondition<epic_internal>(Condition:type {_()<transacts><decides>:void})<suspends>:void = external {}
+
+        SignalAfter<epic_internal>(Signal:event(tuple()), Action:type {_()<suspends>:void})<suspends>:void = external {}
